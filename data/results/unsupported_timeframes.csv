@@ -1,0 +1,19 @@
+asset,dimension,status,reason
+BTC,15m fixed/rolling historical comparison,untested,Existing downloaded source is hourly; lower-timeframe candles were not available for this analysis and were not interpolated.
+BTC,30m fixed/rolling historical comparison,untested,Existing downloaded source is hourly; lower-timeframe candles were not available for this analysis and were not interpolated.
+BTC,1h developing range exhaustion,untested,An hourly source candle is already the complete 1-hour interval; developing 1-hour consumption cannot be reconstructed honestly.
+ETH,15m fixed/rolling historical comparison,untested,Existing downloaded source is hourly; lower-timeframe candles were not available for this analysis and were not interpolated.
+ETH,30m fixed/rolling historical comparison,untested,Existing downloaded source is hourly; lower-timeframe candles were not available for this analysis and were not interpolated.
+ETH,1h developing range exhaustion,untested,An hourly source candle is already the complete 1-hour interval; developing 1-hour consumption cannot be reconstructed honestly.
+SOL,15m fixed/rolling historical comparison,untested,Existing downloaded source is hourly; lower-timeframe candles were not available for this analysis and were not interpolated.
+SOL,30m fixed/rolling historical comparison,untested,Existing downloaded source is hourly; lower-timeframe candles were not available for this analysis and were not interpolated.
+SOL,1h developing range exhaustion,untested,An hourly source candle is already the complete 1-hour interval; developing 1-hour consumption cannot be reconstructed honestly.
+LINK,15m fixed/rolling historical comparison,untested,Existing downloaded source is hourly; lower-timeframe candles were not available for this analysis and were not interpolated.
+LINK,30m fixed/rolling historical comparison,untested,Existing downloaded source is hourly; lower-timeframe candles were not available for this analysis and were not interpolated.
+LINK,1h developing range exhaustion,untested,An hourly source candle is already the complete 1-hour interval; developing 1-hour consumption cannot be reconstructed honestly.
+tokenized_gold,15m fixed/rolling historical comparison,untested,Existing downloaded source is hourly; lower-timeframe candles were not available for this analysis and were not interpolated.
+tokenized_gold,30m fixed/rolling historical comparison,untested,Existing downloaded source is hourly; lower-timeframe candles were not available for this analysis and were not interpolated.
+tokenized_gold,1h developing range exhaustion,untested,An hourly source candle is already the complete 1-hour interval; developing 1-hour consumption cannot be reconstructed honestly.
+tokenized_sp500,15m fixed/rolling historical comparison,untested,Existing downloaded source is hourly; lower-timeframe candles were not available for this analysis and were not interpolated.
+tokenized_sp500,30m fixed/rolling historical comparison,untested,Existing downloaded source is hourly; lower-timeframe candles were not available for this analysis and were not interpolated.
+tokenized_sp500,1h developing range exhaustion,untested,An hourly source candle is already the complete 1-hour interval; developing 1-hour consumption cannot be reconstructed honestly.

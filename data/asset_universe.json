@@ -1,0 +1,62 @@
+[
+  {
+    "asset_id": "bitcoin",
+    "category": "crypto",
+    "label": "BTC",
+    "name": "Bitcoin",
+    "network": "",
+    "source": "coin",
+    "symbol": "BTC",
+    "token_address": ""
+  },
+  {
+    "asset_id": "ethereum",
+    "category": "crypto",
+    "label": "ETH",
+    "name": "Ethereum",
+    "network": "",
+    "source": "coin",
+    "symbol": "ETH",
+    "token_address": ""
+  },
+  {
+    "asset_id": "solana",
+    "category": "crypto",
+    "label": "SOL",
+    "name": "Solana",
+    "network": "",
+    "source": "coin",
+    "symbol": "SOL",
+    "token_address": ""
+  },
+  {
+    "asset_id": "chainlink",
+    "category": "crypto",
+    "label": "LINK",
+    "name": "Chainlink",
+    "network": "",
+    "source": "coin",
+    "symbol": "LINK",
+    "token_address": ""
+  },
+  {
+    "asset_id": "pax-gold",
+    "category": "tokenized_gold",
+    "label": "tokenized_gold",
+    "name": "PAX Gold",
+    "network": "solana",
+    "source": "onchain_token",
+    "symbol": "PAXG",
+    "token_address": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW"
+  },
+  {
+    "asset_id": "sp500-xstock",
+    "category": "tokenized_sp500",
+    "label": "tokenized_sp500",
+    "name": "SP500 xStock",
+    "network": "solana",
+    "source": "onchain_token",
+    "symbol": "SPYX",
+    "token_address": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W"
+  }
+]

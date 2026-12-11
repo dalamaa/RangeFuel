@@ -1,0 +1,1009 @@
+[
+  {
+    "category": "tokenized_gold",
+    "id": "tether-gold",
+    "kind": "coin",
+    "name": "Tether Gold",
+    "platforms": {
+      "ethereum": "0x68749665ff8d2d112fa859aa293f07a622782f38"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "XAUT"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "pax-gold",
+    "kind": "coin",
+    "market_cap_usd": 1591562831,
+    "name": "PAX Gold",
+    "platforms": {
+      "base": "0xe904aea5e1b110c9174728fa2effc8aed19e98ef",
+      "ethereum": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+      "solana": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW"
+    },
+    "search_term": "gold",
+    "solana_address_found": true,
+    "symbol": "PAXG",
+    "total_volume_24h_usd": 104116089
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "kinesis-gold",
+    "kind": "coin",
+    "name": "Kinesis Gold",
+    "platforms": {
+      "": "",
+      "ethereum": "0x14dab79fd7b7b3f748d434812fd6a9aac460ea52"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "KAU"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "goldfish-gold",
+    "kind": "coin",
+    "name": "Goldfish Gold",
+    "platforms": {
+      "ethereum": "0x7e2ac793f3e692f388e66c7dc28f739d13b0b71a"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "GGBR"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "pleasing-gold",
+    "kind": "coin",
+    "name": "Pleasing Gold",
+    "platforms": {
+      "apechain": "0x64ae250e044688ddd04262f17daca23c28d241c2",
+      "arbitrum-one": "0x3e76bb02286bfeaa89dd35f11253f2cbce634f91"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "PGOLD"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "matrixdock-gold",
+    "kind": "coin",
+    "market_cap_usd": 63463367,
+    "name": "Matrixdock Gold",
+    "platforms": {
+      "arc": "0x178b01f61cbea1d2a5581fe1621be607835ec349",
+      "binance-smart-chain": "0x23ae4fd8e7844cdbc97775496ebd0e8248656028",
+      "ethereum": "0x2103e845c5e135493bb6c2a4f0b8651956ea8682",
+      "hashkey-chain": "0x2577217c86ae2e8a5f70abb663b9231e5d47d15a",
+      "hyperevm": "0x14f0dfc32e8af769961b31ba3e89389bd6797652",
+      "hyperliquid": "0x3b059d0e65bc5e1515015a77a3b3ba1f",
+      "plume-network": "0xa0c4f78a29ead4abf6b7f5b3f0d05c0f3eab8ddf",
+      "polygon-pos": "0xa7e22972a19dd924afeedf3db28033b146801081",
+      "solana": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
+      "stellar": "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO",
+      "sui": "0x9d297676e7a4b771ab023291377b2adfaa4938fb9080b8d12430e4b108b836a9::xaum::XAUM",
+      "tron": "TDfX64Ariz5usffBJjtDbiMuCXVpKiDCEb"
+    },
+    "search_term": "gold",
+    "solana_address_found": true,
+    "symbol": "XAUM",
+    "total_volume_24h_usd": 492063
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "gold-park",
+    "kind": "coin",
+    "name": "Gold Park",
+    "platforms": {
+      "binance-smart-chain": "0x35ae9accf59d646b181e816fdb86811671919d74"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "GPT"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "spdr-gold-shares-ondo-tokenized",
+    "kind": "coin",
+    "market_cap_usd": 10739158,
+    "name": "SPDR Gold Shares (Ondo Tokenized)",
+    "platforms": {
+      "binance-smart-chain": "0xfa9a1e901085e269f6d428f79cd5252d8b919344",
+      "ethereum": "0x423d42e505e64f99b6e277eb7ed324cc5606f139",
+      "hyperevm": "0x95febdd6f447b5278c9b98743b4254eb02c6ea1d",
+      "solana": "hWfiw4mcxT8rnNFkk6fsCQSxoxgZ9yVhB6tyeVcondo"
+    },
+    "search_term": "gold",
+    "solana_address_found": true,
+    "symbol": "GLDON",
+    "total_volume_24h_usd": 1291887
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "gold-token-sa-dgld-tokenized-gold",
+    "kind": "coin",
+    "market_cap_usd": 10310551,
+    "name": "Digital Gold",
+    "platforms": {
+      "base": "0xe908475f8beb7a138b0dc6eb5a05cb27068ffb9a",
+      "ethereum": "0xa9299c296d7830a99414d1e5546f5171fa01e9c8",
+      "solana": "dg1dmo6NZNagkwB6EAfUeaco6CFXFLRhb1KCrsqXTVz"
+    },
+    "search_term": "gold",
+    "solana_address_found": true,
+    "symbol": "DGLD",
+    "total_volume_24h_usd": 44141
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "adventure-gold",
+    "kind": "coin",
+    "name": "Adventure Gold",
+    "platforms": {
+      "ethereum": "0x32353a6c91143bfd6c7d363b546e62a9a2489a20"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "AGLD"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "gold-xstock",
+    "kind": "coin",
+    "market_cap_usd": 9461587,
+    "name": "Gold xStock",
+    "platforms": {
+      "arbitrum-one": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
+      "binance-smart-chain": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
+      "ethereum": "0x2380f2673c640fb67e2d6b55b44c62f0e0e69da9",
+      "solana": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re"
+    },
+    "search_term": "gold",
+    "solana_address_found": true,
+    "symbol": "GLDX",
+    "total_volume_24h_usd": 1381050
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "unitas-gold",
+    "kind": "coin",
+    "name": "Unitas Gold",
+    "platforms": {
+      "binance-smart-chain": "0xe60106a5cab7e7c64830919d36ab20caaf50ac91"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "XGLD"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "vnx-gold",
+    "kind": "coin",
+    "market_cap_usd": 5277577,
+    "name": "VNX Gold",
+    "platforms": {
+      "base": "0xac3fe22294beaed9d1fd752323a6d06d12ff3098",
+      "ethereum": "0x6d57b2e05f26c26b549231c866bdd39779e4a488",
+      "etherlink": "0x93f5475da60143c50e8be3fed10c143b0cf8b9e9",
+      "polygon-pos": "0xc8bb8eda94931ca2f20ef43ea7dbd58e68400400",
+      "solana": "9TPL8droGJ7jThsq4momaoz6uhTcvX2SeMqipoPmNa8R",
+      "tezos": "KT1LSH97386CURN9FgRNqdQJoHaHY6e1vxUv"
+    },
+    "search_term": "gold",
+    "solana_address_found": true,
+    "symbol": "VNXAU",
+    "total_volume_24h_usd": 16578.7
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "golden-dragon",
+    "kind": "coin",
+    "name": "Golden Dragon",
+    "platforms": {
+      "binance-smart-chain": "0x3ad7dacb4573de5b01bf720cb4a86b296f05abb4"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "GD"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "spdr-gold-shares-robinhood-token",
+    "kind": "coin",
+    "name": "SPDR Gold Shares \u2022 Robinhood Token",
+    "platforms": {
+      "robinhood": "0xc9a981fee1f9dec688bb123ccdecc63d0debfc4e"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "GLD"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "goldzip-gold",
+    "kind": "coin",
+    "name": "GoldZip Gold",
+    "platforms": {
+      "ethereum": "0x69af64f409c08e9076bf7f3ed9db3a7409717161"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "XGZ"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "gold-dao",
+    "kind": "coin",
+    "name": "Gold DAO",
+    "platforms": {
+      "internet-computer": "tyyy3-4aaaa-aaaaq-aab7a-cai"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "GOLDAO"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "stairway-to-gold",
+    "kind": "coin",
+    "market_cap_usd": 3157978,
+    "name": "Stairway to gold",
+    "platforms": {
+      "solana": "LRxbtkvPfpctgR6MS52MAwtobrCCY9KiJgKMmpPpump"
+    },
+    "search_term": "gold",
+    "solana_address_found": true,
+    "symbol": "GOLD",
+    "total_volume_24h_usd": 10271.59
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "comtech-gold",
+    "kind": "coin",
+    "name": "Comtech Gold",
+    "platforms": {
+      "xdc-network": "xdc8f9920283470f52128bf11b0c14e798be704fd15"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "CGO"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "golden-butterfly-sacred-armor",
+    "kind": "coin",
+    "name": "\u91d1\u8776\u5723\u7532 (Golden Butterfly Sacred Armor)",
+    "platforms": {
+      "binance-smart-chain": "0x4f0c550bfe484f957d5c7dd26f9a630a92a17777"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "\u91d1\u8776\u5723\u7532"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "goldstein",
+    "kind": "coin",
+    "name": "Goldstein",
+    "platforms": {
+      "robinhood": "0xfce34d21a92069100e3226638140706cf03a266e"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "GLDSTN"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "gold-11",
+    "kind": "coin",
+    "market_cap_usd": 2113175,
+    "name": "GOLD",
+    "platforms": {
+      "solana": "GoLDppdjB1vDTPSGxyMJFqdnj134yH6Prg9eqsGDiw6A"
+    },
+    "search_term": "gold",
+    "solana_address_found": true,
+    "symbol": "GOLD",
+    "total_volume_24h_usd": 71825
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "herculis-gold-coin",
+    "kind": "coin",
+    "name": "Herculis Gold Coin",
+    "platforms": {
+      "ethereum": "0xa9b17f572341219703bc951725bdb3ca756b1a65",
+      "the-open-network": "EQCMk4_OujCnk46jApHnIRbmTtYTkSmfujV9X8Ye0qvsHVKh",
+      "tron": "TJ9x3d4v8Cot4zFLYj8rkH3ZVSaEiXtjyC"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "XAUH"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "ishares-gold-trust-ondo-tokenized-stock",
+    "kind": "coin",
+    "market_cap_usd": 1717428,
+    "name": "iShares Gold Trust (Ondo Tokenized Stock)",
+    "platforms": {
+      "binance-smart-chain": "0xcb2a0f46f67dc4c58a316f1c008edef5c2311795",
+      "ethereum": "0x4f0ca3df1c2e6b943cf82e649d576ffe7b2fabcf",
+      "hyperevm": "0x83b01ac9e2d1632a70dd1c813c5b8edf29cd707f",
+      "solana": "M77ZvkZ8zW5udRbuJCbuwSwavRa7bGAZYMTwru8ondo"
+    },
+    "search_term": "gold",
+    "solana_address_found": true,
+    "symbol": "IAUON",
+    "total_volume_24h_usd": 331808
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "goldfinch",
+    "kind": "coin",
+    "name": "Goldfinch",
+    "platforms": {
+      "ethereum": "0xdab396ccf3d84cf2d07c4454e10c8a6f5b008d2b"
+    },
+    "search_term": "gold",
+    "solana_address_found": false,
+    "symbol": "GFI"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "gold-fgld-finest-tokenized-gold",
+    "kind": "coin",
+    "name": "Gold fGLD (finest Tokenized Gold)",
+    "platforms": {
+      "cardano": "ee8e065fe8d4f77d1f454709a535f284e902365ac0a1ff08ad19f9e866474c44"
+    },
+    "search_term": "tokenized gold",
+    "solana_address_found": false,
+    "symbol": "FGLD"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "ishares-core-s-p-500-etf-ondo-tokenized-etf",
+    "kind": "coin",
+    "market_cap_usd": 59905995,
+    "name": "iShares Core S&P 500 ETF (Ondo Tokenized ETF)",
+    "platforms": {
+      "binance-smart-chain": "0x1104eb7e85e25eb45f88e638b0c27a06c1a91cb2",
+      "ethereum": "0x62ca254a363dc3c748e7e955c20447ab5bf06ff7",
+      "hyperevm": "0xad26b6048cc3682f67fe4c829b7ac99dbf95920e",
+      "solana": "CqW2pd6dCPG9xKZfAsTovzDsMmAGKJSDBNcwM96ondo"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": true,
+    "symbol": "IVVON",
+    "total_volume_24h_usd": 8667.71
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "spdr-s-p-500-etf-ondo-tokenized-etf",
+    "kind": "coin",
+    "market_cap_usd": 52906836,
+    "name": "SPDR S&P 500 ETF (Ondo Tokenized ETF)",
+    "platforms": {
+      "binance-smart-chain": "0x6a708ead771238919d85930b5a0f10454e1c331a",
+      "ethereum": "0xfedc5f4a6c38211c1338aa411018dfaf26612c08",
+      "hyperevm": "0x32ec2792aec02122edd9f28866b720db1e1c1b54",
+      "robinhood": "0x533c5571ae586985e1fddfaa24304284d970c62a",
+      "solana": "k18WJUULWheRkSpSquYGdNNmtuE2Vbw1hpuUi92ondo"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": true,
+    "symbol": "SPYON",
+    "total_volume_24h_usd": 5809199
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "spdr-s-p-500-etf-trust-robinhood-tokenized-stock",
+    "kind": "coin",
+    "name": "SPDR S&P 500 ETF Trust \u2022 Robinhood Token",
+    "platforms": {
+      "robinhood": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "SPY"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "backed-cspx-core-s-p-500",
+    "kind": "coin",
+    "name": "Backed CSPX Core S&P 500",
+    "platforms": {
+      "arbitrum-one": "0x1e2c4fb7ede391d116e6b41cd0608260e8801d59",
+      "avalanche": "0x1e2c4fb7ede391d116e6b41cd0608260e8801d59",
+      "base": "0xc3ce78b037dda1b966d31ec7979d3f3a38571a8e",
+      "binance-smart-chain": "0x1e2c4fb7ede391d116e6b41cd0608260e8801d59",
+      "ethereum": "0x1e2c4fb7ede391d116e6b41cd0608260e8801d59",
+      "polygon-pos": "0x1e2c4fb7ede391d116e6b41cd0608260e8801d59",
+      "sonic": "0x1e2c4fb7ede391d116e6b41cd0608260e8801d59",
+      "xdai": "0x1e2c4fb7ede391d116e6b41cd0608260e8801d59"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "BCSPX"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "spdr-s-p-500-etf-rstock",
+    "kind": "coin",
+    "name": "SPDR S&P 500 ETF Trust Tokenized Stock (Reality)",
+    "platforms": {
+      "arbitrum-one": "0x9a0fda21276f245b89d2b7f1120f42e4466b1cb5",
+      "morph-l2": "0xaf2e56d0b27e819d24a6d3638a609e5a129b2c63"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "RSPY"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "spdr-s-p-500-etf-trust-eqx-tokenized-etf",
+    "kind": "coin",
+    "name": "SPDR S&P 500 ETF Trust (EQX Tokenized ETF)",
+    "platforms": {
+      "hyperevm": "0x07a76acced707de999a54d39aff62a2d7ac4cc81",
+      "hyperliquid": "0x7a1d6d9667e95042d67abf9a61bb67bb"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "EQSPY"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "defi-janus-henderson-anemoy-s-p500-fund-token",
+    "kind": "coin",
+    "name": "DeFi S&P 500",
+    "platforms": {
+      "base": "0x9c5c365e764829876243d0b289733b9d2b729685"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "DESPXA"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "global-x-s-p-500-covered-call-etf-ondo-tokenized",
+    "kind": "coin",
+    "market_cap_usd": 636507,
+    "name": "Global X S&P 500 Covered Call ETF (Ondo Tokenized)",
+    "platforms": {
+      "binance-smart-chain": "0x1fe12abdf560c753acbc63533519d74801e04958",
+      "ethereum": "0x034c9ffec64597e0a0622ca5b9eaf00839052e0a",
+      "solana": "wCr7YFeYDWyYSebsoMY75g8c9pguGeVB3rT6kYjondo"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": true,
+    "symbol": "XYLDON",
+    "total_volume_24h_usd": 0.0
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "vanguard-s-p-500-etf-rstock",
+    "kind": "coin",
+    "name": "Vanguard S&P 500 ETF Tokenized Stock (Reality)",
+    "platforms": {
+      "arbitrum-one": "0xf22182a5197f66f60b835d2220a561a375b29cc1",
+      "morph-l2": "0xfd0e87b8bcb4003d2c0f7097ebe7ebd40f4dffbf"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "RVOO"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "state-street-spdr-s-p-500-etf-trust-backpack-securities",
+    "kind": "coin",
+    "market_cap_usd": 345086,
+    "name": "State Street SPDR S&P 500 ETF Trust (Backpack Securities)",
+    "platforms": {
+      "solana": "SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": true,
+    "symbol": "SPY",
+    "total_volume_24h_usd": 305090
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "state-street-spdr-s-p-500-etf-trust-dinari-tokenized-etf",
+    "kind": "coin",
+    "name": "State Street SPDR S&P 500 ETF Trust (Dinari Tokenized ETF)",
+    "platforms": {
+      "arbitrum-one": "0xf4bd09b048248876e39fcf2e0cdf1aee1240a9d2",
+      "avalanche": "0x82e9e5725da9050e121d12802fcc302752abaa1a",
+      "base": "0x8a768ef1d44939e2c6e36b83a948295962d6f795",
+      "ethereum": "0xc45fb996f73f23f61d08b5b3618ef3cab53d6dca",
+      "hyperevm": "0x82e9e5725da9050e121d12802fcc302752abaa1a"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "SPY"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "vanguard-s-p-500-etf-dinari-tokenized-etf",
+    "kind": "coin",
+    "name": "Vanguard S&P 500 ETF (Dinari Tokenized ETF)",
+    "platforms": {
+      "arbitrum-one": "0xde44cc2d3b7a83152713faaae0b9f09eeb35d541",
+      "avalanche": "0x00386cf770ba7d8aff9e650a20750f498ad83f41",
+      "base": "0x44c09017f0480d461252b5dbc9b126363388bfd9",
+      "ethereum": "0x00386cf770ba7d8aff9e650a20750f498ad83f41"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "VOO"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "sp-funds-s-p-500-sharia-etf-dinari-tokenized-etf",
+    "kind": "coin",
+    "name": "SP Funds S&P 500 Sharia ETF (Dinari Tokenized ETF)",
+    "platforms": {
+      "arbitrum-one": "0x2594a6392832b341b76b60e8b00f42094e30b1b3",
+      "avalanche": "0x7ce79fdf5bbf74869c28c05f568b8422cffacd6e",
+      "base": "0x69fe3ee4f41e85a5431bb95bbe897f967845e5aa",
+      "ethereum": "0xdf9be795fee855aaeb82dc112b0f27b62524a17b"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "SPUS"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "state-street-spdr-portfolio-s-p-500-etf-st0x",
+    "kind": "coin",
+    "name": "State Street SPDR Portfolio S&P 500 ETF ST0x",
+    "platforms": {
+      "base": "0x31c2c14134e6e3b7ef9478297f199331133fc2d8"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "WTSPYM"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "invesco-s-p-500-momentum-etf-rstock",
+    "kind": "coin",
+    "name": "Invesco S&P 500 Momentum ETF Tokenized Stock (Reality)",
+    "platforms": {
+      "arbitrum-one": "0x7ffc3fa6f6281279fc15b43b0e736b4f616b8433"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "RSPMO"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "ishares-core-s-p-500-etf-rstock",
+    "kind": "coin",
+    "name": "iShares Core S&P 500 ETF Tokenized Stock (Reality)",
+    "platforms": {
+      "arbitrum-one": "0x5445092d714e7fd33a2f3de490365af65af79df7",
+      "morph-l2": "0x9743c566f9e207a51ae443aaf3e9344f63006ebc"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "RIVV"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "proshares-ultrapro-short-s-p500-etf-rstock",
+    "kind": "coin",
+    "name": "ProShares UltraPro Short S&P 500 Tokenized Stock (Reality)",
+    "platforms": {
+      "arbitrum-one": "0xd1f57d370a962b91f5fb665940c2c442bb927770",
+      "morph-l2": "0x46c1fc749c73df24e72d10285708d7749bfd30fe"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "RSPXU"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "invesco-s-p-500-momentum-etf-robinhood-tokenized-stock",
+    "kind": "coin",
+    "name": "Invesco S&P 500 Momentum ETF \u2022 Robinhood Token",
+    "platforms": {
+      "robinhood": "0xad622320e520de39e72d41ef07438c3fd3354875"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "SPMO"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "ass-p-500",
+    "kind": "coin",
+    "market_cap_usd": 4180.04,
+    "name": "ASS&P 500",
+    "platforms": {
+      "solana": "FRUnVTbSteDWYmn8URfsJkHYgfu9MDxjz7vwYj4fpump"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": true,
+    "symbol": "ASS&P 500",
+    "total_volume_24h_usd": 0.0
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "ipath-series-b-s-p-500-vix-short-term-futures-etn-dinari-tokenized-etf",
+    "kind": "coin",
+    "name": "iPath Series B S&P 500 VIX Short-Term Futures ETN (Dinari Tokenized ETF)",
+    "platforms": {
+      "arbitrum-one": "0x40914f6007da3fcee3c8a6db211b5797848f8882",
+      "avalanche": "0x1afdfd981d9a4534b0f0cbf7a0e949ffa331343b",
+      "base": "0x0dbff26347082381f035ed54dea12edb6d9ed2f4",
+      "ethereum": "0x0123b0a381348f3ba793091923daeb7356ec5862"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "VXX"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "spdr-s-p-500-astock",
+    "kind": "coin",
+    "name": "SPDR S&P 500 aStock",
+    "platforms": {
+      "arbitrum-one": "0x4716cfb68c73bff797eea4f94ffad8d198aefc4b",
+      "base": "0x4716cfb68c73bff797eea4f94ffad8d198aefc4b",
+      "binance-smart-chain": "0x4716cfb68c73bff797eea4f94ffad8d198aefc4b",
+      "ethereum": "0x4716cfb68c73bff797eea4f94ffad8d198aefc4b",
+      "monad": "0x4716cfb68c73bff797eea4f94ffad8d198aefc4b",
+      "robinhood": "0x4716cfb68c73bff797eea4f94ffad8d198aefc4b"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "ASPY"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "proshares-ultrapro-short-s-p-500-dinari-tokenized-etf",
+    "kind": "coin",
+    "name": "ProShares UltraPro Short S&P 500 (Dinari Tokenized ETF)",
+    "platforms": {
+      "arbitrum-one": "0x2e10e9b2fc67a21503d6f8530c51cdeeb3cc0e57",
+      "avalanche": "0x064f9eab7635452b3e4aaf0dd5072f5feda793a1",
+      "base": "0x9d87f9b29a36e71b4994845526761d7ce4dabfe3",
+      "ethereum": "0x064f9eab7635452b3e4aaf0dd5072f5feda793a1"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": false,
+    "symbol": "SPXU"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "vanguard-s-p-500-xstock",
+    "kind": "coin",
+    "market_cap_usd": null,
+    "name": "Vanguard S&P 500 xStock",
+    "platforms": {
+      "arbitrum-one": "0xffae0b911cb2cb7b49fd75011d99d137c040a9ef",
+      "binance-smart-chain": "0xffae0b911cb2cb7b49fd75011d99d137c040a9ef",
+      "ethereum": "0xffae0b911cb2cb7b49fd75011d99d137c040a9ef",
+      "hyperevm": "0xffae0b911cb2cb7b49fd75011d99d137c040a9ef",
+      "ink": "0xffae0b911cb2cb7b49fd75011d99d137c040a9ef",
+      "mantle": "0xffae0b911cb2cb7b49fd75011d99d137c040a9ef",
+      "optimistic-ethereum": "0xffae0b911cb2cb7b49fd75011d99d137c040a9ef",
+      "solana": "Xsd7TduTbjuYCFL7Uoujb8SbkZLmUsuYNLn7KdvX21x",
+      "the-open-network": "EQBYHrhHgJu7fBVyPXPOhyJi_omQh0MHEJgwRWG6dzalpAO8",
+      "x-layer": "0xffae0b911cb2cb7b49fd75011d99d137c040a9ef"
+    },
+    "search_term": "s&p 500",
+    "solana_address_found": true,
+    "symbol": "VOOX",
+    "total_volume_24h_usd": null
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "sp500-xstock",
+    "kind": "coin",
+    "market_cap_usd": 80473556,
+    "name": "SP500 xStock",
+    "platforms": {
+      "arbitrum-one": "0x90a2a4c76b5d8c0bc892a69ea28aa775a8f2dd48",
+      "binance-smart-chain": "0x90a2a4c76b5d8c0bc892a69ea28aa775a8f2dd48",
+      "ethereum": "0x90a2a4c76b5d8c0bc892a69ea28aa775a8f2dd48",
+      "hyperliquid": "0x29067197b3125c8b82ad0f338e4a31b2",
+      "monad": "0x90a2a4c76b5d8c0bc892a69ea28aa775a8f2dd48",
+      "solana": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W"
+    },
+    "search_term": "sp500",
+    "solana_address_found": true,
+    "symbol": "SPYX",
+    "total_volume_24h_usd": 8995172
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "wrapped-sp500-xstock",
+    "kind": "coin",
+    "name": "Wrapped SP500 xStock",
+    "platforms": {
+      "arbitrum-one": "0xe7e553cd128f0011777323a0b44a7b96ea1cb540",
+      "hyperevm": "0xe7e553cd128f0011777323a0b44a7b96ea1cb540",
+      "ink": "0xe7e553cd128f0011777323a0b44a7b96ea1cb540",
+      "monad": "0xe7e553cd128f0011777323a0b44a7b96ea1cb540",
+      "x-layer": "0xe7e553cd128f0011777323a0b44a7b96ea1cb540"
+    },
+    "search_term": "sp500",
+    "solana_address_found": false,
+    "symbol": "WSPYX"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "gold",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 27898143.0,
+    "name": "Gold",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "xau"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "spdr-gold-shares",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 927346.0,
+    "name": "SPDR Gold Shares",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "gld"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "ishares-gold-trust",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 148805.0,
+    "name": "iShares Gold Trust",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "iau"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "goldman-sachs",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 932293.0,
+    "name": "Goldman Sachs",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "gs"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "franklin-responsibly-sourced-gold-etf",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 0.0,
+    "name": "Franklin Responsibly Sourced Gold ETF",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "fgdl"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "vaneck-gold-miners-etf",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 2095.54,
+    "name": "VanEck Gold Miners ETF",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "gdx"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "b2gold",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 0.0,
+    "name": "B2Gold",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "btg"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "anglogold-ashanti",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 0.0,
+    "name": "AngloGold Ashanti",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "au"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "gold-fields-limited",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 353.21,
+    "name": "Gold Fields Limited",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "gfi"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "kinross-gold",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 0.0,
+    "name": "Kinross Gold",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "kgc"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "goldman-sachs-bdc",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 4.98,
+    "name": "Goldman Sachs BDC",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "gsbd"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "laopu-gold",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 0.0,
+    "name": "Laopu Gold",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "6181.hk"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "royal-gold",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 0.0,
+    "name": "Royal Gold",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "rgld"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "alamos-gold-inc",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 0.0,
+    "name": "Alamos Gold Inc.",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "agi"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "zijin-gold-international",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 0.0,
+    "name": "Zijin Gold International",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "2259.hk"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "gold-circuit-electronics",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 0.0,
+    "name": "Gold Circuit Electronics",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "2368.tw"
+  },
+  {
+    "category": "tokenized_gold",
+    "id": "harmony-gold-mining-company-limited",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 0.0,
+    "name": "Harmony Gold Mining Company Limited",
+    "search_term": "gold",
+    "solana_tokens": [],
+    "symbol": "hmy"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "spdr-s-p-500-etf-trust",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 5178671.0,
+    "name": "SPDR S&P 500 ETF Trust",
+    "search_term": "s&p 500",
+    "solana_tokens": [],
+    "symbol": "spy"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "ishares-core-s-p-500-etf",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 8667.48,
+    "name": "iShares Core S&P 500 ETF",
+    "search_term": "s&p 500",
+    "solana_tokens": [],
+    "symbol": "ivv"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "vanguard-s-p-500-etf",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 21586.0,
+    "name": "Vanguard S&P 500 ETF",
+    "search_term": "s&p 500",
+    "solana_tokens": [],
+    "symbol": "voo"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "global-x-s-p-500-covered-call-etf",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 0.0,
+    "name": "Global X S&P 500 Covered Call ETF",
+    "search_term": "s&p 500",
+    "solana_tokens": [],
+    "symbol": "xyld"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "sp-funds-s-p-500-sharia-etf",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 98.81,
+    "name": "SP Funds S&P 500 Sharia ETF",
+    "search_term": "s&p 500",
+    "solana_tokens": [],
+    "symbol": "spus"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "state-street-spdr-portfolio-s-p-500-etf",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 3069.95,
+    "name": "State Street SPDR Portfolio S&P 500 ETF",
+    "search_term": "s&p 500",
+    "solana_tokens": [],
+    "symbol": "spym"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "invesco-s-p-500-momentum-etf",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 139.54,
+    "name": "Invesco S&P 500 Momentum ETF",
+    "search_term": "s&p 500",
+    "solana_tokens": [],
+    "symbol": "spmo"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "proshares-ultrapro-short-s-p-500",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 0.0,
+    "name": "ProShares UltraPro Short S&P 500",
+    "search_term": "s&p 500",
+    "solana_tokens": [],
+    "symbol": "spxu"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "ipath-series-b-s-p-500-vix-short-term-futures-etn",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 39.06,
+    "name": "iPath Series B S&P 500 VIX Short-Term Futures ETN",
+    "search_term": "s&p 500",
+    "solana_tokens": [],
+    "symbol": "vxx"
+  },
+  {
+    "category": "tokenized_sp500",
+    "id": "direxion-daily-s-p-500-bull-3x-etf",
+    "kind": "rwa",
+    "max_ticker_volume_usd": 0.0,
+    "name": "Direxion Daily S&P 500 Bull 3X ETF",
+    "search_term": "s&p 500",
+    "solana_tokens": [],
+    "symbol": "spxl"
+  }
+]

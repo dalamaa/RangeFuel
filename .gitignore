@@ -1,0 +1,22 @@
+.env
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.DS_Store
+
+# Local API/request caches and generated oversized event exports.
+data/cache/
+data/results/fine_range_exhaustion_events.csv
+data/results/fine_range_exhaustion_baselines.csv
+
+# Local temporary files.
+*.log
+*.tmp
+coverage.xml
+htmlcov/

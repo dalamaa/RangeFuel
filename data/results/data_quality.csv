@@ -1,0 +1,7 @@
+asset,asset_id,category,source,start_utc,end_utc,rows,expected_hourly_rows,completeness_pct,median_spacing_hours,max_gap_hours,volume_available_pct,median_reported_volume,extreme_spike_frequency_pct,median_24h_volume_usd,market_chart_rows
+BTC,bitcoin,crypto,coin,2026-09-12T05:00:00+00:00,2026-12-11T05:00:00+00:00,2161,2161.0,100.0,1.0,1.0,0.0,,0.0463,30703116318.46703,6483
+ETH,ethereum,crypto,coin,2026-09-12T05:00:00+00:00,2026-12-11T05:00:00+00:00,2161,2161.0,100.0,1.0,1.0,0.0,,0.2315,11907906914.467726,6483
+SOL,solana,crypto,coin,2026-09-12T05:00:00+00:00,2026-12-11T05:00:00+00:00,2161,2161.0,100.0,1.0,1.0,0.0,,0.1389,2887823456.833502,6483
+LINK,chainlink,crypto,coin,2026-09-12T05:00:00+00:00,2026-12-11T05:00:00+00:00,2161,2161.0,100.0,1.0,1.0,0.0,,0.1852,286309105.3036742,6483
+tokenized_gold,pax-gold,tokenized_gold,onchain_token,2026-09-12T05:00:00+00:00,2026-12-11T05:00:00+00:00,2161,2161.0,100.0,1.0,1.0,100.0,5343.422834245515,0.0463,,0
+tokenized_sp500,sp500-xstock,tokenized_sp500,onchain_token,2026-09-12T05:00:00+00:00,2026-12-11T05:00:00+00:00,2161,2161.0,100.0,1.0,1.0,100.0,75546.5717251832,0.0,,0

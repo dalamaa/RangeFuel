@@ -1,0 +1,5 @@
+asset,timeframe,split,trades,win_rate_pct,mean_net_pnl_pct,median_net_pnl_pct,net_pnl_sum_pct,status,fee_bps,slippage_bps,method
+tokenized_gold,1D,prior_90d,19,31.57894736842105,-0.8125711040578041,-1.9704447581578914,-15.438850977098278,run,10.0,5.0,5-period LWMA / 5-period SMA crossover; optional only
+tokenized_gold,1D,recent_90d,20,50.0,-0.6465588191757774,-0.3971902079429236,-12.931176383515547,run,10.0,5.0,5-period LWMA / 5-period SMA crossover; optional only
+tokenized_sp500,1D,prior_90d,18,44.44444444444444,-0.1505166767710849,-1.5927161502394924,-2.709300181879528,run,10.0,5.0,5-period LWMA / 5-period SMA crossover; optional only
+tokenized_sp500,1D,recent_90d,22,40.909090909090914,-0.9545123749556716,-2.151829401133753,-20.999272249024777,run,10.0,5.0,5-period LWMA / 5-period SMA crossover; optional only

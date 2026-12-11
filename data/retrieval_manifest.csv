@@ -1,0 +1,7 @@
+label,asset_id,name,symbol,source,network,token_address,category,rows_ohlc,rows_market_chart,data_path,source_interval,requested_days
+BTC,bitcoin,Bitcoin,BTC,coin,,,crypto,2161,6483,data/raw/bitcoin/ohlc_hourly.csv,hourly,90
+ETH,ethereum,Ethereum,ETH,coin,,,crypto,2161,6483,data/raw/ethereum/ohlc_hourly.csv,hourly,90
+SOL,solana,Solana,SOL,coin,,,crypto,2161,6483,data/raw/solana/ohlc_hourly.csv,hourly,90
+LINK,chainlink,Chainlink,LINK,coin,,,crypto,2161,6483,data/raw/chainlink/ohlc_hourly.csv,hourly,90
+tokenized_gold,pax-gold,PAX Gold,PAXG,onchain_token,solana,5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW,tokenized_gold,2161,0,data/raw/pax-gold/ohlc_hourly.csv,hourly_onchain_ohlcv,90
+tokenized_sp500,sp500-xstock,SP500 xStock,SPYX,onchain_token,solana,XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W,tokenized_sp500,2161,0,data/raw/sp500-xstock/ohlc_hourly.csv,hourly_onchain_ohlcv,90

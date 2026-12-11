@@ -1,0 +1,17 @@
+asset,period,reference,direction,old_observations,old_eligible,old_hits,old_target_hit_rate_pct
+tokenized_gold,prior_90d,atr_3d,long,396,342,157,45.90643274853801
+tokenized_gold,prior_90d,atr_3d,short,420,355,112,31.549295774647888
+tokenized_gold,prior_90d,atr_7d,long,364,320,154,48.125
+tokenized_gold,prior_90d,atr_7d,short,404,365,118,32.32876712328767
+tokenized_gold,recent_90d,atr_3d,long,500,481,177,36.7983367983368
+tokenized_gold,recent_90d,atr_3d,short,532,453,138,30.4635761589404
+tokenized_gold,recent_90d,atr_7d,long,467,454,153,33.70044052863436
+tokenized_gold,recent_90d,atr_7d,short,517,450,136,30.22222222222222
+tokenized_sp500,prior_90d,atr_3d,long,613,567,150,26.455026455026452
+tokenized_sp500,prior_90d,atr_3d,short,395,367,126,34.332425068119896
+tokenized_sp500,prior_90d,atr_7d,long,593,553,105,18.9873417721519
+tokenized_sp500,prior_90d,atr_7d,short,367,348,88,25.287356321839084
+tokenized_sp500,recent_90d,atr_3d,long,539,516,136,26.356589147286826
+tokenized_sp500,recent_90d,atr_3d,short,493,471,198,42.038216560509554
+tokenized_sp500,recent_90d,atr_7d,long,507,489,112,22.903885480572598
+tokenized_sp500,recent_90d,atr_7d,short,477,452,176,38.93805309734513

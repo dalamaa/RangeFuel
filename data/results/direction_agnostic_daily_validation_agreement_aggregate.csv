@@ -1,0 +1,9 @@
+asset,agreement_category,horizon,target_eligible,observable_count,hits,target_hit_after_pct
+tokenized_gold,7d_only,next_24h,59,57,43.0,75.43859649122807
+tokenized_gold,7d_only,same_session,59,59,25.0,42.3728813559322
+tokenized_gold,both_eligible,next_24h,522,520,222.0,42.69230769230769
+tokenized_gold,both_eligible,same_session,522,520,162.0,31.153846153846153
+tokenized_sp500,7d_only,next_24h,35,35,24.0,68.57142857142857
+tokenized_sp500,7d_only,same_session,35,35,20.0,57.14285714285714
+tokenized_sp500,both_eligible,next_24h,659,657,303.0,46.118721461187214
+tokenized_sp500,both_eligible,same_session,659,657,232.0,35.31202435312024

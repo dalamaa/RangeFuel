@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See how far the market has moved today compared to how far it normally moves in a day.">
+  <title>RangeFuel — How much fuel is left in today's move?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="page-shell" id="app">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="RangeFuel home">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M5 21V4a2 2 0 0 1 2-2h7v19M5 8h9M8 5h4M3 21h13M14 7h2.2a2.8 2.8 0 0 1 2.8 2.8V14" />
+          <path d="m17 5 3 3v9a2 2 0 0 1-2 2h-1" />
+        </svg>
+        <span>RangeFuel</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#evidence">Evidence</a>
+        <a href="/methodology">Methodology</a>
+      </nav>
+      <div class="provider-chip"><span class="provider-dot"></span> CoinGecko · Solana</div>
+    </header>
+
+    <main id="main-content">
+      <section class="control-deck" aria-labelledby="page-title">
+        <div class="title-block">
+          <h1 id="page-title">How much fuel is left in today's move?</h1>
+          <p class="hero-lede">See how far the market has moved today compared to how far it normally moves in a day.</p>
+          <p class="hero-description">Decide if the trade is still worth taking, assess your risk, and set realistic profit targets.</p>
+          <p class="hero-attribution">Powered by CoinGecko. Built for Solana.</p>
+        </div>
+      </section>
+
+      <section class="asset-toolbar" aria-label="Market controls">
+        <div class="asset-picker">
+          <svg class="asset-token-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="8.5"></circle>
+            <path d="M8.5 9.5h7M8.5 12h7M8.5 14.5h4"></path>
+          </svg>
+          <div class="asset-select-wrap">
+            <select id="asset-selector" aria-label="Choose asset">
+              <option value="gold">Tokenized Gold · PAXG</option>
+              <option value="sp500">Tokenized S&amp;P 500 · SPYX</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+          </div>
+        </div>
+        <div class="market-strip">
+          <div><span class="strip-label">Current price</span><strong id="current-price">—</strong></div>
+          <div class="freshness"><span class="status-dot" id="status-dot"></span><span id="freshness">Loading data…</span></div>
+          <div class="reference-control" role="group" aria-label="Historical range reference">
+            <button class="reference-button" data-reference="3">3 days</button>
+            <button class="reference-button is-active" data-reference="7">7 days</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-section" id="dashboard" aria-labelledby="dashboard-title">
+        <h2 class="visually-hidden" id="dashboard-title">Range exhaustion and take-profit planning</h2>
+
+        <div class="dashboard-grid">
+          <section class="gauge-panel" aria-labelledby="gauge-title">
+            <div class="instrument-head">
+              <h3 id="gauge-title">Range consumed</h3>
+              <span class="gauge-reference" id="gauge-reference">7-day ATR</span>
+            </div>
+            <div class="gauge-wrap">
+              <svg class="fuel-gauge" viewBox="0 0 520 320" role="img" aria-labelledby="gauge-title gauge-desc" id="fuel-gauge-svg">
+                <desc id="gauge-desc">Automotive-style semicircular gauge showing the percentage of the typical daily range consumed.</desc>
+                <path class="gauge-track" d="M60 240 A200 200 0 0 1 460 240" pathLength="120"></path>
+                <path class="gauge-segment segment-green" d="M60 240 A200 200 0 0 1 208.2 46.6" pathLength="50"></path>
+                <path class="gauge-segment segment-lime" d="M208.2 46.6 A200 200 0 0 1 360 66.8" pathLength="30"></path>
+                <path class="gauge-segment segment-gold" d="M360 66.8 A200 200 0 0 1 401.4 98.6" pathLength="10"></path>
+                <path class="gauge-segment segment-orange" d="M401.4 98.6 A200 200 0 0 1 433.2 140" pathLength="10"></path>
+                <path class="gauge-segment segment-red" d="M433.2 140 A200 200 0 0 1 450 178.2" pathLength="10"></path>
+                <path class="gauge-segment segment-dark-red" d="M450 178.2 A200 200 0 0 1 460 240" pathLength="10"></path>
+                <g class="gauge-ticks" aria-hidden="true">
+                  <line x1="60" y1="240" x2="47" y2="240"></line><line x1="208.2" y1="46.6" x2="198" y2="36"></line><line x1="360" y1="66.8" x2="367" y2="55"></line><line x1="433.2" y1="140" x2="446" y2="135"></line><line x1="460" y1="240" x2="473" y2="240"></line>
+                  <text x="46" y="276">0</text><text x="187" y="28">50</text><text x="353" y="34">80</text><text x="457" y="126">100</text><text x="480" y="276">120+</text>
+                </g>
+                <g class="gauge-needle" id="gauge-needle" aria-hidden="true" style="transform: rotate(-90deg)">
+                  <path class="needle-shadow" d="M260 240 L260 54"></path>
+                  <path class="needle-stem" d="M260 240 L260 54"></path>
+                  <circle class="needle-cap" cx="260" cy="240" r="12"></circle>
+                  <circle class="needle-center" cx="260" cy="240" r="5"></circle>
+                </g>
+              </svg>
+              <div class="gauge-center-mark" aria-hidden="true">
+                <svg class="fuel-pump-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M3 22h12" />
+                  <path d="M4 9h10" />
+                  <path d="M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18" />
+                  <path d="M14 6h1a2 2 0 0 1 2 2v4" />
+                  <path d="m17 5 2 2v11a2 2 0 0 1-2 2h-1" />
+                  <path d="M8 6h3" />
+                </svg>
+              </div>
+              <div class="gauge-reading" aria-live="polite">
+                <strong><span id="consumption">—</span><small>%</small></strong>
+                <span id="fuel-status">Loading range status…</span>
+              </div>
+            </div>
+            <div class="gauge-meta">
+              <span>Fuel remaining <strong id="fuel-remaining">—</strong></span>
+              <span id="gauge-summary">Typical daily movement reference</span>
+            </div>
+            <details class="detail-disclosure range-breakdown">
+              <summary>View calculation breakdown <span>+</span></summary>
+              <div class="breakdown-grid">
+                <div><span>Historical ATR reference</span><strong id="atr-reference">—</strong></div>
+                <div><span>Today's high</span><strong id="session-high">—</strong></div>
+                <div><span>Today's low</span><strong id="session-low">—</strong></div>
+                <div><span>Observed range</span><strong id="observed-range">—</strong></div>
+                <div><span>Remaining expansion allowance</span><strong id="remaining">—</strong></div>
+                <div><span>Beyond reference</span><strong id="range-exceeded">—</strong></div>
+              </div>
+              <p class="detail-note">Remaining expansion is the distance between today's observed range and the historical reference. It describes range size, not directional movement.</p>
+            </details>
+          </section>
+
+          <section class="targets-panel" aria-labelledby="targets-title">
+            <div class="targets-title-row">
+              <h3 id="targets-title">Take-profit references</h3>
+              <div class="direction-toggle" role="group" aria-label="Trade direction">
+                <button class="direction-button is-active" data-direction="buy" aria-pressed="true">Buy <span aria-hidden="true">↑</span></button>
+                <button class="direction-button" data-direction="sell" aria-pressed="false">Sell <span aria-hidden="true">↓</span></button>
+              </div>
+            </div>
+            <p class="targets-intro">Choose a side. Open a row for its distance and formula.</p>
+            <div class="target-table" aria-label="Take-profit reference table">
+              <div class="targets-head" aria-hidden="true"><span>Range %</span><span>Target price</span><span>Distance from entry</span><span></span></div>
+              <div id="target-list" class="target-list"><div class="target-empty">Loading target references…</div></div>
+            </div>
+            <div class="target-note"><span class="legend-line"></span><span>Planning references · not guarantees or signals</span></div>
+            <details class="detail-disclosure risk-disclosure">
+              <summary>Adjust entry and assess risk <span>+</span></summary>
+              <div class="risk-fields">
+                <label class="field-label" for="entry-price">Planned entry price</label>
+                <div class="input-wrap"><span>$</span><input id="entry-price" type="number" inputmode="decimal" step="any" placeholder="Current price"></div>
+                <label class="field-label" for="stop-price">Optional stop-loss price</label>
+                <div class="input-wrap"><span>$</span><input id="stop-price" type="number" inputmode="decimal" step="any" placeholder="Add a stop-loss" aria-describedby="stop-help stop-error"></div>
+                <p class="field-error" id="stop-error" role="alert" hidden></p>
+                <p class="input-help" id="stop-help">For a Buy, a stop sits below entry. For a Sell, it sits above. RangeFuel does not decide whether the risk is acceptable.</p>
+              </div>
+            </details>
+            <details class="detail-disclosure explanation-disclosure">
+              <summary>Why this target is shown <span>+</span></summary>
+              <p class="explanation" id="explanation">Loading the calculation…</p>
+            </details>
+          </section>
+        </div>
+      </section>
+
+      <section class="secondary-section" id="evidence" aria-label="Secondary information">
+        <details class="secondary-disclosure">
+          <summary><span>Historical evidence &amp; limitations</span><small>Open only if you want the research context</small><b>+</b></summary>
+          <div class="secondary-body">
+            <div class="provenance-copy"><h2>Evidence stays close at hand.</h2><p>RangeFuel reads CoinGecko token OHLCV for verified Solana assets, aggregates completed candles into UTC sessions, and keeps the current price separate from the historical reference.</p><a class="text-link" href="/methodology">Read the full methodology <span aria-hidden="true">↗</span></a></div>
+            <div class="evidence-table-wrap"><table class="evidence-table"><thead><tr><th>Asset</th><th>Target hit rate</th><th>Matched baseline</th><th>Improvement</th><th>Events</th><th>120% overshoot</th></tr></thead><tbody id="evidence-body"><tr><td colspan="6">Loading validation results…</td></tr></tbody></table><p class="evidence-note">Historical target-hit rates are not profitable trade rates. They do not validate a future direction or guarantee a target.</p></div>
+          </div>
+        </details>
+      </section>
+
+      <details class="utility-disclosure">
+        <summary><span>Historical replay</span><small>Walk through a stored CoinGecko candle</small><b>+</b></summary>
+        <div class="utility-body"><p>Replay a fixed research candle to demonstrate the workflow without presenting history as live data.</p><button class="replay-button" id="replay-button">Load historical replay <span aria-hidden="true">↗</span></button></div>
+      </details>
+    </main>
+
+    <footer class="footer"><span>RangeFuel · trade planning for tokenized assets on Solana</span><span>Powered by CoinGecko. Built for Solana.</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

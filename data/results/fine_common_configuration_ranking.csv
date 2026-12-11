@@ -1,0 +1,101 @@
+source_kind,timeframe,reference,reference_label,assets,asset_count,min_target_delta_ci_low_pp,min_target_delta_pp,min_target_hit_rate_pct,total_target_eligible,all_assets_q_below_10pct
+token,1D,atr_3d,"ATR, 3d","tokenized_gold, tokenized_sp500",2,17.164699842708952,33.19953303482849,63.576158940397356,282,True
+token,1D,hl_3d,"average high-low, 3d","tokenized_gold, tokenized_sp500",2,17.011338574566835,33.19953303482849,63.576158940397356,287,True
+token,1D,hl_max,maximum of high-low averages,"tokenized_gold, tokenized_sp500",2,15.217821208103501,36.44294738278922,55.294117647058826,181,True
+token,1D,atr_min,minimum of ATR averages,"tokenized_gold, tokenized_sp500",2,15.064048633693941,32.24282483642837,65.359477124183,270,True
+token,1D,hl_min,minimum of high-low averages,"tokenized_gold, tokenized_sp500",2,14.665299143214666,31.83911722946693,65.359477124183,272,True
+token,1D,atr_7d,"ATR, 7d","tokenized_gold, tokenized_sp500",2,14.524115159367632,33.464744331141,55.118110236220474,241,True
+token,1D,atr_max,maximum of ATR averages,"tokenized_gold, tokenized_sp500",2,14.43278453497876,35.92332105869146,55.294117647058826,179,True
+token,1D,hl_7d,"average high-low, 7d","tokenized_gold, tokenized_sp500",2,13.580677232872063,33.464744331141,55.118110236220474,241,True
+token,1D,hl_14d,"average high-low, 14d","tokenized_gold, tokenized_sp500",2,13.441131301672485,30.664680857911435,64.54545454545455,215,True
+token,1D,atr_14d,"ATR, 14d","tokenized_gold, tokenized_sp500",2,13.301833503154414,30.53435425253785,64.54545454545455,212,True
+token,4h,atr_3d,"ATR, 3d","tokenized_gold, tokenized_sp500",2,11.416409142148137,22.256843868319134,79.46428571428571,1546,True
+token,4h,hl_3d,"average high-low, 3d","tokenized_gold, tokenized_sp500",2,11.224531002214793,22.32438976935104,79.48717948717949,1550,True
+token,1h,hl_max,maximum of high-low averages,"tokenized_gold, tokenized_sp500",2,8.89124878492174,14.126484273810405,92.40437158469945,4646,True
+token,1h,atr_max,maximum of ATR averages,"tokenized_gold, tokenized_sp500",2,8.606556726116267,14.13276632122501,92.45489338436303,4634,True
+token,1h,atr_7d,"ATR, 7d","tokenized_gold, tokenized_sp500",2,8.342452754365826,11.23237696815119,92.90713952403173,5281,True
+token,1h,hl_7d,"average high-low, 7d","tokenized_gold, tokenized_sp500",2,8.301381695690461,11.12605457180234,92.91375291375292,5293,True
+token,4h,atr_max,maximum of ATR averages,"tokenized_gold, tokenized_sp500",2,7.107688112302878,21.662214805816156,76.0061919504644,1193,True
+token,30m,atr_7d,"ATR, 7d","tokenized_gold, tokenized_sp500",2,6.915751827285869,7.995318592608737,94.71995332555426,7943,True
+token,4h,hl_max,maximum of high-low averages,"tokenized_gold, tokenized_sp500",2,6.811549508362785,21.662214805816156,75.8887171561051,1194,True
+token,30m,hl_7d,"average high-low, 7d","tokenized_gold, tokenized_sp500",2,6.765084343533704,7.9176634253737985,94.72149314669,7936,True
+token,1h,atr_14d,"ATR, 14d","tokenized_gold, tokenized_sp500",2,6.7646363696333225,10.491863808385082,92.65066144047036,4976,True
+token,30m,atr_14d,"ATR, 14d","tokenized_gold, tokenized_sp500",2,6.738996761819088,7.3091305628700365,94.88636363636364,7234,True
+token,1h,hl_3d,"average high-low, 3d","tokenized_gold, tokenized_sp500",2,6.5885020163562364,13.611154635236176,92.28584950307621,5195,True
+token,1h,atr_3d,"ATR, 3d","tokenized_gold, tokenized_sp500",2,6.580049314884154,13.658470069792095,92.3368022705771,5203,True
+token,30m,hl_14d,"average high-low, 14d","tokenized_gold, tokenized_sp500",2,6.567089260768462,7.319826696415131,94.87828011381599,7207,True
+token,1h,hl_14d,"average high-low, 14d","tokenized_gold, tokenized_sp500",2,6.489801717880312,10.417692254637489,92.57985257985258,4976,True
+pool,1h,atr_max,maximum of ATR averages,"tokenized_gold, tokenized_sp500",2,6.402192572964885,9.967861102450746,91.28911723493694,6111,True
+pool,1h,hl_max,maximum of high-low averages,"tokenized_gold, tokenized_sp500",2,6.337878904540509,9.967861102450746,91.28911723493694,6112,True
+pool,1D,hl_14d,"average high-low, 14d","tokenized_gold, tokenized_sp500",2,6.292989225384618,21.497181422153012,58.82352941176471,309,True
+token,30m,atr_3d,"ATR, 3d","tokenized_gold, tokenized_sp500",2,6.088960493704526,9.594816644448578,95.16633494455502,8038,True
+pool,1D,atr_14d,"ATR, 14d","tokenized_gold, tokenized_sp500",2,6.021056673920582,21.497181422153012,58.82352941176471,306,True
+pool,1h,atr_14d,"ATR, 14d","tokenized_gold, tokenized_sp500",2,5.980043371582263,8.934091759229757,92.65066144047036,6689,True
+token,30m,atr_max,maximum of ATR averages,"tokenized_gold, tokenized_sp500",2,5.874878528537584,9.666548869345192,94.11764705882352,7432,True
+token,30m,hl_max,maximum of high-low averages,"tokenized_gold, tokenized_sp500",2,5.867736393855158,9.65061057728603,94.11764705882352,7419,True
+pool,1h,hl_14d,"average high-low, 14d","tokenized_gold, tokenized_sp500",2,5.752211532088359,8.934091759229757,92.57985257985258,6683,True
+token,30m,hl_3d,"average high-low, 3d","tokenized_gold, tokenized_sp500",2,5.616814004905256,9.541776885520584,95.13236549957301,8036,True
+pool,30m,atr_max,maximum of ATR averages,"tokenized_gold, tokenized_sp500",2,5.392312336107224,7.8660506756637565,94.11764705882352,11210,True
+token,30m,atr_min,minimum of ATR averages,"tokenized_gold, tokenized_sp500",2,5.3663415823522636,6.55449611192492,95.68028210402586,7339,True
+pool,1h,atr_3d,"ATR, 3d","tokenized_gold, tokenized_sp500",2,5.349980045735565,8.590999049470309,92.3368022705771,7328,True
+pool,1h,atr_7d,"ATR, 7d","tokenized_gold, tokenized_sp500",2,5.3329378694457334,8.787468663918565,92.7797833935018,7129,True
+token,30m,hl_min,minimum of high-low averages,"tokenized_gold, tokenized_sp500",2,5.3328550070563985,6.534537377780849,95.66755083996463,7321,True
+pool,1h,hl_7d,"average high-low, 7d","tokenized_gold, tokenized_sp500",2,5.304711596541531,8.787468663918565,92.7797833935018,7131,True
+pool,30m,hl_max,maximum of high-low averages,"tokenized_gold, tokenized_sp500",2,5.302131750073239,7.8660506756637565,94.11764705882352,11210,True
+pool,1h,hl_3d,"average high-low, 3d","tokenized_gold, tokenized_sp500",2,5.2484339103324045,8.590999049470309,92.28584950307621,7327,True
+pool,30m,atr_7d,"ATR, 7d","tokenized_gold, tokenized_sp500",2,4.904268716297937,6.811575910664885,94.71995332555426,12709,True
+pool,30m,hl_7d,"average high-low, 7d","tokenized_gold, tokenized_sp500",2,4.84023844220466,6.811575910664885,94.72149314669,12710,True
+pool,30m,hl_3d,"average high-low, 3d","tokenized_gold, tokenized_sp500",2,4.614648908744977,6.4327512588738,95.13236549957301,13309,True
+pool,30m,atr_3d,"ATR, 3d","tokenized_gold, tokenized_sp500",2,4.599896310272213,6.428694808327527,95.16633494455502,13310,True
+pool,30m,atr_14d,"ATR, 14d","tokenized_gold, tokenized_sp500",2,4.5455924377119805,6.7656244756320945,94.88636363636364,11801,True
+token,1h,hl_min,minimum of high-low averages,"tokenized_gold, tokenized_sp500",2,4.533822250434526,9.120970852888426,92.11242067089755,5092,True
+pool,30m,hl_14d,"average high-low, 14d","tokenized_gold, tokenized_sp500",2,4.4792461293750305,6.765626802457445,94.87828011381599,11797,True
+pool,1h,atr_min,minimum of ATR averages,"tokenized_gold, tokenized_sp500",2,4.433460901533266,7.264745048221019,92.1373700858563,7175,True
+token,1h,atr_min,minimum of ATR averages,"tokenized_gold, tokenized_sp500",2,4.355370131482631,9.193351555363163,92.1373700858563,5106,True
+pool,1h,hl_min,minimum of high-low averages,"tokenized_gold, tokenized_sp500",2,4.281326180001334,7.264745048221019,92.11242067089755,7168,True
+pool,15m,hl_max,maximum of high-low averages,"tokenized_gold, tokenized_sp500",2,3.5659611546770495,5.284542179863964,96.53248306098047,19350,True
+pool,30m,atr_min,minimum of ATR averages,"tokenized_gold, tokenized_sp500",2,3.549471416229935,4.8648446504966945,95.68028210402586,12509,True
+pool,15m,atr_max,maximum of ATR averages,"tokenized_gold, tokenized_sp500",2,3.547789556093613,5.284560470329054,96.53248306098047,19349,True
+pool,30m,hl_min,minimum of high-low averages,"tokenized_gold, tokenized_sp500",2,3.5086876268497824,4.867011401688045,95.66755083996463,12503,True
+pool,15m,hl_7d,"average high-low, 7d","tokenized_gold, tokenized_sp500",2,3.505161053371475,4.614433471455297,97.0154964606849,21218,True
+pool,15m,atr_7d,"ATR, 7d","tokenized_gold, tokenized_sp500",2,3.474917798549023,4.613820830907536,97.01263883569513,21211,True
+pool,1D,atr_min,minimum of ATR averages,"tokenized_gold, tokenized_sp500",2,3.3391118388559224,17.496296057294604,60.26785714285714,341,True
+pool,15m,hl_3d,"average high-low, 3d","tokenized_gold, tokenized_sp500",2,3.2686769612208773,4.2837825998794425,96.93629740332523,22382,True
+pool,1D,hl_min,minimum of high-low averages,"tokenized_gold, tokenized_sp500",2,3.24807697995854,17.496296057294604,60.26785714285714,343,True
+pool,15m,atr_3d,"ATR, 3d","tokenized_gold, tokenized_sp500",2,3.232214358261497,4.283758274311998,96.93515230797982,22377,True
+pool,4h,hl_min,minimum of high-low averages,"tokenized_gold, tokenized_sp500",2,3.08824313995058,10.97004095082556,82.06785137318255,1924,True
+pool,4h,atr_min,minimum of ATR averages,"tokenized_gold, tokenized_sp500",2,2.995221244795826,10.97004095082556,82.06785137318255,1922,True
+pool,15m,hl_14d,"average high-low, 14d","tokenized_gold, tokenized_sp500",2,2.9087885874147346,4.305536214059722,96.99431356620633,19488,True
+pool,15m,atr_14d,"ATR, 14d","tokenized_gold, tokenized_sp500",2,2.8980597943638857,4.3057036152330985,96.9937030266098,19487,True
+token,4h,atr_14d,"ATR, 14d","tokenized_gold, tokenized_sp500",2,2.870573050697347,19.17407941964543,77.42749054224464,1427,True
+token,15m,hl_max,maximum of high-low averages,"tokenized_gold, tokenized_sp500",2,2.8627013269949306,4.954485841824771,96.53248306098047,10941,True
+token,15m,atr_7d,"ATR, 7d","tokenized_gold, tokenized_sp500",2,2.7918641300474496,3.4696114213873557,97.01263883569513,10879,True
+token,15m,hl_7d,"average high-low, 7d","tokenized_gold, tokenized_sp500",2,2.7416770919938145,3.4149941604308265,97.0154964606849,10893,True
+token,15m,atr_max,maximum of ATR averages,"tokenized_gold, tokenized_sp500",2,2.611151867917305,4.9537433850402595,96.53248306098047,10938,True
+token,15m,atr_14d,"ATR, 14d","tokenized_gold, tokenized_sp500",2,2.4506708610909964,3.403759924370859,96.9937030266098,9726,True
+token,15m,atr_3d,"ATR, 3d","tokenized_gold, tokenized_sp500",2,2.412906530049922,4.611718291217672,96.93515230797982,11494,True
+pool,15m,atr_min,minimum of ATR averages,"tokenized_gold, tokenized_sp500",2,2.4032148306614154,3.0058104736031006,97.42822966507177,20095,True
+pool,15m,hl_min,minimum of high-low averages,"tokenized_gold, tokenized_sp500",2,2.4025498954067634,3.005981126305983,97.4292546831407,20100,True
+pool,4h,hl_3d,"average high-low, 3d","tokenized_gold, tokenized_sp500",2,2.3657738531125734,13.630869304973153,80.29141104294479,1957,True
+token,15m,hl_14d,"average high-low, 14d","tokenized_gold, tokenized_sp500",2,2.3657216857890386,3.4062339791214833,96.99431356620633,9721,True
+token,4h,atr_min,minimum of ATR averages,"tokenized_gold, tokenized_sp500",2,2.3321263449047676,17.018966735709036,79.34322033898306,1628,True
+token,15m,hl_3d,"average high-low, 3d","tokenized_gold, tokenized_sp500",2,2.3096807825025434,4.613353834296102,96.93629740332523,11493,True
+pool,4h,atr_3d,"ATR, 3d","tokenized_gold, tokenized_sp500",2,2.2726443430860828,13.630869304973153,80.29141104294479,1954,True
+token,4h,hl_14d,"average high-low, 14d","tokenized_gold, tokenized_sp500",2,2.2089178561701504,19.064904825258967,77.32997481108312,1430,True
+pool,4h,hl_7d,"average high-low, 7d","tokenized_gold, tokenized_sp500",2,2.141812636159406,12.133746401363206,79.46645109135004,1875,True
+token,4h,hl_min,minimum of high-low averages,"tokenized_gold, tokenized_sp500",2,2.126614332265389,17.102891238908803,79.47089947089947,1631,True
+pool,4h,atr_7d,"ATR, 7d","tokenized_gold, tokenized_sp500",2,1.939544427909699,12.133746401363206,79.46645109135004,1873,True
+token,15m,atr_min,minimum of ATR averages,"tokenized_gold, tokenized_sp500",2,1.8627861253611468,2.941790317105644,97.42822966507177,9607,True
+token,15m,hl_min,minimum of high-low averages,"tokenized_gold, tokenized_sp500",2,1.776872823897588,2.887122491785229,97.4292546831407,9613,True
+token,4h,atr_7d,"ATR, 7d","tokenized_gold, tokenized_sp500",2,1.2376690574563702,19.42362286789875,76.76537585421413,1514,True
+pool,1D,atr_3d,"ATR, 3d","tokenized_gold, tokenized_sp500",2,0.7950979362492174,18.159272175005558,56.30630630630631,353,True
+pool,4h,atr_max,maximum of ATR averages,"tokenized_gold, tokenized_sp500",2,0.618071787793509,13.77095750043976,76.03464870067373,1586,True
+pool,4h,hl_max,maximum of high-low averages,"tokenized_gold, tokenized_sp500",2,0.5551158783393266,13.77095750043976,76.03464870067373,1586,True
+pool,4h,hl_14d,"average high-low, 14d","tokenized_gold, tokenized_sp500",2,0.5372452649467964,11.452037467533172,79.68885047536733,1793,True
+pool,1D,hl_3d,"average high-low, 3d","tokenized_gold, tokenized_sp500",2,0.5100684962333261,18.159272175005558,56.30630630630631,358,True
+token,4h,hl_7d,"average high-low, 7d","tokenized_gold, tokenized_sp500",2,0.4892983433329388,19.48995563672484,76.87927107061503,1516,True
+pool,4h,atr_14d,"ATR, 14d","tokenized_gold, tokenized_sp500",2,0.1484282697576314,11.452037467533172,79.68885047536733,1791,True
+pool,1D,atr_7d,"ATR, 7d","tokenized_gold, tokenized_sp500",2,-0.16663142933617284,15.575506004889746,53.21100917431193,332,True
+pool,1D,atr_max,maximum of ATR averages,"tokenized_gold, tokenized_sp500",2,-0.21681881597793987,18.3415672994752,51.162790697674424,266,True
+pool,1D,hl_7d,"average high-low, 7d","tokenized_gold, tokenized_sp500",2,-0.23786475684905448,15.575506004889746,53.21100917431193,332,True
+pool,1D,hl_max,maximum of high-low averages,"tokenized_gold, tokenized_sp500",2,-0.24487222210491125,18.3415672994752,51.162790697674424,268,True

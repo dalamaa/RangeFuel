@@ -1,0 +1,361 @@
+"""RangeFuel MVP web application.
+
+The app is intentionally small: Flask serves the trade-planning surface and
+the server owns CoinGecko credentials, market requests, caching, and all range
+calculations.  The browser only receives sanitized market and planning data.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+import requests
+from flask import Flask, jsonify, render_template, request
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+DATA_DIR = PROJECT_ROOT / "data"
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+from config import get_coingecko_api_key  # noqa: E402
+from mvp_calculations import analyze_daily_session, target_rows, validate_stop  # noqa: E402
+
+
+API_ROOT = "https://pro-api.coingecko.com/api/v3"
+NETWORK = "solana"
+LIVE_CACHE_SECONDS = 45
+
+ASSETS: dict[str, dict[str, str]] = {
+    "gold": {
+        "asset_id": "pax-gold",
+        "research_key": "tokenized_gold",
+        "name": "PAX Gold",
+        "short_name": "Tokenized gold",
+        "symbol": "PAXG",
+        "token_address": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
+        "pool_name": "PAXG / USDC",
+    },
+    "sp500": {
+        "asset_id": "sp500-xstock",
+        "research_key": "tokenized_sp500",
+        "name": "SP500 xStock",
+        "short_name": "Tokenized S&P 500",
+        "symbol": "SPYX",
+        "token_address": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+        "pool_name": "SPYx / USDC",
+    },
+}
+
+
+class MarketDataError(RuntimeError):
+    """A safe, user-facing market data error with no request secrets."""
+
+
+class CoinGeckoLiveClient:
+    """Small cached client for the token identity and token OHLCV endpoints."""
+
+    def __init__(self, cache_dir: Path):
+        self.api_key = get_coingecko_api_key()
+        self.cache_dir = cache_dir
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.session = requests.Session()
+        self.session.headers.update({"accept": "application/json"})
+        if self.api_key:
+            self.session.headers.update({"x-cg-pro-api-key": self.api_key})
+
+    def get_json(self, path: str, params: dict[str, Any], cache_name: str) -> Any:
+        if not self.api_key:
+            raise MarketDataError("CoinGecko API key is not configured on the server.")
+        cache_path = self.cache_dir / cache_name
+        if cache_path.exists() and time.time() - cache_path.stat().st_mtime < LIVE_CACHE_SECONDS:
+            try:
+                return json.loads(cache_path.read_text())
+            except (OSError, ValueError):
+                pass
+        try:
+            response = self.session.get(f"{API_ROOT}{path}", params=params, timeout=20)
+        except requests.RequestException as exc:
+            raise MarketDataError("CoinGecko could not be reached right now.") from exc
+        if response.status_code != 200:
+            # Do not send response bodies or request details to the browser.
+            raise MarketDataError(f"CoinGecko returned HTTP {response.status_code}.")
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise MarketDataError("CoinGecko returned an unreadable response.") from exc
+        try:
+            cache_path.write_text(json.dumps(payload))
+        except OSError:
+            # A read-only deployment can still serve the response.
+            pass
+        return payload
+
+
+def _asset(asset_key: str) -> dict[str, str]:
+    if asset_key not in ASSETS:
+        raise MarketDataError("Choose one of the supported tokenized assets.")
+    return ASSETS[asset_key]
+
+
+def _load_history(asset: dict[str, str]) -> pd.DataFrame:
+    path = DATA_DIR / "raw" / asset["asset_id"] / "fine" / "token_ohlcv_5m_recent_90d.csv"
+    if not path.exists():
+        raise MarketDataError("The validated 5-minute history is not available in this deployment.")
+    try:
+        frame = pd.read_csv(path)
+    except (OSError, pd.errors.ParserError) as exc:
+        raise MarketDataError("The historical market data could not be read.") from exc
+    frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True, errors="coerce")
+    for column in ("open", "high", "low", "close", "volume"):
+        if column in frame.columns:
+            frame[column] = pd.to_numeric(frame[column], errors="coerce")
+    frame = frame.dropna(subset=["timestamp", "open", "high", "low", "close"])
+    frame = frame[(frame[["open", "high", "low", "close"]] > 0).all(axis=1)]
+    return frame.drop_duplicates("timestamp").sort_values("timestamp").reset_index(drop=True)
+
+
+def _parse_ohlcv(payload: Any) -> pd.DataFrame:
+    rows = (((payload or {}).get("data") or {}).get("attributes") or {}).get("ohlcv_list") or []
+    valid = [row for row in rows if isinstance(row, list) and len(row) >= 6]
+    if not valid:
+        return pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume"])
+    frame = pd.DataFrame(valid, columns=["timestamp_s", "open", "high", "low", "close", "volume"])
+    frame["timestamp"] = pd.to_datetime(pd.to_numeric(frame["timestamp_s"]), unit="s", utc=True, errors="coerce")
+    for column in ("open", "high", "low", "close", "volume"):
+        frame[column] = pd.to_numeric(frame[column], errors="coerce")
+    frame = frame.dropna(subset=["timestamp", "open", "high", "low", "close"])
+    return frame[["timestamp", "open", "high", "low", "close", "volume"]]
+
+
+def _merge_frames(history: pd.DataFrame, live: pd.DataFrame) -> pd.DataFrame:
+    if live.empty:
+        return history
+    merged = pd.concat([history, live], ignore_index=True)
+    return merged.drop_duplicates("timestamp", keep="last").sort_values("timestamp").reset_index(drop=True)
+
+
+def _load_evidence() -> list[dict[str, Any]]:
+    # The decision report names token / 1D / ATR-7d as the validated common
+    # configuration. Prefer the current configuration summary because the
+    # selected-confirmation export can be regenerated by later experiments.
+    path = DATA_DIR / "results" / "fine_configuration_summary.csv"
+    if not path.exists():
+        return []
+    rows = pd.read_csv(path)
+    rows = rows[
+        (rows["source_kind"] == "token")
+        & (rows["timeframe"] == "1D")
+        & (rows["period"] == "recent_90d")
+        & (rows["reference"] == "atr_7d")
+    ]
+    rows = (
+        rows.sort_values(["asset", "event_count", "target_eligible"])
+        .groupby("asset", as_index=False, sort=False)
+        .tail(1)
+    )
+    output: list[dict[str, Any]] = []
+    for _, row in rows.iterrows():
+        asset_key = "gold" if row["asset"] == "tokenized_gold" else "sp500"
+        output.append(
+            {
+                "asset_key": asset_key,
+                "asset": ASSETS[asset_key]["short_name"],
+                "event_count": int(row["event_count"]),
+                "eligible_count": int(row["target_eligible"]),
+                "target_hit_rate_pct": float(row["target_hit_rate_pct"]),
+                "target_hit_ci_low_pct": float(row["target_hit_block_ci_low_pct"]),
+                "target_hit_ci_high_pct": float(row["target_hit_block_ci_high_pct"]),
+                "baseline_pct": float(row["baseline_target_hit_rate_pct"]),
+                "delta_pp": float(row["target_delta_pp"]),
+                "delta_ci_low_pp": float(row["target_delta_block_ci_low_pp"]),
+                "overshoot_pct": float(row["range_overshoot_120pct"]),
+            }
+        )
+    return output
+
+
+def _replay_timestamp(frame: pd.DataFrame) -> pd.Timestamp:
+    """Pick a deterministic, clearly historical replay point from stored data."""
+
+    requested = pd.Timestamp("2026-10-15T12:00:00Z")
+    eligible = frame[frame["timestamp"] <= requested]
+    if eligible.empty:
+        return frame["timestamp"].iloc[len(frame) // 2]
+    return eligible["timestamp"].iloc[-1]
+
+
+def _money(value: float | None) -> str | None:
+    if value is None:
+        return None
+    magnitude = abs(value)
+    decimals = 2 if magnitude >= 1 else 4
+    return f"{value:,.{decimals}f}"
+
+
+def _explanation(analysis: dict[str, Any], targets: list[dict[str, Any]], direction: str) -> str:
+    consumption = analysis["range_consumption_pct"]
+    standard = next((row for row in targets if row["label"] == "100%"), None)
+    direction_word = "Buy" if direction == "buy" else "Sell"
+    if standard is None:
+        return "The standard reference is unavailable until enough completed daily candles are loaded."
+    if not standard["target_ahead"]:
+        return (
+            f"Today's range has reached {consumption:.0f}% of its {analysis['historical_reference_days']}-day ATR reference. "
+            f"The standard {direction_word} target is already behind the planned entry, so review the trade before chasing it."
+        )
+    return (
+        f"Today's range has reached {consumption:.0f}% of its {analysis['historical_reference_days']}-day ATR reference. "
+        f"The standard {direction_word} target is {_money(standard['directional_distance'])} away "
+        f"({standard['movement_pct']:.2f}%). These are planning references, not guarantees."
+    )
+
+
+def build_dashboard(asset_key: str, mode: str, direction: str, entry_arg: str | None, stop_arg: str | None, reference_days: int = 7) -> dict[str, Any]:
+    asset = _asset(asset_key)
+    history = _load_history(asset)
+    client = CoinGeckoLiveClient(DATA_DIR / "cache")
+    stale = False
+    stale_reason: str | None = None
+    live_price: float | None = None
+    live_candles = pd.DataFrame()
+    replay_at: pd.Timestamp | None = None
+    fetched_at = datetime.now(timezone.utc)
+
+    if mode == "replay":
+        replay_at = _replay_timestamp(history)
+        visible = history[history["timestamp"] <= replay_at].copy()
+        analysis = analyze_daily_session(visible, current_price=float(visible.iloc[-1]["close"]), as_of=replay_at, reference_days=reference_days)
+        price_timestamp = replay_at
+        freshness = "Historical replay"
+    else:
+        try:
+            token_payload = client.get_json(
+                f"/onchain/networks/{NETWORK}/tokens/{asset['token_address']}",
+                {"include": "top_pools"},
+                f"mvp_{asset_key}_token.json",
+            )
+            attributes = ((token_payload or {}).get("data") or {}).get("attributes") or {}
+            live_price = float(attributes.get("price_usd")) if attributes.get("price_usd") is not None else None
+            live_candles = _parse_ohlcv(
+                client.get_json(
+                    f"/onchain/networks/{NETWORK}/tokens/{asset['token_address']}/ohlcv/minute",
+                    {
+                        "aggregate": 5,
+                        "before_timestamp": int(time.time()),
+                        "limit": 1000,
+                        "currency": "usd",
+                        "include_empty_intervals": "true",
+                    },
+                    f"mvp_{asset_key}_ohlcv_5m.json",
+                )
+            )
+            if live_price is None or live_candles.empty:
+                raise MarketDataError("CoinGecko did not return a current price and candle set.")
+            merged = _merge_frames(history, live_candles)
+            analysis = analyze_daily_session(merged, current_price=live_price, as_of=pd.Timestamp.now(tz="UTC"), reference_days=reference_days)
+            price_timestamp = live_candles["timestamp"].max()
+            freshness = "Live CoinGecko data"
+        except MarketDataError as exc:
+            stale = True
+            stale_reason = str(exc)
+            replay_at = history["timestamp"].iloc[-1]
+            visible = history[history["timestamp"] <= replay_at].copy()
+            analysis = analyze_daily_session(visible, current_price=float(visible.iloc[-1]["close"]), as_of=replay_at, reference_days=reference_days)
+            price_timestamp = replay_at
+            freshness = "Stored CoinGecko snapshot"
+
+    try:
+        entry = float(entry_arg) if entry_arg not in (None, "") else float(analysis["current_price"])
+    except (TypeError, ValueError):
+        entry = float(analysis["current_price"])
+    try:
+        stop = float(stop_arg) if stop_arg not in (None, "") else None
+    except (TypeError, ValueError):
+        stop = None
+    stop_error = validate_stop(direction, entry, stop)
+    valid_stop = None if stop_error else stop
+    targets = target_rows(analysis, direction, entry, valid_stop)
+    consumption = float(analysis["range_consumption_pct"])
+
+    return {
+        "asset": {
+            "key": asset_key,
+            "name": asset["name"],
+            "short_name": asset["short_name"],
+            "symbol": asset["symbol"],
+            "pool_name": asset["pool_name"],
+        },
+        "mode": mode,
+        "is_replay": mode == "replay",
+        "status": "stale" if stale else ("replay" if mode == "replay" else "live"),
+        "stale_reason": stale_reason,
+        "freshness": freshness,
+        "fetched_at": fetched_at.isoformat(),
+        "price_timestamp": price_timestamp.isoformat(),
+        "analysis": analysis,
+        "targets": targets,
+        "direction": direction,
+        "reference_days": reference_days,
+        "entry": entry,
+        "stop": valid_stop,
+        "stop_error": stop_error,
+        "explanation": _explanation(analysis, targets, direction),
+        "warning": consumption >= 90.0,
+        "coingecko": {
+            "provider": "CoinGecko Analyst API",
+            "network": "Solana",
+            "source": "On-chain token OHLCV, 5-minute candles aggregated into UTC daily sessions",
+        },
+        "evidence": _load_evidence(),
+    }
+
+
+app = Flask(__name__)
+
+
+@app.get("/")
+def index() -> str:
+    return render_template("index.html")
+
+
+@app.get("/methodology")
+def methodology() -> str:
+    return render_template("methodology.html", evidence=_load_evidence())
+
+
+@app.get("/healthz")
+def healthz() -> tuple[Any, int]:
+    return jsonify({"status": "ok", "service": "rangefuel"}), 200
+
+
+@app.get("/api/dashboard")
+def dashboard_api() -> tuple[Any, int]:
+    asset_key = request.args.get("asset", "gold")
+    mode = request.args.get("mode", "live")
+    direction = request.args.get("direction", "buy")
+    try:
+        reference_days = int(request.args.get("reference", "7"))
+    except (TypeError, ValueError):
+        reference_days = 7
+    if reference_days not in {3, 7}:
+        reference_days = 7
+    if mode not in {"live", "replay"}:
+        mode = "live"
+    if direction not in {"buy", "sell"}:
+        direction = "buy"
+    try:
+        return jsonify(build_dashboard(asset_key, mode, direction, request.args.get("entry"), request.args.get("stop"), reference_days))
+    except MarketDataError as exc:
+        return jsonify({"error": str(exc), "status": "error"}), 503
+    except (ValueError, KeyError) as exc:
+        return jsonify({"error": "The selected market data is not usable right now.", "status": "error"}), 422
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=int(os.getenv("PORT", "5000")), debug=False)
