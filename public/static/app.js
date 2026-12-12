@@ -104,8 +104,8 @@
     $("#consumption").textContent = percentageValue(Math.max(0, consumption));
     $("#fuel-status").textContent = status.label;
     $("#fuel-status").title = status.copy;
-    $("#gauge-reference").textContent = data.reference_days + "-day ATR";
-    $("#gauge-summary").textContent = "Compared with the " + data.reference_days + "-day ATR";
+    $("#gauge-reference").textContent = data.reference_days + "-day average";
+    $("#gauge-summary").textContent = "Compared with the " + data.reference_days + "-day average";
     $("#fuel-remaining").textContent = percentageValue(Math.max(0, 100 - consumption)) + "%";
     $("#session-high").textContent = price(analysis.session_high);
     $("#session-low").textContent = price(analysis.session_low);

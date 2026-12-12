@@ -217,11 +217,11 @@ def _explanation(analysis: dict[str, Any], targets: list[dict[str, Any]], direct
         return "The standard reference is unavailable until enough completed daily candles are loaded."
     if not standard["target_ahead"]:
         return (
-            f"Today's range has reached {consumption:.0f}% of its {analysis['historical_reference_days']}-day ATR reference. "
+            f"Today's move has reached {consumption:.0f}% of its {analysis['historical_reference_days']}-day average. "
             f"The standard {direction_word} target is already behind the planned entry, so review the trade before chasing it."
         )
     return (
-        f"Today's range has reached {consumption:.0f}% of its {analysis['historical_reference_days']}-day ATR reference. "
+        f"Today's move has reached {consumption:.0f}% of its {analysis['historical_reference_days']}-day average. "
         f"The standard {direction_word} target is {_money(standard['directional_distance'])} away "
         f"({standard['movement_pct']:.2f}%). These are planning references, not guarantees."
     )

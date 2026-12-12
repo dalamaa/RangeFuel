@@ -25,7 +25,7 @@
         <a href="#evidence">Evidence</a>
         <a href="/methodology">Methodology</a>
       </nav>
-      <div class="provider-chip"><span class="provider-dot"></span> CoinGecko · Solana</div>
+      <div class="provider-chip"><span class="provider-dot"></span> Tokenized gold and S&amp;P 500 on Solana</div>
     </header>
 
     <main id="main-content">
@@ -34,7 +34,7 @@
           <h1 id="page-title">How much fuel is left in today's move?</h1>
           <p class="hero-lede">See how far the price has moved today compared to how far it normally moves in a day.</p>
           <p class="hero-description">Check if a trade still makes sense, whether the reward is worth the risk, and where to set realistic profit targets.</p>
-          <p class="hero-attribution">Powered by CoinGecko. Built for Solana.</p>
+          <p class="hero-attribution">Powered by CoinGecko</p>
         </div>
       </section>
 
@@ -55,7 +55,8 @@
         <div class="market-strip">
           <div><span class="strip-label">Current price</span><strong id="current-price">—</strong></div>
           <div class="freshness"><span class="status-dot" id="status-dot"></span><span id="freshness">Loading data…</span></div>
-          <div class="reference-control" role="group" aria-label="Historical range reference">
+          <div class="reference-control" role="group" aria-label="Typical move based on">
+            <span class="reference-label">Typical move based on:</span>
             <button class="reference-button" data-reference="3">3 days</button>
             <button class="reference-button is-active" data-reference="7">7 days</button>
           </div>
@@ -63,13 +64,13 @@
       </section>
 
       <section class="dashboard-section" id="dashboard" aria-labelledby="dashboard-title">
-        <h2 class="visually-hidden" id="dashboard-title">Range exhaustion and take-profit planning</h2>
+        <h2 class="visually-hidden" id="dashboard-title">Today's fuel and profit targets</h2>
 
         <div class="dashboard-grid">
           <section class="gauge-panel" aria-labelledby="gauge-title">
             <div class="instrument-head">
-              <h3 id="gauge-title">Range consumed</h3>
-              <span class="gauge-reference" id="gauge-reference">7-day ATR</span>
+              <h3 id="gauge-title">Moved so far today</h3>
+              <span class="gauge-reference" id="gauge-reference">7-day average</span>
             </div>
             <div class="gauge-wrap">
               <svg class="fuel-gauge" viewBox="0 0 520 320" role="img" aria-labelledby="gauge-title gauge-desc" id="fuel-gauge-svg">
@@ -106,23 +107,24 @@
                 <strong><span id="consumption">—</span><small>%</small></strong>
                 <span id="fuel-status">Loading range status…</span>
               </div>
-            </div>
-            <div class="gauge-meta">
-              <span>Fuel remaining <strong id="fuel-remaining">—</strong></span>
-              <span id="gauge-summary">Typical daily movement reference</span>
-            </div>
-            <details class="detail-disclosure range-breakdown">
-              <summary>View calculation breakdown <span>+</span></summary>
-              <div class="breakdown-grid">
-                <div><span>Historical ATR reference</span><strong id="atr-reference">—</strong></div>
-                <div><span>Today's high</span><strong id="session-high">—</strong></div>
-                <div><span>Today's low</span><strong id="session-low">—</strong></div>
-                <div><span>Observed range</span><strong id="observed-range">—</strong></div>
-                <div><span>Remaining expansion allowance</span><strong id="remaining">—</strong></div>
-                <div><span>Beyond reference</span><strong id="range-exceeded">—</strong></div>
               </div>
-              <p class="detail-note">Remaining expansion is the distance between today's observed range and the historical reference. It describes range size, not directional movement.</p>
-            </details>
+              <p class="gauge-disclaimer">Based on historical ranges. Not a prediction or trading signal.</p>
+              <div class="gauge-meta">
+                <span>Fuel remaining <strong id="fuel-remaining">—</strong></span>
+                <span id="gauge-summary">Compared with the 7-day average</span>
+              </div>
+              <details class="detail-disclosure range-breakdown">
+                <summary>View calculation breakdown <span>+</span></summary>
+                <div class="breakdown-grid">
+                  <div><span>Typical daily move</span><strong id="atr-reference">—</strong></div>
+                  <div><span>Today's high</span><strong id="session-high">—</strong></div>
+                  <div><span>Today's low</span><strong id="session-low">—</strong></div>
+                  <div><span>Today's move so far</span><strong id="observed-range">—</strong></div>
+                  <div><span>Room left (typical)</span><strong id="remaining">—</strong></div>
+                  <div><span>Beyond the typical move</span><strong id="range-exceeded">—</strong></div>
+                </div>
+                <p class="detail-note">Room left is the difference between today's move so far and the typical daily move. It describes the size of the move, not how far price must travel in either direction.</p>
+              </details>
           </section>
 
           <section class="targets-panel" aria-labelledby="targets-title">
@@ -140,7 +142,7 @@
             </div>
             <div class="target-note"><span class="legend-line"></span><span>Planning references · not guarantees or signals</span></div>
             <details class="detail-disclosure risk-disclosure">
-              <summary>Adjust entry and assess risk <span>+</span></summary>
+              <summary>Check your reward vs. risk <span>+</span></summary>
               <div class="risk-fields">
                 <label class="field-label" for="entry-price">Planned entry price</label>
                 <div class="input-wrap"><span>$</span><input id="entry-price" type="number" inputmode="decimal" step="any" placeholder="Current price"></div>
@@ -162,8 +164,8 @@
         <details class="secondary-disclosure">
           <summary><span>Historical evidence &amp; limitations</span><small>Open only if you want the research context</small><b>+</b></summary>
           <div class="secondary-body">
-            <div class="provenance-copy"><h2>Evidence stays close at hand.</h2><p>RangeFuel reads CoinGecko token OHLCV for verified Solana assets, aggregates completed candles into UTC sessions, and keeps the current price separate from the historical reference.</p><a class="text-link" href="/methodology">Read the full methodology <span aria-hidden="true">↗</span></a></div>
-            <div class="evidence-table-wrap"><table class="evidence-table"><thead><tr><th>Asset</th><th>Target hit rate</th><th>Matched baseline</th><th>Improvement</th><th>Events</th><th>120% overshoot</th></tr></thead><tbody id="evidence-body"><tr><td colspan="6">Loading validation results…</td></tr></tbody></table><p class="evidence-note">Historical target-hit rates are not profitable trade rates. They do not validate a future direction or guarantee a target.</p></div>
+            <div class="provenance-copy"><h2>How we checked it</h2><p>RangeFuel reads CoinGecko token OHLCV for verified Solana assets, aggregates completed candles into UTC sessions, and keeps the current price separate from the historical reference.</p><a class="text-link" href="/methodology">Read the full methodology <span aria-hidden="true">↗</span></a></div>
+            <div class="evidence-table-wrap"><p class="evidence-intro">We checked how often the two supported assets reached a planned target after the day&apos;s move had used different amounts of its usual room, then compared those results with similar historical observations.</p><table class="evidence-table"><thead><tr><th>Asset</th><th>Target hit rate</th><th>Matched baseline</th><th>Improvement</th><th>Events</th><th>120% overshoot</th></tr></thead><tbody id="evidence-body"><tr><td colspan="6">Loading validation results…</td></tr></tbody></table><p class="evidence-note">Historical target-hit rates are not profitable trade rates. They do not validate a future direction or guarantee a target.</p></div>
           </div>
         </details>
       </section>
@@ -174,7 +176,7 @@
       </details>
     </main>
 
-    <footer class="footer"><span>RangeFuel · trade planning for tokenized assets on Solana</span><span>Powered by CoinGecko. Built for Solana.</span></footer>
+    <footer class="footer"><span>RangeFuel · trade planning for tokenized assets on Solana</span></footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
