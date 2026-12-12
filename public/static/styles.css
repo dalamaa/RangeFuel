@@ -333,6 +333,7 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
 }
 .gauge-meta strong { color: var(--gauge-color); font-family: var(--mono); font-weight: 500; }
 .gauge-meta span:last-child { color: var(--dim); text-align: right; }
+.source-label { color: var(--dim); font-size: 10px; line-height: 1.5; margin: 10px 0 0; text-align: center; }
 
 .targets-panel { padding: 22px 24px 18px; }
 .direction-toggle { display: grid; gap: 5px; grid-template-columns: 1fr 1fr; margin-left: 22px; }

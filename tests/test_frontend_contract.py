@@ -17,8 +17,25 @@ def test_dashboard_javascript_selectors_exist_in_the_template():
 def test_demo_invitation_and_primary_action_are_present():
     template = (ROOT / "templates" / "index.html").read_text()
 
+    assert "Your strategy tells you when to buy or sell. RangeFuel shows you how much room is left in today's typical move." in template
     assert "See how RangeFuel could have helped you avoid losing trades and take profit before a reversal." in template
     assert "Explore real historical market situations using CoinGecko data." in template
+    assert "Live price and historical candles: CoinGecko Onchain API." in template
+    assert 'href="/demo" id="demo-nav-link"' in template
     assert template.index('id="demo-button"') < template.index('id="live-market-button"')
     assert 'class="hero-action hero-action-primary" id="demo-button"' in template
     assert 'class="hero-action hero-action-secondary" id="live-market-button"' in template
+
+
+def test_demo_route_has_a_stable_demo_surface():
+    from app import app
+
+    client = app.test_client()
+    homepage = client.get("/")
+    demo_page = client.get("/demo")
+
+    assert homepage.status_code == 200
+    assert demo_page.status_code == 200
+    assert 'id="demo-section"' in homepage.get_data(as_text=True)
+    assert 'id="demo-section"' in demo_page.get_data(as_text=True)
+    assert 'id="demo-title">See the difference RangeFuel makes' in demo_page.get_data(as_text=True)

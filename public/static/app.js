@@ -12,6 +12,7 @@
     demoId: null,
     demoIndex: 0,
     demoScenarios: [],
+    demoRequestId: 0,
   };
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -88,6 +89,21 @@
       ? "Replay · " + shortDate(data.price_timestamp)
       : (data.status === "stale" ? "Stored" : "Live") + " · " + freshnessTime(data.fetched_at);
     if (data.status === "stale") toast(data.stale_reason || "Showing stored market data.");
+    updateSourceLabel(data);
+  }
+
+  function updateSourceLabel(data) {
+    const label = $("#source-label");
+    if (!label) return;
+    if (data.is_demo) {
+      label.textContent = "Historical demo from cached CoinGecko 5-minute candles · " + utcDateTime(data.price_timestamp) + ".";
+    } else if (data.is_replay) {
+      label.textContent = "Historical replay from cached CoinGecko 5-minute candles · " + utcDateTime(data.price_timestamp) + ".";
+    } else if (data.status === "stale") {
+      label.textContent = "Stored CoinGecko snapshot from " + utcDateTime(data.price_timestamp) + " · not live.";
+    } else {
+      label.textContent = "Live price and historical candles: CoinGecko Onchain API.";
+    }
   }
 
   function animateNeedle(consumption) {
@@ -188,9 +204,9 @@
   function renderEvidence(data) {
     const body = $("#evidence-body");
     body.innerHTML = (data.evidence || []).map((row) => "<tr>" +
-      "<td>" + row.asset + "</td><td>" + percent(row.target_hit_rate_pct) + "</td><td>" + percent(row.baseline_pct) + "</td>" +
-      "<td class='positive'>+" + number(row.delta_pp).toFixed(1) + " pp <small>(CI +" + number(row.delta_ci_low_pp).toFixed(1) + ")</small></td>" +
-      "<td>" + number(row.eligible_count).toLocaleString() + " / " + number(row.event_count).toLocaleString() + "</td><td>" + percent(row.overshoot_pct) + "</td>" +
+      "<td>" + row.asset + "</td><td>" + row.target_hit_rate_label + "</td><td>" + row.baseline_label + "</td>" +
+      "<td class='positive'>+" + row.delta_label + " <small>(CI lower +" + row.delta_ci_low_label + ")</small></td>" +
+      "<td>" + number(row.eligible_count).toLocaleString() + " / " + number(row.event_count).toLocaleString() + "</td>" +
     "</tr>").join("");
   }
 
@@ -217,13 +233,13 @@
       button.setAttribute("aria-controls", "demo-scenario-title");
       button.tabIndex = scenario.id === state.demoId ? 0 : -1;
       button.textContent = scenario.tab_label;
-      button.addEventListener("click", () => loadDemoScenario(scenario.id, false, true));
+      button.addEventListener("click", () => loadDemoScenario(scenario.id, false, true, { history: "push" }));
       button.addEventListener("keydown", (event) => {
         if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
         event.preventDefault();
         const nextIndex = (index + (event.key === "ArrowRight" ? 1 : -1) + state.demoScenarios.length) % state.demoScenarios.length;
         const next = state.demoScenarios[nextIndex];
-        loadDemoScenario(next.id, false, true).then(() => $("#demo-tabs").querySelector(`[data-scenario-id="${next.id}"]`)?.focus());
+        loadDemoScenario(next.id, false, true, { history: "push" }).then(() => $("#demo-tabs").querySelector(`[data-scenario-id="${next.id}"]`)?.focus());
       });
       tabs.appendChild(button);
     });
@@ -259,7 +275,7 @@
     container.innerHTML = "<div class='demo-plan-options-head'><span>Same entry and stop-loss</span><span>Outcome after reveal</span></div>" + plans.map((item, index) => {
       const outcome = outcomes[index];
       const outcomeText = outcome ? (outcome.take_profit.reached ? "Target reached" : "Target missed") : "Hidden until reveal";
-      return "<div class='demo-plan-option'><strong>" + planLabel(item) + "</strong><span>TP " + price(item.intended_take_profit || (demo.plan.entry + (demo.direction === "buy" ? 1 : -1) * number(item.target_multiple) * number(demo.rangefuel.typical_move))) + " · " + ratio(item.planned_reward_risk) + "</span><small>" + outcomeText + "</small></div>";
+      return "<div class='demo-plan-option'><strong>" + planLabel(item) + "</strong><span>Take-profit " + price(item.intended_take_profit || (demo.plan.entry + (demo.direction === "buy" ? 1 : -1) * number(item.target_multiple) * number(demo.rangefuel.typical_move))) + " · " + ratio(item.planned_reward_risk) + "</span><small>" + outcomeText + "</small></div>";
     }).join("");
   }
 
@@ -380,6 +396,8 @@
     $("#demo-plan-reward-risk").textContent = ratio(plan.planned_reward_risk);
     $("#demo-plan-note").textContent = planLabel(plan) + ": a fixed " + percentageValue(number(plan.stop_multiple) * 100) + "% of the typical move at risk, with the original take-profit set at " + percentageValue(number(plan.target_multiple) * 100) + "% of that move.";
     renderDemoPlanOptions(demo);
+    $("#demo-typical-move").textContent = price(rangefuel.typical_move);
+    $("#demo-covered-move").textContent = price(rangefuel.observed_range);
     $("#demo-fuel-used").textContent = percentageValue(rangefuel.fuel_used_pct) + "%";
     $("#demo-fuel-remaining").textContent = percentageValue(rangefuel.fuel_remaining_pct) + "%";
     const typicalDistance = number(rangefuel.typical_target_distance, NaN);
@@ -466,19 +484,47 @@
     renderDemoTabs();
   }
 
-  async function loadDemoScenario(scenarioId, reveal = false, shouldScroll = false) {
+  function isDemoRoute() {
+    return window.location.pathname.replace(/\/$/, "") === "/demo";
+  }
+
+  function scenarioFromLocation() {
+    const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    if (!hash) return null;
+    return state.demoScenarios.find((scenario) => scenario.id === hash || scenario.id.startsWith(hash + "-")) || null;
+  }
+
+  function syncDemoUrl(scenarioId, historyMode = "push") {
+    if (!isDemoRoute()) return;
+    const url = new URL(window.location.href);
+    url.pathname = "/demo";
+    url.hash = scenarioId;
+    const method = historyMode === "replace" ? "replaceState" : "pushState";
+    window.history[method]({}, "", url.pathname + url.search + url.hash);
+  }
+
+  async function loadDemoScenario(scenarioId, reveal = false, shouldScroll = false, options = {}) {
+    const requested = state.demoScenarios.find((item) => item.id === scenarioId) || scenarioFromLocation();
+    if (!requested) {
+      toast("That historical demo scenario is unavailable.");
+      return;
+    }
+    scenarioId = requested.id;
     state.demoId = scenarioId;
+    state.demoIndex = state.demoScenarios.findIndex((item) => item.id === scenarioId);
     state.mode = "demo";
-    const scenario = state.demoScenarios.find((item) => item.id === scenarioId);
-    if (scenario) setDirection(scenario.direction);
+    setDirection(requested.direction);
     renderDemoTabs();
     $("#demo-section").hidden = false;
     $("#freshness").textContent = "Loading historical demo…";
+    if (options.history) syncDemoUrl(scenarioId, options.history);
+    const requestId = ++state.demoRequestId;
     try {
       const query = reveal ? "?reveal=1" : "";
       const response = await fetch("/api/demo/scenarios/" + encodeURIComponent(scenarioId) + query, { headers: { Accept: "application/json" } });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "The historical demo is unavailable.");
+      if (requestId !== state.demoRequestId) return;
       render(data);
       if (shouldScroll) $("#demo-section").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (error) {
@@ -487,10 +533,14 @@
   }
 
   async function startDemo() {
+    if (!isDemoRoute()) {
+      window.location.href = "/demo";
+      return;
+    }
     try {
       if (!state.demoScenarios.length) await loadDemoIndex();
-      const scenario = state.demoScenarios[state.demoIndex] || state.demoScenarios[0];
-      await loadDemoScenario(scenario.id, false, true);
+      const scenario = scenarioFromLocation() || state.demoScenarios[state.demoIndex] || state.demoScenarios[0];
+      await loadDemoScenario(scenario.id, false, true, { history: "replace" });
     } catch (error) {
       toast(error.message);
     }
@@ -504,15 +554,26 @@
   async function nextDemoScenario() {
     if (!state.demoScenarios.length) return;
     state.demoIndex = (state.demoScenarios.findIndex((scenario) => scenario.id === state.demoId) + 1) % state.demoScenarios.length;
-    await loadDemoScenario(state.demoScenarios[state.demoIndex].id, false, true);
+    await loadDemoScenario(state.demoScenarios[state.demoIndex].id, false, true, { history: "push" });
   }
 
   function returnToLive() {
-    state.demoId = null;
-    state.mode = "live";
-    $("#demo-section").hidden = true;
-    loadDashboard();
-    $("#dashboard").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!isDemoRoute()) {
+      state.demoId = null;
+      state.mode = "live";
+      $("#demo-section").hidden = true;
+      loadDashboard();
+      $("#dashboard").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    window.location.href = "/";
+  }
+
+  function handleDemoLocationChange() {
+    if (!isDemoRoute() || !state.demoScenarios.length) return;
+    const scenario = scenarioFromLocation() || state.demoScenarios[0];
+    if (scenario.id === state.demoId) return;
+    loadDemoScenario(scenario.id, false, false);
   }
 
   async function loadDashboard() {
@@ -522,6 +583,21 @@
     if (entry) query.set("entry", entry);
     if (stop) query.set("stop", stop);
     $("#freshness").textContent = state.mode === "replay" ? "Loading replay…" : "Refreshing CoinGecko…";
+    const initialLiveLoad = state.mode === "live" && state.data === null;
+    let cachedPreviewTimer = null;
+    if (initialLiveLoad) {
+      cachedPreviewTimer = window.setTimeout(async () => {
+        if (state.data !== null) return;
+        try {
+          const previewQuery = new URLSearchParams({ asset: state.asset, direction: state.direction, mode: "replay", reference: state.reference });
+          const previewResponse = await fetch("/api/dashboard?" + previewQuery.toString(), { headers: { Accept: "application/json" } });
+          const previewData = await previewResponse.json();
+          if (previewResponse.ok && state.data === null) render(previewData);
+        } catch (error) {
+          // The live request remains the source of truth; a preview is best effort.
+        }
+      }, 700);
+    }
     try {
       const response = await fetch("/api/dashboard?" + query.toString(), { headers: { Accept: "application/json" } });
       const data = await response.json();
@@ -530,6 +606,8 @@
     } catch (error) {
       toast(error.message);
       $("#freshness").textContent = "Data unavailable";
+    } finally {
+      if (cachedPreviewTimer !== null) window.clearTimeout(cachedPreviewTimer);
     }
   }
 
@@ -584,8 +662,10 @@
   });
   $("#demo-button").addEventListener("click", startDemo);
   $("#demo-nav-link").addEventListener("click", (event) => {
-    event.preventDefault();
-    startDemo();
+    if (isDemoRoute()) {
+      event.preventDefault();
+      startDemo();
+    }
   });
   $("#live-market-button").addEventListener("click", returnToLive);
   $("#demo-live-button").addEventListener("click", returnToLive);
@@ -603,5 +683,23 @@
     link.click();
     URL.revokeObjectURL(link.href);
   });
-  loadDashboard();
+
+  window.addEventListener("hashchange", handleDemoLocationChange);
+  window.addEventListener("popstate", handleDemoLocationChange);
+
+  async function boot() {
+    try {
+      if (isDemoRoute()) {
+        await loadDemoIndex();
+        const scenario = scenarioFromLocation() || state.demoScenarios[0];
+        await loadDemoScenario(scenario.id, false, false, { history: "replace" });
+      } else {
+        await loadDashboard();
+      }
+    } catch (error) {
+      toast(error.message);
+    }
+  }
+
+  boot();
 })();
