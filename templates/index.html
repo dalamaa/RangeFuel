@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='demo-fix-20261212') }}">
 </head>
 <body>
   <div class="page-shell" id="app">
@@ -22,7 +22,7 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#dashboard">Dashboard</a>
-        <a href="#demo" id="demo-nav-link">Demo</a>
+        <a href="#demo-section" id="demo-nav-link">Demo</a>
         <a href="#evidence">Evidence</a>
         <a href="/methodology">Methodology</a>
       </nav>
@@ -36,9 +36,13 @@
           <p class="hero-lede">See how far the price has moved today compared to how far it normally moves in a day.</p>
           <p class="hero-description">Check if a trade still makes sense, whether the reward is worth the risk, and where to set realistic profit targets.</p>
           <p class="hero-attribution">Powered by CoinGecko</p>
+          <div class="demo-invitation">
+            <p>See how RangeFuel could have helped you avoid losing trades and take profit before a reversal.</p>
+            <p>Explore real historical market situations using CoinGecko data.</p>
+          </div>
           <div class="hero-actions" aria-label="Choose a starting point">
-            <button class="hero-action hero-action-primary" id="live-market-button" type="button">Explore live market <span aria-hidden="true">↗</span></button>
-            <button class="hero-action hero-action-secondary" id="demo-button" type="button">Try the demo <span aria-hidden="true">→</span></button>
+            <button class="hero-action hero-action-primary" id="demo-button" type="button">Try the demo <span aria-hidden="true">→</span></button>
+            <button class="hero-action hero-action-secondary" id="live-market-button" type="button">Explore live market <span aria-hidden="true">↗</span></button>
           </div>
         </div>
       </section>
@@ -68,7 +72,7 @@
         </div>
       </section>
 
-      <section class="demo-section" id="demo" aria-labelledby="demo-title" hidden>
+      <section class="demo-section" id="demo-section" aria-labelledby="demo-title" hidden>
         <div class="demo-header">
           <div>
             <p class="demo-kicker">Historical Demo</p>
@@ -267,6 +271,6 @@
     <footer class="footer"><span>RangeFuel · trade planning for tokenized assets on Solana</span></footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js', v='demo-fix-20261212') }}"></script>
 </body>
 </html>
