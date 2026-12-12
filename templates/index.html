@@ -70,11 +70,10 @@
           <section class="gauge-panel" aria-labelledby="gauge-title">
             <div class="instrument-head">
               <h3 id="gauge-title">Moved so far today</h3>
-              <span class="gauge-reference" id="gauge-reference">7-day average</span>
             </div>
             <div class="gauge-wrap">
               <svg class="fuel-gauge" viewBox="0 0 520 320" role="img" aria-labelledby="gauge-title gauge-desc" id="fuel-gauge-svg">
-                <desc id="gauge-desc">Automotive-style semicircular gauge showing the percentage of the typical daily range consumed.</desc>
+                <desc id="gauge-desc">Automotive-style semicircular gauge showing the percentage of the typical daily move already covered.</desc>
                 <path class="gauge-track" d="M60 240 A200 200 0 0 1 460 240" pathLength="120"></path>
                 <path class="gauge-segment segment-green" d="M60 240 A200 200 0 0 1 208.2 46.6" pathLength="50"></path>
                 <path class="gauge-segment segment-lime" d="M208.2 46.6 A200 200 0 0 1 360 66.8" pathLength="30"></path>
@@ -105,6 +104,7 @@
               </div>
               <div class="gauge-reading" aria-live="polite">
                 <strong><span id="consumption">—</span><small>%</small></strong>
+                <span class="gauge-unit">of a typical day's move</span>
                 <span id="fuel-status">Loading range status…</span>
               </div>
               </div>
@@ -117,13 +117,13 @@
                 <summary>View calculation breakdown <span>+</span></summary>
                 <div class="breakdown-grid">
                   <div><span>Typical daily move</span><strong id="atr-reference">—</strong></div>
-                  <div><span>Today's high</span><strong id="session-high">—</strong></div>
-                  <div><span>Today's low</span><strong id="session-low">—</strong></div>
+                  <div><span>Today (UTC) high</span><strong id="session-high">—</strong></div>
+                  <div><span>Today (UTC) low</span><strong id="session-low">—</strong></div>
                   <div><span>Today's move so far</span><strong id="observed-range">—</strong></div>
-                  <div><span>Room left (typical)</span><strong id="remaining">—</strong></div>
-                  <div><span>Beyond the typical move</span><strong id="range-exceeded">—</strong></div>
+                  <div><span>Room left</span><strong id="remaining">—</strong></div>
+                  <div><span>Past the typical move</span><strong id="range-exceeded">—</strong></div>
                 </div>
-                <p class="detail-note">Room left is the difference between today's move so far and the typical daily move. It describes the size of the move, not how far price must travel in either direction.</p>
+                <p class="detail-note">Room left = the typical daily move minus today's move so far. It measures size, not direction.</p>
               </details>
           </section>
 
@@ -135,9 +135,9 @@
                 <button class="direction-button" data-direction="sell" aria-pressed="false">Sell <span aria-hidden="true">↓</span></button>
               </div>
             </div>
-            <p class="targets-intro">Choose a side. Open a row for its distance and formula.</p>
+            <p class="targets-intro" id="targets-intro">Buy targets are measured from today's low.</p>
             <div class="target-table" aria-label="Take-profit reference table">
-              <div class="targets-head" aria-hidden="true"><span>Range %</span><span>Target price</span><span>Distance from entry</span><span></span></div>
+              <div class="targets-head" aria-hidden="true"><span>% of typical move</span><span>Target price</span><span>Distance from entry</span><span></span></div>
               <div id="target-list" class="target-list"><div class="target-empty">Loading target references…</div></div>
             </div>
             <div class="target-note"><span class="legend-line"></span><span>Planning references · not guarantees or signals</span></div>
@@ -164,8 +164,8 @@
         <details class="secondary-disclosure">
           <summary><span>Historical evidence &amp; limitations</span><small>Open only if you want the research context</small><b>+</b></summary>
           <div class="secondary-body">
-            <div class="provenance-copy"><h2>How we checked it</h2><p>RangeFuel reads CoinGecko token OHLCV for verified Solana assets, aggregates completed candles into UTC sessions, and keeps the current price separate from the historical reference.</p><a class="text-link" href="/methodology">Read the full methodology <span aria-hidden="true">↗</span></a></div>
-            <div class="evidence-table-wrap"><p class="evidence-intro">We checked how often the two supported assets reached a planned target after the day&apos;s move had used different amounts of its usual room, then compared those results with similar historical observations.</p><table class="evidence-table"><thead><tr><th>Asset</th><th>Target hit rate</th><th>Matched baseline</th><th>Improvement</th><th>Events</th><th>120% overshoot</th></tr></thead><tbody id="evidence-body"><tr><td colspan="6">Loading validation results…</td></tr></tbody></table><p class="evidence-note">Historical target-hit rates are not profitable trade rates. They do not validate a future direction or guarantee a target.</p></div>
+            <div class="provenance-copy"><h2>How we checked it</h2><p>RangeFuel uses CoinGecko's price history for verified Solana assets, grouped into daily UTC sessions. The current price is kept separate from the historical reference.</p><a class="text-link" href="/methodology">Read the full methodology <span aria-hidden="true">↗</span></a></div>
+            <div class="evidence-table-wrap"><p class="evidence-intro">We checked how often the two supported assets reached a planned target after the day's move had used different amounts of its usual room, then compared those results with similar historical observations.</p><table class="evidence-table"><thead><tr><th>Asset</th><th>Target hit rate</th><th>Matched baseline</th><th>Improvement</th><th>Events</th><th>120% overshoot</th></tr></thead><tbody id="evidence-body"><tr><td colspan="6">Loading validation results…</td></tr></tbody></table><p class="evidence-note">Historical target-hit rates are not profitable trade rates. They do not validate a future direction or guarantee a target.</p><p class="evidence-note">120% overshoot means the full high-to-low move, including the next 24 hours, reached at least 120% of the typical move.</p></div>
           </div>
         </details>
       </section>

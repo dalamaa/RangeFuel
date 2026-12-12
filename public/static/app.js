@@ -97,24 +97,30 @@
     const analysis = data.analysis;
     const consumption = number(analysis.range_consumption_pct);
     const status = statusFor(consumption);
+    const remainingFuel = Math.max(0, 100 - consumption);
     const panel = $(".gauge-panel");
     panel.dataset.level = status.level;
     panel.style.setProperty("--gauge-color", status.color);
     $("#current-price").textContent = price(analysis.current_price);
     $("#consumption").textContent = percentageValue(Math.max(0, consumption));
-    $("#fuel-status").textContent = status.label;
+    $("#fuel-status").textContent = status.label + " · " + percentageValue(remainingFuel) + "% left";
     $("#fuel-status").title = status.copy;
-    $("#gauge-reference").textContent = data.reference_days + "-day average";
     $("#gauge-summary").textContent = "Compared with the " + data.reference_days + "-day average";
-    $("#fuel-remaining").textContent = percentageValue(Math.max(0, 100 - consumption)) + "%";
+    $("#fuel-remaining").textContent = percentageValue(remainingFuel) + "%";
     $("#session-high").textContent = price(analysis.session_high);
     $("#session-low").textContent = price(analysis.session_low);
     $("#observed-range").textContent = price(analysis.observed_range);
     $("#atr-reference").textContent = price(analysis.historical_atr);
     $("#remaining").textContent = analysis.remaining_range_allowance > 0 ? price(analysis.remaining_range_allowance) : "None";
-    $("#range-exceeded").textContent = analysis.remaining_range_allowance < 0 ? price(Math.abs(analysis.remaining_range_allowance)) : "None";
+    $("#range-exceeded").textContent = analysis.remaining_range_allowance < 0 ? distance(Math.abs(analysis.remaining_range_allowance)) : "None";
     animateNeedle(consumption);
-    $("#fuel-gauge-svg").setAttribute("aria-label", percentageValue(Math.max(0, consumption)) + " percent of the typical daily range consumed. " + status.label + ".");
+    $("#fuel-gauge-svg").setAttribute("aria-label", percentageValue(Math.max(0, consumption)) + " percent of the typical daily move already covered. " + status.label + ".");
+  }
+
+  function updateTargetDirectionCopy() {
+    $("#targets-intro").textContent = state.direction === "buy"
+      ? "Buy targets are measured from today's low."
+      : "Sell targets are measured from today's high.";
   }
 
   function targetName(rangePct) {
@@ -124,6 +130,7 @@
   }
 
   function renderTargets(data) {
+    updateTargetDirectionCopy();
     const list = $("#target-list");
     if (!data.targets.length) {
       list.innerHTML = "<div class='target-empty'>Target references are unavailable until enough completed daily candles are loaded.</div>";
@@ -228,6 +235,7 @@
 
   $$(".direction-button").forEach((button) => button.addEventListener("click", () => {
     state.direction = button.dataset.direction;
+    updateTargetDirectionCopy();
     $$(".direction-button").forEach((item) => {
       const active = item === button;
       item.classList.toggle("is-active", active);

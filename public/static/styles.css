@@ -199,7 +199,7 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
 .needle-center { fill: var(--gauge-color); }
 /* Compensate for the SVG's reserved space below the needle pivot while keeping a 14px gap at every width. */
 .gauge-center-mark { align-items: center; display: flex; justify-content: center; margin: calc(-15.3846% + 14px) 0 4px; }
-.fuel-pump-icon { color: var(--gauge-color); fill: none; height: 40px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; width: 40px; }
+.fuel-pump-icon { color: var(--gauge-color); fill: none; height: 46px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; width: 46px; }
 .gauge-reading {
   align-items: center;
   display: flex;
@@ -216,8 +216,9 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
   white-space: nowrap;
 }
 .gauge-reading small { font-size: .32em; letter-spacing: -.08em; margin-left: 7px; }
-.gauge-reading > span { color: var(--gauge-color); font-size: 12px; font-weight: 700; margin-top: 8px; white-space: nowrap; }
-.gauge-disclaimer { color: var(--dim); font-size: 10px; line-height: 1.5; margin: 10px auto 0; max-width: 320px; text-align: center; }
+.gauge-reading .gauge-unit { color: var(--muted); font-size: 11px; font-weight: 500; margin-top: 9px; white-space: nowrap; }
+.gauge-reading > span#fuel-status { color: var(--gauge-color); font-size: 12px; font-weight: 700; margin-top: 5px; white-space: nowrap; }
+.gauge-disclaimer { color: var(--dim); font-size: 10px; line-height: 1.5; margin: 10px auto 14px; max-width: 320px; text-align: center; }
 .gauge-meta {
   align-items: baseline;
   border-top: 1px solid var(--rule);
@@ -254,6 +255,7 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
   gap: 13px;
   grid-template-columns: minmax(105px, 1.1fr) minmax(95px, .9fr) minmax(120px, 1fr) 24px;
 }
+.targets-head > span { min-width: 0; }
 .targets-head { color: var(--dim); padding: 12px 0 10px; }
 .targets-head span:nth-child(2), .targets-head span:nth-child(3) { text-align: right; }
 .target-row { border-bottom: 1px solid var(--rule); }
