@@ -242,6 +242,116 @@
     value.title = label + " at " + price(result.price);
   }
 
+  function planLabel(plan) {
+    return plan.label || ratio(number(plan.target_multiple) / Math.max(number(plan.stop_multiple), 0.000001)) + " plan";
+  }
+
+  function renderDemoPlanOptions(demo) {
+    const container = $("#demo-plan-options");
+    const plans = demo.plan_options || [demo.plan];
+    if (plans.length <= 1) {
+      container.hidden = true;
+      container.innerHTML = "";
+      return;
+    }
+    const outcomes = demo.outcome?.plan_outcomes || [];
+    container.hidden = false;
+    container.innerHTML = "<div class='demo-plan-options-head'><span>Same entry and stop-loss</span><span>Outcome after reveal</span></div>" + plans.map((item, index) => {
+      const outcome = outcomes[index];
+      const outcomeText = outcome ? (outcome.take_profit.reached ? "Target reached" : "Target missed") : "Hidden until reveal";
+      return "<div class='demo-plan-option'><strong>" + planLabel(item) + "</strong><span>TP " + price(item.intended_take_profit || (demo.plan.entry + (demo.direction === "buy" ? 1 : -1) * number(item.target_multiple) * number(demo.rangefuel.typical_move))) + " · " + ratio(item.planned_reward_risk) + "</span><small>" + outcomeText + "</small></div>";
+    }).join("");
+  }
+
+  function chartSvgElement(name, attributes = {}) {
+    const element = document.createElementNS("http://www.w3.org/2000/svg", name);
+    Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, String(value)));
+    return element;
+  }
+
+  function renderDemoChart(demo) {
+    const shell = $("#demo-chart-shell");
+    const svg = $("#demo-price-chart");
+    const candles = demo.outcome?.future_candles || [];
+    if (!candles.length) {
+      shell.hidden = true;
+      return;
+    }
+    const width = 780;
+    const height = 260;
+    const margin = { top: 18, right: 18, bottom: 24, left: 46 };
+    const values = candles.flatMap((candle) => [number(candle.low), number(candle.high)]);
+    const plans = demo.plan_options || [demo.plan];
+    const levels = [
+      { label: "Entry", value: number(demo.plan.entry), color: "#d9e5df", dash: "" },
+      { label: "Typical target", value: number(demo.rangefuel.typical_target_price), color: "#45d69b", dash: "" },
+      { label: "Extended target", value: number(demo.rangefuel.extended_target_price), color: "#c6d65b", dash: "4 4" },
+      { label: "Stop-loss", value: number(demo.plan.intended_stop_loss), color: "#ff625b", dash: "4 4" },
+    ];
+    plans.forEach((plan) => levels.push({ label: planLabel(plan) + " take-profit", value: number(plan.intended_take_profit), color: "#f2c45c", dash: "3 3" }));
+    levels.forEach((level) => { if (Number.isFinite(level.value)) values.push(level.value); });
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const span = Math.max(max - min, 0.000001);
+    const plotWidth = width - margin.left - margin.right;
+    const plotHeight = height - margin.top - margin.bottom;
+    const x = (index) => margin.left + (index / Math.max(candles.length - 1, 1)) * plotWidth;
+    const y = (value) => margin.top + (max - value) / span * plotHeight;
+    svg.innerHTML = "";
+    svg.appendChild(chartSvgElement("rect", { x: 0, y: 0, width, height, fill: "transparent" }));
+    [0, .5, 1].forEach((fraction) => {
+      const value = max - span * fraction;
+      const line = chartSvgElement("line", { x1: margin.left, x2: width - margin.right, y1: y(value), y2: y(value), class: "demo-chart-grid" });
+      svg.appendChild(line);
+      const label = chartSvgElement("text", { x: 4, y: y(value) + 4, class: "demo-chart-axis" });
+      label.textContent = price(value);
+      svg.appendChild(label);
+    });
+    candles.forEach((candle, index) => {
+      const wick = chartSvgElement("line", { x1: x(index), x2: x(index), y1: y(number(candle.high)), y2: y(number(candle.low)), class: "demo-chart-wick" });
+      svg.appendChild(wick);
+    });
+    const path = chartSvgElement("path", { d: candles.map((candle, index) => (index ? "L" : "M") + x(index) + " " + y(number(candle.close))).join(" "), class: "demo-chart-price" });
+    svg.appendChild(path);
+    levels.forEach((level) => {
+      if (!Number.isFinite(level.value)) return;
+      const line = chartSvgElement("line", { x1: margin.left, x2: width - margin.right, y1: y(level.value), y2: y(level.value), stroke: level.color, class: "demo-chart-level" });
+      if (level.dash) line.setAttribute("stroke-dasharray", level.dash);
+      svg.appendChild(line);
+    });
+    const legend = $("#demo-chart-legend");
+    legend.innerHTML = "";
+    levels.forEach((level) => {
+      if (!Number.isFinite(level.value)) return;
+      const item = document.createElement("span");
+      const swatch = document.createElement("i");
+      swatch.style.backgroundColor = level.color;
+      item.append(swatch, document.createTextNode(level.label));
+      legend.appendChild(item);
+    });
+    shell.hidden = false;
+  }
+
+  function renderDemoVerification(demo) {
+    const details = $("#demo-verification");
+    const verification = demo.verification;
+    if (!verification) {
+      details.hidden = true;
+      return;
+    }
+    const entry = verification.decision_candle?.[0];
+    $("#demo-token-address").textContent = verification.token_address || "—";
+    $("#demo-endpoint").textContent = verification.endpoint || "—";
+    $("#demo-entry-candle").textContent = entry ? "O " + price(entry.open) + " · H " + price(entry.high) + " · L " + price(entry.low) + " · C " + price(entry.close) : "—";
+    $("#demo-reference-input").textContent = verification.historical_reference ? price(verification.historical_reference.value) + " ATR-7d" : "—";
+    $("#demo-candle-count").textContent = (demo.outcome?.future_candles || []).length + " five-minute candles / 24 hours";
+    const crossingEvents = verification.crossing_events || [];
+    $("#demo-crossing-events").textContent = crossingEvents.length
+      ? crossingEvents.map((event) => event.label + " · " + event.timestamp + " · level " + price(event.price) + " · candle H " + price(event.candle?.high) + " / L " + price(event.candle?.low)).join("\n")
+      : "No target or stop crossing was observed in the window.";
+    details.hidden = false;
+  }
+
   function renderDemoPath(outcome) {
     const original = outcome.original_take_profit;
     const typical = outcome.typical_target;
@@ -268,12 +378,17 @@
     $("#demo-plan-take-profit").textContent = price(plan.intended_take_profit);
     $("#demo-plan-stop").textContent = price(plan.intended_stop_loss);
     $("#demo-plan-reward-risk").textContent = ratio(plan.planned_reward_risk);
-    $("#demo-plan-note").textContent = "Plan assumes a " + percentageValue(number(plan.target_multiple) * 100) + "% typical-move take-profit and a " + percentageValue(number(plan.stop_multiple) * 100) + "% typical-move stop distance.";
+    $("#demo-plan-note").textContent = planLabel(plan) + ": a fixed " + percentageValue(number(plan.stop_multiple) * 100) + "% of the typical move at risk, with the original take-profit set at " + percentageValue(number(plan.target_multiple) * 100) + "% of that move.";
+    renderDemoPlanOptions(demo);
     $("#demo-fuel-used").textContent = percentageValue(rangefuel.fuel_used_pct) + "%";
     $("#demo-fuel-remaining").textContent = percentageValue(rangefuel.fuel_remaining_pct) + "%";
     const typicalDistance = number(rangefuel.typical_target_distance, NaN);
     $("#demo-typical-distance").textContent = Number.isFinite(typicalDistance)
       ? distance(typicalDistance) + (rangefuel.typical_target_ahead ? "" : " · behind entry")
+      : "Unavailable";
+    const extendedDistance = number(rangefuel.extended_target_distance, NaN);
+    $("#demo-extended-distance").textContent = Number.isFinite(extendedDistance)
+      ? distance(extendedDistance) + (rangefuel.extended_target_ahead ? "" : " · behind entry")
       : "Unavailable";
     $("#demo-typical-reward-risk").textContent = ratio(rangefuel.typical_reward_risk);
     $("#demo-original-move").textContent = percentageValue(rangefuel.original_target_required_pct) + "%";
@@ -288,6 +403,9 @@
     revealButton.textContent = demo.revealed ? "Outcome revealed" : "Reveal what happened →";
     const outcome = $("#demo-outcome");
     outcome.hidden = !demo.revealed;
+    $("#demo-chart-shell").hidden = true;
+    $("#demo-verification").hidden = true;
+    $("#demo-takeaway").textContent = "";
     if (!demo.revealed || !demo.outcome) return;
 
     $("#demo-window").textContent = demo.window;
@@ -303,6 +421,9 @@
     $("#demo-ambiguity").textContent = ambiguous.length
       ? "Ambiguous order: " + ambiguous.join("; ") + " crossed in the same 5-minute candle. Their intrabar order is unknown."
       : "First-crossing times use cached 5-minute candles; order inside one candle is unknown.";
+    $("#demo-takeaway").textContent = demo.takeaway || "";
+    renderDemoChart(demo);
+    renderDemoVerification(demo);
   }
 
   function render(data) {
@@ -470,5 +591,17 @@
   $("#demo-live-button").addEventListener("click", returnToLive);
   $("#demo-reveal-button").addEventListener("click", revealDemo);
   $("#demo-next-button").addEventListener("click", nextDemoScenario);
+  $("#demo-download-button").addEventListener("click", () => {
+    const candles = state.data?.demo?.outcome?.future_candles || [];
+    if (!candles.length) return;
+    const rows = ["timestamp,open,high,low,close"];
+    candles.forEach((candle) => rows.push([candle.timestamp, candle.open, candle.high, candle.low, candle.close].join(",")));
+    const blob = new Blob([rows.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = (state.demoId || "rangefuel-demo") + "-candles.csv";
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
   loadDashboard();
 })();

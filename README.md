@@ -62,21 +62,25 @@ is a guaranteed limit.
 
 ### Guided historical demo
 
-Select **Try the demo** in the live app to walk through six selected examples
-from the cached CoinGecko history: a late Buy, a late Sell, an unrealistic
-take-profit, a reward-versus-risk mismatch, plenty of fuel, and a move beyond
-100% of the typical range. Each scenario starts with a clearly labeled
-hypothetical plan, then compares that plan with the typical directional target
-visible at the historical decision time. Each scenario is labeled with its
-asset and UTC observation time. Future prices stay hidden until **Reveal what
-happened** is selected.
+Select **Try the demo** in the live app to compare a hypothetical trading plan
+with the same decision viewed through RangeFuel. The five main examples show
+how the tool can help a trader avoid a late Buy, avoid a late Sell, take profit
+before a reversal, check whether reward is worth the risk, or recognize when a
+normal target still fits. An optional sixth example shows a move continuing
+beyond 100% of the typical range.
 
-The demo shows the original take-profit, stop-loss, and planned reward versus
-risk alongside the range context. It then reports whether the original target,
-the typical target, or the illustrative stop was crossed in the following
-24-hour window. First-crossing times use cached 5-minute candles; order inside
-one candle is unknown. These are selected educational examples, not
-representative strategy performance.
+Each example uses a real cached CoinGecko 5-minute history and a clearly labeled
+hypothetical plan. Before the reveal, only the historical decision-time
+information is shown: fuel used, fuel remaining, directional target distances,
+and the original plan's reward versus risk. After **Reveal what happened**, the
+demo shows actual subsequent candles, first-crossing times, maximum favorable
+and adverse movement, and the ordering of targets and stops where the candle
+resolution allows it. A downloadable CSV and the source endpoint are available
+under **View historical data**.
+
+These are selected educational demonstrations, not representative strategy
+performance or proof that RangeFuel predicts direction. Events inside a single
+5-minute candle cannot be ordered from OHLC data alone.
 
 ## Screenshots
 

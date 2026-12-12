@@ -165,6 +165,7 @@ def _demo_summary(scenario: dict[str, Any]) -> dict[str, Any]:
         "description": scenario["description"],
         "entry_label": scenario["entry_label"],
         "plan": scenario["plan"],
+        "plan_options": scenario.get("plan_options", [scenario["plan"]]),
         "threshold_pct": scenario["threshold_pct"],
     }
 
@@ -191,6 +192,13 @@ def _demo_lesson(demo: dict[str, Any], outcome: dict[str, Any]) -> str:
         sentences.append(f"The illustrative stop-loss was crossed {elapsed_hours(stop['hours'])} after the decision.")
     else:
         sentences.append("The illustrative stop-loss was not crossed during the same window.")
+    plan_outcomes = outcome.get("plan_outcomes", [])
+    if len(plan_outcomes) > 1:
+        plans = "; ".join(
+            f"{plan.get('label', 'Plan')}: {'reached' if plan['take_profit']['reached'] else 'not reached'}"
+            for plan in plan_outcomes
+        )
+        sentences.append(f"Using the same stop-loss, the alternative plans ended as follows: {plans}.")
     reversal = outcome.get("reversal_after_typical_target")
     if reversal and reversal.get("reached"):
         sentences.append("After the typical target was crossed, price moved back through the historical entry before the original target was reached.")
@@ -445,18 +453,44 @@ def build_demo_dashboard(scenario_id: str, reveal: bool = False) -> dict[str, An
         reference_days=7,
     )
     plan = scenario["plan"]
-    target_multiple = float(plan["target_multiple"])
-    stop_multiple = float(plan["stop_multiple"])
-    stop = current_price - analysis["historical_atr"] * stop_multiple if direction == "buy" else current_price + analysis["historical_atr"] * stop_multiple
-    original_take_profit = current_price + analysis["historical_atr"] * target_multiple if direction == "buy" else current_price - analysis["historical_atr"] * target_multiple
-    stop_error = validate_stop(direction, current_price, stop)
-    valid_stop = None if stop_error else stop
+    plan_definitions = scenario.get("plan_options", [plan])
+    plan_views = []
+    for plan_definition in plan_definitions:
+        target_multiple = float(plan_definition["target_multiple"])
+        stop_multiple = float(plan_definition["stop_multiple"])
+        stop = current_price - analysis["historical_atr"] * stop_multiple if direction == "buy" else current_price + analysis["historical_atr"] * stop_multiple
+        original_take_profit = current_price + analysis["historical_atr"] * target_multiple if direction == "buy" else current_price - analysis["historical_atr"] * target_multiple
+        risk_distance = abs(current_price - stop)
+        planned_reward_distance = abs(original_take_profit - current_price)
+        plan_views.append(
+            {
+                "id": plan_definition.get("id"),
+                "label": plan_definition.get("label") or f"{planned_reward_distance / risk_distance:.1f}:1 plan",
+                "entry": current_price,
+                "intended_take_profit": original_take_profit,
+                "intended_stop_loss": stop,
+                "planned_reward_distance": planned_reward_distance,
+                "planned_risk_distance": risk_distance,
+                "planned_reward_risk": planned_reward_distance / risk_distance if risk_distance > 0 else None,
+                "target_multiple": target_multiple,
+                "stop_multiple": stop_multiple,
+            }
+        )
+    primary = next(
+        (
+            view
+            for view in plan_views
+            if view["target_multiple"] == float(plan["target_multiple"])
+            and view["stop_multiple"] == float(plan["stop_multiple"])
+        ),
+        plan_views[0],
+    )
+    stop_error = validate_stop(direction, current_price, primary["intended_stop_loss"])
+    valid_stop = None if stop_error else primary["intended_stop_loss"]
     targets = target_rows(analysis, direction, current_price, valid_stop)
     typical_target = next((row for row in targets if row["range_pct"] == 100), None)
-    risk_distance = abs(current_price - valid_stop) if valid_stop is not None else None
-    planned_reward_distance = abs(original_take_profit - current_price)
-    planned_reward_risk = planned_reward_distance / risk_distance if risk_distance and risk_distance > 0 else None
     typical_reward_risk = typical_target.get("reward_risk") if typical_target else None
+    extended_target = next((row for row in targets if row["range_pct"] == 120), None)
     demo = _demo_summary(scenario)
     demo.update(
         {
@@ -464,15 +498,10 @@ def build_demo_dashboard(scenario_id: str, reveal: bool = False) -> dict[str, An
             "window": scenario["outcome"]["window"],
             "outcome": scenario["outcome"] if reveal else None,
             "plan": {
-                "entry": current_price,
-                "intended_take_profit": original_take_profit,
+                **primary,
                 "intended_stop_loss": valid_stop,
-                "planned_reward_distance": planned_reward_distance,
-                "planned_risk_distance": risk_distance,
-                "planned_reward_risk": planned_reward_risk,
-                "target_multiple": target_multiple,
-                "stop_multiple": stop_multiple,
             },
+            "plan_options": plan_views,
             "rangefuel": {
                 "fuel_used_pct": max(0.0, float(analysis["range_consumption_pct"])),
                 "fuel_remaining_pct": max(0.0, 100.0 - float(analysis["range_consumption_pct"])),
@@ -481,13 +510,20 @@ def build_demo_dashboard(scenario_id: str, reveal: bool = False) -> dict[str, An
                 "typical_target_distance": typical_target["directional_distance"] if typical_target else None,
                 "typical_target_ahead": typical_target["target_ahead"] if typical_target else False,
                 "typical_reward_risk": typical_reward_risk,
-                "original_target_required_pct": planned_reward_distance / float(analysis["historical_atr"]) * 100.0,
+                "extended_target_price": extended_target["target_price"] if extended_target else None,
+                "extended_target_distance": extended_target["directional_distance"] if extended_target else None,
+                "extended_target_ahead": extended_target["target_ahead"] if extended_target else False,
+                "original_target_required_pct": primary["planned_reward_distance"] / float(analysis["historical_atr"]) * 100.0,
             },
         }
     )
     demo["implication"] = _demo_implication(demo)
     if reveal:
         demo["lesson"] = _demo_lesson(demo, scenario["outcome"])
+        demo["takeaway"] = scenario.get("takeaway")
+        demo["verification"] = scenario.get("verification")
+    else:
+        demo["verification"] = None
     target_row = next((row for row in targets if row["range_pct"] == 100), None)
     return {
         "asset": {

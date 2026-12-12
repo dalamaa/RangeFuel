@@ -25,29 +25,38 @@ def test_demo_scenario_outcomes_match_their_story_types():
 
     late_buy = scenarios["late-buy-sp500"]
     assert late_buy["direction"] == "buy"
-    assert late_buy["threshold_pct"] == 80
+    assert late_buy["threshold_pct"] == 90
     assert late_buy["outcome"]["original_take_profit"]["reached"] is False
+    assert late_buy["outcome"]["typical_target"]["reached"] is True
+    assert late_buy["outcome"]["typical_target"]["timestamp"] < late_buy["outcome"]["stop"]["timestamp"]
+    assert late_buy["outcome"]["stop"]["reached"] is True
     assert late_buy["outcome"]["max_adverse_move"] > 0
 
     late_sell = scenarios["late-sell-sp500"]
     assert late_sell["direction"] == "sell"
     assert late_sell["threshold_pct"] == 80
     assert late_sell["outcome"]["original_take_profit"]["reached"] is False
+    assert late_sell["outcome"]["typical_target"]["reached"] is False
+    assert late_sell["outcome"]["stop"]["reached"] is True
     assert late_sell["outcome"]["max_adverse_move"] > 0
 
-    unrealistic = scenarios["unrealistic-take-profit-gold"]["outcome"]
-    assert unrealistic["original_take_profit"]["reached"] is False
-    assert unrealistic["typical_target"]["reached"] is True
-    assert unrealistic["reversal_after_typical_target"]["reached"] is True
+    take_profit = scenarios["take-profit-before-reversal-gold"]["outcome"]
+    assert take_profit["original_take_profit"]["reached"] is False
+    assert take_profit["typical_target"]["reached"] is True
+    assert take_profit["typical_target"]["timestamp"] < take_profit["stop"]["timestamp"]
+    assert take_profit["reversal_after_typical_target"]["reached"] is True
 
-    reward_risk = scenarios["reward-risk-gold"]["outcome"]
-    assert scenarios["reward-risk-gold"]["plan"]["target_multiple"] == pytest.approx(1.0)
+    reward_risk = scenarios["reward-risk-sp500"]["outcome"]
+    assert scenarios["reward-risk-sp500"]["plan"]["target_multiple"] == pytest.approx(1.0)
+    assert len(reward_risk["plan_outcomes"]) == 2
+    assert all(plan["take_profit"]["reached"] is False for plan in reward_risk["plan_outcomes"])
+    assert all(plan["stop"]["reached"] is True for plan in reward_risk["plan_outcomes"])
     assert reward_risk["stop"]["reached"] is True
     assert reward_risk["original_take_profit"]["reached"] is False
 
-    plenty = scenarios["plenty-of-fuel-gold"]["outcome"]
+    plenty = scenarios["enough-fuel-sp500"]["outcome"]
     assert plenty["original_take_profit"]["reached"] is True
-    assert plenty["stop"]["reached"] is False
+    assert plenty["original_take_profit"]["timestamp"] < plenty["stop"]["timestamp"]
 
     beyond = scenarios["beyond-100-gold"]["outcome"]
     assert beyond["target_120"]["reached"] is True
@@ -57,14 +66,17 @@ def test_demo_scenario_outcomes_match_their_story_types():
 def test_demo_plan_context_is_decision_point_only():
     scenarios = {scenario["id"]: scenario for scenario in _definitions()}
     client = app.test_client()
-    hidden = client.get("/api/demo/scenarios/unrealistic-take-profit-gold").get_json()
+    hidden = client.get("/api/demo/scenarios/reward-risk-sp500").get_json()
     plan = hidden["demo"]["plan"]
     rangefuel = hidden["demo"]["rangefuel"]
     assert hidden["demo"]["outcome"] is None
     assert "lesson" not in hidden["demo"]
-    assert plan["planned_reward_risk"] == pytest.approx(3.0)
-    assert rangefuel["original_target_required_pct"] == pytest.approx(150.0)
-    assert scenarios["unrealistic-take-profit-gold"]["source"].startswith("Existing cached CoinGecko")
+    assert plan["planned_reward_risk"] == pytest.approx(2.0)
+    assert len(hidden["demo"]["plan_options"]) == 2
+    assert rangefuel["original_target_required_pct"] == pytest.approx(100.0)
+    assert rangefuel["extended_target_distance"] > 0
+    assert hidden["demo"]["verification"] is None
+    assert scenarios["reward-risk-sp500"]["source"].startswith("Existing cached CoinGecko")
 
 
 def test_demo_api_hides_outcomes_until_reveal():
@@ -89,3 +101,5 @@ def test_demo_api_hides_outcomes_until_reveal():
     assert revealed["demo"]["revealed"] is True
     assert revealed["demo"]["outcome"] is not None
     assert "lesson" in revealed["demo"]
+    assert len(revealed["demo"]["outcome"]["future_candles"]) == 288
+    assert revealed["demo"]["verification"]["token_address"]
