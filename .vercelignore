@@ -1,0 +1,32 @@
+.env
+.env.*
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+data/cache/
+
+# The live Flask function only needs the validated recent token histories and
+# the evidence summary. Full experiment exports remain in Git but are not
+# bundled into the serverless deployment.
+data/results/*.csv
+data/results/*.md
+data/results/charts/
+!data/results/fine_configuration_summary.csv
+
+data/raw/bitcoin/
+data/raw/chainlink/
+data/raw/ethereum/
+data/raw/solana/
+data/raw/*/market_chart.csv
+data/raw/*/ohlc_hourly.csv
+data/raw/pax-gold/fine/pool_ohlcv_5m_prior_90d.csv
+data/raw/pax-gold/fine/pool_ohlcv_5m_recent_90d.csv
+data/raw/pax-gold/fine/token_ohlcv_5m_prior_90d.csv
+data/raw/sp500-xstock/fine/pool_ohlcv_5m_prior_90d.csv
+data/raw/sp500-xstock/fine/pool_ohlcv_5m_recent_90d.csv
+data/raw/sp500-xstock/fine/token_ohlcv_5m_prior_90d.csv

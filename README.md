@@ -38,10 +38,32 @@ deployment-only `.env` file. Do not commit `.env`.
 gunicorn --bind 0.0.0.0:${PORT:-5000} app:app
 ```
 
-The validated 5-minute token history in `data/raw/*/fine/` must be deployed
-with the app. It is used as the 90-day historical context and as a safe stale
-data fallback. The larger research exports in `data/results/` remain preserved
-but are not needed by the live dashboard.
+The validated recent 5-minute token histories in `data/raw/*/fine/` must be
+deployed with the app. They are used as the 90-day historical context and as a
+safe stale-data fallback. The larger research exports in `data/results/`
+remain preserved but are not needed by the live dashboard.
+
+## Vercel deployment
+
+Import `dalamaa/RangeFuel` into Vercel with these settings:
+
+- Framework Preset: `Flask`
+- Root Directory: `.`
+- Build Command: leave blank / use the default
+- Install Command: leave blank / use the default `requirements.txt` install
+- Output Directory: leave blank
+- Production Branch: `main`
+
+Add `COINGECKO_API_KEY` as an encrypted Vercel Environment Variable for the
+environments you deploy. Do not upload `.env`. The repository's `vercel.json`
+includes the templates, public static assets, validated recent token histories,
+and evidence summary required by the Flask Function. Larger research exports
+remain available in Git but are excluded from the deployment bundle.
+
+Vercel Functions have a read-only filesystem, so live response caching is
+best-effort and falls back to per-instance `/tmp` storage. The dashboard still
+works without a writable cache; historical replay uses the bundled 5-minute
+token histories.
 
 ## MVP behavior
 

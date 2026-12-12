@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "functions": {
+    "app.py": {
+      "maxDuration": 60,
+      "includeFiles": [
+        "templates/**",
+        "public/static/**",
+        "src/**",
+        "data/raw/pax-gold/fine/token_ohlcv_5m_recent_90d.csv",
+        "data/raw/sp500-xstock/fine/token_ohlcv_5m_recent_90d.csv",
+        "data/results/fine_configuration_summary.csv"
+      ]
+    }
+  }
+}

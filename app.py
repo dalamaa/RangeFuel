@@ -62,8 +62,18 @@ class CoinGeckoLiveClient:
 
     def __init__(self, cache_dir: Path):
         self.api_key = get_coingecko_api_key()
-        self.cache_dir = cache_dir
-        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.cache_dir: Path | None = cache_dir
+        try:
+            self.cache_dir.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            # Vercel's deployed filesystem is read-only. Keep a best-effort
+            # per-instance cache in /tmp, then continue without a cache if it
+            # is unavailable.
+            self.cache_dir = Path("/tmp/rangefuel-cache")
+            try:
+                self.cache_dir.mkdir(parents=True, exist_ok=True)
+            except OSError:
+                self.cache_dir = None
         self.session = requests.Session()
         self.session.headers.update({"accept": "application/json"})
         if self.api_key:
@@ -72,8 +82,8 @@ class CoinGeckoLiveClient:
     def get_json(self, path: str, params: dict[str, Any], cache_name: str) -> Any:
         if not self.api_key:
             raise MarketDataError("CoinGecko API key is not configured on the server.")
-        cache_path = self.cache_dir / cache_name
-        if cache_path.exists() and time.time() - cache_path.stat().st_mtime < LIVE_CACHE_SECONDS:
+        cache_path = self.cache_dir / cache_name if self.cache_dir is not None else None
+        if cache_path is not None and cache_path.exists() and time.time() - cache_path.stat().st_mtime < LIVE_CACHE_SECONDS:
             try:
                 return json.loads(cache_path.read_text())
             except (OSError, ValueError):
@@ -89,11 +99,12 @@ class CoinGeckoLiveClient:
             payload = response.json()
         except ValueError as exc:
             raise MarketDataError("CoinGecko returned an unreadable response.") from exc
-        try:
-            cache_path.write_text(json.dumps(payload))
-        except OSError:
-            # A read-only deployment can still serve the response.
-            pass
+        if cache_path is not None:
+            try:
+                cache_path.write_text(json.dumps(payload))
+            except OSError:
+                # A read-only deployment can still serve the response.
+                pass
         return payload
 
 
@@ -316,7 +327,7 @@ def build_dashboard(asset_key: str, mode: str, direction: str, entry_arg: str | 
     }
 
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public/static")
 
 
 @app.get("/")
