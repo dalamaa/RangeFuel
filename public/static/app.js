@@ -13,9 +13,11 @@
     demoIndex: 0,
     demoScenarios: [],
     demoRequestId: 0,
+    demoChartWindow: "focused",
   };
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
+  const isDemoPage = document.body.dataset.page === "demo";
 
   function number(value, fallback = 0) {
     const parsed = Number(value);
@@ -82,8 +84,10 @@
 
   function updateStatus(data) {
     const stale = data.status === "stale" || data.status === "replay" || data.is_demo;
-    $("#status-dot").classList.toggle("is-stale", stale);
-    $("#freshness").textContent = data.is_demo
+    const statusDot = $("#status-dot");
+    const freshness = $("#freshness");
+    if (statusDot) statusDot.classList.toggle("is-stale", stale);
+    if (freshness) freshness.textContent = data.is_demo
       ? "Historical Demo · " + utcDateTime(data.price_timestamp)
       : data.is_replay
       ? "Replay · " + shortDate(data.price_timestamp)
@@ -156,14 +160,17 @@
   }
 
   function updateTargetDirectionCopy() {
-    $("#targets-intro").textContent = state.direction === "buy"
+    const intro = $("#targets-intro");
+    if (!intro) return;
+    intro.textContent = state.direction === "buy"
       ? "Buy targets are measured from today's low."
       : "Sell targets are measured from today's high.";
   }
 
   function targetName(rangePct) {
     if (rangePct < 100) return "Conservative reference";
-    if (rangePct === 100) return "Standard reference";
+    if (rangePct === 100) return "Typical target";
+    if (rangePct === 120) return "Extended target";
     return "Extended reference";
   }
 
@@ -279,32 +286,73 @@
     }).join("");
   }
 
+  function renderDemoDistanceContrast(plan, rangefuel) {
+    const contrast = $("#demo-distance-contrast");
+    if (!contrast) return;
+    const plannedDistance = number(plan.planned_reward_distance, NaN);
+    const typicalDistance = number(rangefuel.typical_target_distance, NaN);
+    if (!Number.isFinite(plannedDistance) || !Number.isFinite(typicalDistance)) {
+      contrast.textContent = "Directional target distance is unavailable for this example.";
+      return;
+    }
+    const originalText = price(Math.abs(plannedDistance));
+    const typicalText = price(Math.abs(typicalDistance));
+    contrast.textContent = rangefuel.typical_target_ahead
+      ? "Your take-profit is " + originalText + " away. The typical target is only " + typicalText + " away."
+      : "Your take-profit is " + originalText + " away. The typical target is " + typicalText + " behind entry.";
+  }
+
   function chartSvgElement(name, attributes = {}) {
     const element = document.createElementNS("http://www.w3.org/2000/svg", name);
     Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, String(value)));
     return element;
   }
 
+  function syncDemoChartWindowControls() {
+    $$(".demo-chart-window").forEach((button) => {
+      const active = button.dataset.chartWindow === state.demoChartWindow;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    const label = $("#demo-chart-window-label");
+    if (label) label.textContent = state.demoChartWindow === "full" ? "Full 24-hour window" : "Focused event window";
+  }
+
   function renderDemoChart(demo) {
     const shell = $("#demo-chart-shell");
     const svg = $("#demo-price-chart");
-    const candles = demo.outcome?.future_candles || [];
-    if (!candles.length) {
+    const allCandles = demo.outcome?.future_candles || [];
+    if (!allCandles.length) {
       shell.hidden = true;
       return;
     }
+    const crossingEvents = demo.verification?.crossing_events || [];
+    const eventIndexes = crossingEvents.map((event) => allCandles.findIndex((candle) => candle.timestamp === event.timestamp)).filter((index) => index >= 0);
+    const lastEventIndex = eventIndexes.length ? Math.max(...eventIndexes) : -1;
+    const focusedEnd = lastEventIndex >= 0
+      ? Math.min(allCandles.length, Math.max(lastEventIndex + 13, 72))
+      : Math.min(allCandles.length, 72);
+    const endIndex = state.demoChartWindow === "full" ? allCandles.length : focusedEnd;
+    const candles = allCandles.slice(0, endIndex);
     const width = 780;
     const height = 260;
     const margin = { top: 18, right: 18, bottom: 24, left: 46 };
     const values = candles.flatMap((candle) => [number(candle.low), number(candle.high)]);
     const plans = demo.plan_options || [demo.plan];
+    const valueOrNaN = (value) => value == null ? NaN : number(value, NaN);
     const levels = [
-      { label: "Entry", value: number(demo.plan.entry), color: "#d9e5df", dash: "" },
-      { label: "Typical target", value: number(demo.rangefuel.typical_target_price), color: "#45d69b", dash: "" },
-      { label: "Extended target", value: number(demo.rangefuel.extended_target_price), color: "#c6d65b", dash: "4 4" },
-      { label: "Stop-loss", value: number(demo.plan.intended_stop_loss), color: "#ff625b", dash: "4 4" },
+      { label: "Entry", value: valueOrNaN(demo.plan.entry), color: "#d9e5df", dash: "" },
+      { label: "Typical target", value: valueOrNaN(demo.rangefuel.typical_target_price), color: "#45d69b", dash: "" },
+      { label: "Extended target", value: valueOrNaN(demo.rangefuel.extended_target_price), color: "#c6d65b", dash: "4 4" },
+      { label: "Original take-profit", value: valueOrNaN(demo.plan.intended_take_profit), color: "#f2c45c", dash: "3 3" },
+      { label: "Stop-loss", value: valueOrNaN(demo.plan.intended_stop_loss), color: "#ff625b", dash: "4 4" },
     ];
-    plans.forEach((plan) => levels.push({ label: planLabel(plan) + " take-profit", value: number(plan.intended_take_profit), color: "#f2c45c", dash: "3 3" }));
+    const primaryTakeProfit = valueOrNaN(demo.plan.intended_take_profit);
+    plans.forEach((plan) => {
+      const planTakeProfit = valueOrNaN(plan.intended_take_profit);
+      if (!Number.isFinite(planTakeProfit) || Math.abs(planTakeProfit - primaryTakeProfit) < 0.0000001) return;
+      levels.push({ label: planLabel(plan) + " take-profit", value: planTakeProfit, color: "#e0b96d", dash: "3 3" });
+    });
     levels.forEach((level) => { if (Number.isFinite(level.value)) values.push(level.value); });
     const min = Math.min(...values);
     const max = Math.max(...values);
@@ -335,6 +383,51 @@
       if (level.dash) line.setAttribute("stroke-dasharray", level.dash);
       svg.appendChild(line);
     });
+
+    const labelHeight = 15;
+    const labelX = width - 204;
+    const labelEntries = levels.filter((level) => Number.isFinite(level.value)).sort((a, b) => y(a.value) - y(b.value));
+    let labelCursor = margin.top;
+    labelEntries.forEach((level) => {
+      const maxTop = height - margin.bottom - labelHeight;
+      const labelTop = Math.min(maxTop, Math.max(labelCursor, y(level.value) - labelHeight / 2));
+      const connector = chartSvgElement("line", { x1: width - margin.right - 4, x2: labelX, y1: y(level.value), y2: labelTop + labelHeight / 2, class: "demo-chart-label-connector", stroke: level.color });
+      svg.appendChild(connector);
+      const background = chartSvgElement("rect", { x: labelX, y: labelTop, width: 188, height: labelHeight, rx: 2, class: "demo-chart-label-background" });
+      svg.appendChild(background);
+      const label = chartSvgElement("text", { x: labelX + 5, y: labelTop + 10.5, class: "demo-chart-label", fill: level.color });
+      label.textContent = level.label + " · " + price(level.value);
+      svg.appendChild(label);
+      labelCursor = labelTop + labelHeight + 2;
+    });
+
+    const resultForLabel = {
+      "Original take-profit": demo.outcome?.original_take_profit,
+      "Typical target": demo.outcome?.typical_target,
+      "Extended target": demo.outcome?.target_120,
+      "Stop-loss": demo.outcome?.stop,
+    };
+    crossingEvents.forEach((event, index) => {
+      const eventIndex = allCandles.findIndex((candle) => candle.timestamp === event.timestamp);
+      if (eventIndex < 0 || eventIndex >= endIndex) return;
+      const eventPrice = valueOrNaN(event.price);
+      if (!Number.isFinite(eventPrice)) return;
+      const eventResult = resultForLabel[event.label];
+      const eventX = x(eventIndex);
+      const eventY = y(eventPrice);
+      const eventLine = chartSvgElement("line", { x1: eventX, x2: eventX, y1: margin.top, y2: height - margin.bottom, class: "demo-chart-event-line" });
+      svg.appendChild(eventLine);
+      const marker = chartSvgElement("circle", { cx: eventX, cy: eventY, r: 4, class: "demo-chart-event-marker" });
+      svg.appendChild(marker);
+      const elapsedText = eventResult?.hours != null ? " · " + elapsed(eventResult.hours) : "";
+      const eventLabel = chartSvgElement("text", {
+        x: Math.min(Math.max(eventX + 5, margin.left + 3), width - 202),
+        y: margin.top + 12 + (index % 3) * 13,
+        class: "demo-chart-event-label",
+      });
+      eventLabel.textContent = event.label + elapsedText;
+      svg.appendChild(eventLabel);
+    });
     const legend = $("#demo-chart-legend");
     legend.innerHTML = "";
     levels.forEach((level) => {
@@ -345,6 +438,7 @@
       item.append(swatch, document.createTextNode(level.label));
       legend.appendChild(item);
     });
+    syncDemoChartWindowControls();
     shell.hidden = false;
   }
 
@@ -362,8 +456,18 @@
     $("#demo-reference-input").textContent = verification.historical_reference ? price(verification.historical_reference.value) + " ATR-7d" : "—";
     $("#demo-candle-count").textContent = (demo.outcome?.future_candles || []).length + " five-minute candles / 24 hours";
     const crossingEvents = verification.crossing_events || [];
+    const resultForLabel = {
+      "Original take-profit": demo.outcome?.original_take_profit,
+      "Typical target": demo.outcome?.typical_target,
+      "Extended target": demo.outcome?.target_120,
+      "Stop-loss": demo.outcome?.stop,
+    };
     $("#demo-crossing-events").textContent = crossingEvents.length
-      ? crossingEvents.map((event) => event.label + " · " + event.timestamp + " · level " + price(event.price) + " · candle H " + price(event.candle?.high) + " / L " + price(event.candle?.low)).join("\n")
+      ? crossingEvents.map((event) => {
+        const result = resultForLabel[event.label];
+        const elapsedText = result?.hours != null ? " · " + elapsed(result.hours) : "";
+        return event.label + elapsedText + " · " + event.timestamp + " · level " + price(event.price) + " · candle H " + price(event.candle?.high) + " / L " + price(event.candle?.low);
+      }).join("\n")
       : "No target or stop crossing was observed in the window.";
     details.hidden = false;
   }
@@ -383,6 +487,7 @@
     if (!demo) return;
     const plan = demo.plan || {};
     const rangefuel = demo.rangefuel || {};
+    state.demoChartWindow = "focused";
     $("#demo-section").hidden = false;
     $("#demo-asset").textContent = demo.asset_name;
     $("#demo-timestamp").textContent = utcDateTime(demo.event_timestamp);
@@ -396,6 +501,7 @@
     $("#demo-plan-reward-risk").textContent = ratio(plan.planned_reward_risk);
     $("#demo-plan-note").textContent = planLabel(plan) + ": a fixed " + percentageValue(number(plan.stop_multiple) * 100) + "% of the typical move at risk, with the original take-profit set at " + percentageValue(number(plan.target_multiple) * 100) + "% of that move.";
     renderDemoPlanOptions(demo);
+    renderDemoDistanceContrast(plan, rangefuel);
     $("#demo-typical-move").textContent = price(rangefuel.typical_move);
     $("#demo-covered-move").textContent = price(rangefuel.observed_range);
     $("#demo-fuel-used").textContent = percentageValue(rangefuel.fuel_used_pct) + "%";
@@ -424,6 +530,7 @@
     $("#demo-chart-shell").hidden = true;
     $("#demo-verification").hidden = true;
     $("#demo-takeaway").textContent = "";
+    syncDemoChartWindowControls();
     if (!demo.revealed || !demo.outcome) return;
 
     $("#demo-window").textContent = demo.window;
@@ -446,15 +553,15 @@
 
   function render(data) {
     state.data = data;
-    if (data.is_demo) {
-      $("#asset-selector").value = data.asset.key;
-      setDirection(data.direction);
+    if (isDemoPage) {
+      updateStatus(data);
+      renderDemo(data);
+      return;
     }
     renderRange(data);
     renderTargets(data);
     renderEvidence(data);
     updateStatus(data);
-    renderDemo(data);
     $("#explanation").textContent = data.explanation;
     const entry = $("#entry-price");
     if (document.activeElement !== entry) entry.value = number(data.entry).toFixed(number(data.entry) >= 1 ? 2 : 5);
@@ -616,76 +723,54 @@
     state.timer = window.setTimeout(loadDashboard, 280);
   }
 
-  $("#asset-selector").addEventListener("change", (event) => {
-    if (state.demoId) {
-      state.demoId = null;
-      $("#demo-section").hidden = true;
-    }
-    state.asset = event.target.value;
-    state.mode = "live";
-    $("#entry-price").value = "";
-    $("#stop-price").value = "";
-    loadDashboard();
-  });
-
-  $$(".reference-button").forEach((button) => button.addEventListener("click", () => {
-    if (state.demoId) {
-      state.demoId = null;
+  if (isDemoPage) {
+    $$(".demo-chart-window").forEach((button) => button.addEventListener("click", () => {
+      state.demoChartWindow = button.dataset.chartWindow === "full" ? "full" : "focused";
+      syncDemoChartWindowControls();
+      if (state.data?.demo?.revealed) renderDemoChart(state.data.demo);
+    }));
+    $("#demo-reveal-button").addEventListener("click", revealDemo);
+    $("#demo-next-button").addEventListener("click", nextDemoScenario);
+    $("#demo-download-button").addEventListener("click", () => {
+      const candles = state.data?.demo?.outcome?.future_candles || [];
+      if (!candles.length) return;
+      const rows = ["timestamp,open,high,low,close"];
+      candles.forEach((candle) => rows.push([candle.timestamp, candle.open, candle.high, candle.low, candle.close].join(",")));
+      const blob = new Blob([rows.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = (state.demoId || "rangefuel-demo") + "-candles.csv";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+    window.addEventListener("hashchange", handleDemoLocationChange);
+    window.addEventListener("popstate", handleDemoLocationChange);
+  } else {
+    $("#asset-selector").addEventListener("change", (event) => {
+      state.asset = event.target.value;
       state.mode = "live";
-      $("#demo-section").hidden = true;
-    }
-    state.reference = Number(button.dataset.reference);
-    $$(".reference-button").forEach((item) => item.classList.toggle("is-active", item === button));
-    queueLoad();
-  }));
+      $("#entry-price").value = "";
+      $("#stop-price").value = "";
+      loadDashboard();
+    });
 
-  $$(".direction-button").forEach((button) => button.addEventListener("click", () => {
-    if (state.demoId) {
-      state.demoId = null;
-      $("#demo-section").hidden = true;
-      state.mode = "live";
-    }
-    setDirection(button.dataset.direction);
-    queueLoad();
-  }));
+    $$(".reference-button").forEach((button) => button.addEventListener("click", () => {
+      state.reference = Number(button.dataset.reference);
+      $$(".reference-button").forEach((item) => item.classList.toggle("is-active", item === button));
+      queueLoad();
+    }));
 
-  [$("#entry-price"), $("#stop-price")].forEach((input) => input.addEventListener("input", () => {
-    if (!state.demoId) queueLoad();
-  }));
-  $("#replay-button").addEventListener("click", () => {
-    if (state.demoId) {
-      returnToLive();
-      return;
-    }
-    state.mode = $("#replay-button").dataset.mode || "replay";
-    loadDashboard();
-  });
-  $("#demo-button").addEventListener("click", startDemo);
-  $("#demo-nav-link").addEventListener("click", (event) => {
-    if (isDemoRoute()) {
-      event.preventDefault();
-      startDemo();
-    }
-  });
-  $("#live-market-button").addEventListener("click", returnToLive);
-  $("#demo-live-button").addEventListener("click", returnToLive);
-  $("#demo-reveal-button").addEventListener("click", revealDemo);
-  $("#demo-next-button").addEventListener("click", nextDemoScenario);
-  $("#demo-download-button").addEventListener("click", () => {
-    const candles = state.data?.demo?.outcome?.future_candles || [];
-    if (!candles.length) return;
-    const rows = ["timestamp,open,high,low,close"];
-    candles.forEach((candle) => rows.push([candle.timestamp, candle.open, candle.high, candle.low, candle.close].join(",")));
-    const blob = new Blob([rows.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = (state.demoId || "rangefuel-demo") + "-candles.csv";
-    link.click();
-    URL.revokeObjectURL(link.href);
-  });
+    $$(".direction-button").forEach((button) => button.addEventListener("click", () => {
+      setDirection(button.dataset.direction);
+      queueLoad();
+    }));
 
-  window.addEventListener("hashchange", handleDemoLocationChange);
-  window.addEventListener("popstate", handleDemoLocationChange);
+    [$("#entry-price"), $("#stop-price")].forEach((input) => input.addEventListener("input", queueLoad));
+    $("#replay-button").addEventListener("click", () => {
+      state.mode = $("#replay-button").dataset.mode || "replay";
+      loadDashboard();
+    });
+  }
 
   async function boot() {
     try {

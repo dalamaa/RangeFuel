@@ -103,3 +103,15 @@ def test_demo_api_hides_outcomes_until_reveal():
     assert "lesson" in revealed["demo"]
     assert len(revealed["demo"]["outcome"]["future_candles"]) == 288
     assert revealed["demo"]["verification"]["token_address"]
+
+
+def test_demo_copy_does_not_reveal_selected_outcomes_before_reveal():
+    scenarios = {scenario["id"]: scenario for scenario in _definitions()}
+    assert "next reversal comes soon after" not in scenarios["take-profit-before-reversal-gold"]["description"].lower()
+    assert "exceptional moves can continue" not in scenarios["beyond-100-gold"]["description"].lower()
+
+    client = app.test_client()
+    for scenario_id in scenarios:
+        hidden = client.get(f"/api/demo/scenarios/{scenario_id}").get_json()["demo"]
+        assert hidden["outcome"] is None
+        assert "lesson" not in hidden

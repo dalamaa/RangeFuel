@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore real historical market situations and see what RangeFuel reveals about a trade plan.">
+  <title>RangeFuel Demo — Historical trade planning examples</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='page-separation-20261212') }}">
+</head>
+<body data-page="demo">
+  <div class="page-shell" id="app">
+    {% include "partials/_topbar.html" %}
+    <main id="main-content">
+      <section class="demo-page-intro" aria-labelledby="demo-page-title">
+        <div>
+          <p class="demo-kicker">Historical Demo</p>
+          <h1 id="demo-page-title">Explore historical trade plans</h1>
+          <p class="demo-page-lede">Explore real historical market situations using CoinGecko data. Compare a hypothetical trade plan with what the typical daily move revealed at the time.</p>
+        </div>
+        <div class="demo-page-status"><span class="status-dot" id="status-dot"></span><span id="freshness">Loading historical demo…</span></div>
+      </section>
+
+      {% include "partials/_demo_content.html" %}
+
+      <section class="demo-supporting-evidence" id="demo-evidence" aria-labelledby="demo-evidence-title">
+        <details class="secondary-disclosure">
+          <summary><span id="demo-evidence-title">Supporting evidence</span><small>Open for the data behind each example</small><b>+</b></summary>
+          <div class="demo-supporting-body">
+            <p>Each scenario uses a real cached CoinGecko 5-minute candle and keeps the future price path hidden until you reveal it. The comparison is educational: the plan is hypothetical, while the subsequent candles are historical.</p>
+            <a class="text-link" href="/methodology">Read the full methodology <span aria-hidden="true">↗</span></a>
+          </div>
+        </details>
+      </section>
+    </main>
+    {% include "partials/_footer.html" %}
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js', v='page-separation-20261212') }}"></script>
+</body>
+</html>

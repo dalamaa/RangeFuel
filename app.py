@@ -187,7 +187,7 @@ def _demo_lesson(demo: dict[str, Any], outcome: dict[str, Any]) -> str:
     else:
         sentences.append("The typical directional target was not reached during the same window.")
     if not original["reached"] and outcome.get("max_adverse_move", 0) > 0:
-        sentences.append(f"Price moved against the historical entry by {_money(float(outcome['max_adverse_move']))} before the original target was reached.")
+        sentences.append(f"Price moved against the historical entry by {_money(float(outcome['max_adverse_move']))} before the end of the observation window.")
     if stop["reached"]:
         sentences.append(f"The illustrative stop-loss was crossed {elapsed_hours(stop['hours'])} after the decision.")
     else:
@@ -219,13 +219,12 @@ def _demo_implication(demo: dict[str, Any]) -> str:
     required_pct = float(rangefuel["original_target_required_pct"])
     if typical_distance is None or typical_distance <= 0:
         return (
-            f"Your take-profit is {_money(float(plan['planned_reward_distance']))} away, but the typical {direction_word} target is not ahead of the entry. "
-            f"Your original plan is {planned_rr}; reaching that take-profit would require {required_pct:.1f}% of a typical move from entry."
+            f"The typical {direction_word} target is not ahead of the entry. "
+            f"Your original {planned_rr} plan would require {required_pct:.1f}% of a typical move from entry."
         )
     typical_rr_text = f"{float(typical_rr):.2f}:1" if typical_rr is not None else "no positive reward"
     return (
-        f"Your take-profit is {_money(float(plan['planned_reward_distance']))} away, but there's only {_money(float(typical_distance))} to the typical {direction_word} target. "
-        f"Your planned {planned_rr} reward versus risk becomes {typical_rr_text} at that typical target; the take-profit needs {required_pct:.1f}% of a typical move from entry."
+        f"At the typical {direction_word} target, your planned {planned_rr} reward versus risk becomes {typical_rr_text}; the take-profit needs {required_pct:.1f}% of a typical move from entry."
     )
 
 
@@ -577,12 +576,12 @@ app = Flask(__name__, static_folder="public/static")
 
 @app.get("/")
 def index() -> str:
-    return render_template("index.html", demo_page=False)
+    return render_template("index.html")
 
 
 @app.get("/demo")
 def demo_page() -> str:
-    return render_template("index.html", demo_page=True)
+    return render_template("demo.html")
 
 
 @app.get("/api/demo/scenarios")

@@ -1,0 +1,92 @@
+<section class="demo-section" id="demo-section" aria-labelledby="demo-title">
+  <div class="demo-header">
+    <div>
+      <p class="demo-kicker">Historical Demo</p>
+      <h2 id="demo-title">See the difference RangeFuel makes</h2>
+    </div>
+    <a class="demo-return-button" href="/">Return to live market <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="demo-tabs" id="demo-tabs" role="tablist" aria-label="Historical demo scenarios"></div>
+  <div class="demo-story" aria-live="polite">
+    <div class="demo-story-meta"><span id="demo-asset">—</span><span id="demo-timestamp">—</span><span id="demo-direction">—</span></div>
+    <h3 id="demo-scenario-title">Choose a scenario</h3>
+    <p id="demo-scenario-description">Each example uses an actual historical CoinGecko candle. Future prices stay hidden until you reveal what happened.</p>
+    <div class="demo-comparison">
+      <section class="demo-card" aria-labelledby="demo-plan-title">
+        <div class="demo-card-head"><h4 id="demo-plan-title">Without RangeFuel</h4><span>Hypothetical · not an observed order</span></div>
+        <div class="demo-facts demo-plan-facts">
+          <div><span>Direction</span><strong id="demo-plan-direction">—</strong></div>
+          <div><span>Entry price</span><strong id="demo-plan-entry">—</strong></div>
+          <div><span>Intended take-profit</span><strong id="demo-plan-take-profit">—</strong></div>
+          <div><span>Intended stop-loss</span><strong id="demo-plan-stop">—</strong></div>
+          <div><span>Planned reward vs. risk</span><strong id="demo-plan-reward-risk">—</strong></div>
+        </div>
+        <p class="demo-plan-note" id="demo-plan-note">—</p>
+        <div class="demo-plan-options" id="demo-plan-options" hidden></div>
+      </section>
+      <section class="demo-card demo-rangefuel-card" aria-labelledby="demo-rangefuel-title">
+        <div class="demo-card-head"><h4 id="demo-rangefuel-title">With RangeFuel</h4><span>Only information visible at the decision time</span></div>
+        <p class="demo-contrast" id="demo-distance-contrast">—</p>
+        <div class="demo-facts demo-rangefuel-facts">
+          <div><span>Typical daily move</span><strong id="demo-typical-move">—</strong></div>
+          <div><span>Move covered</span><strong id="demo-covered-move">—</strong></div>
+          <div><span>Fuel used</span><strong id="demo-fuel-used">—</strong></div>
+          <div><span>Fuel remaining</span><strong id="demo-fuel-remaining">—</strong></div>
+          <div><span>Typical target from entry</span><strong id="demo-typical-distance">—</strong></div>
+          <div><span>Extended target from entry</span><strong id="demo-extended-distance">—</strong></div>
+          <div><span>Reward vs. risk there</span><strong id="demo-typical-reward-risk">—</strong></div>
+          <div><span>Take-profit requires</span><strong id="demo-original-move">—</strong></div>
+        </div>
+        <p class="demo-distance-note">Target distances are measured from this entry. Fuel remaining describes the total move size, not direction.</p>
+        <p class="demo-decision" id="demo-implication">—</p>
+      </section>
+    </div>
+  </div>
+  <div class="demo-actions">
+    <button class="demo-reveal-button" id="demo-reveal-button" type="button">Reveal what happened <span aria-hidden="true">→</span></button>
+    <button class="demo-next-button" id="demo-next-button" type="button">Next scenario <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="demo-outcome" id="demo-outcome" aria-live="polite" hidden>
+    <div class="demo-outcome-head"><strong>What happened</strong><span id="demo-window">—</span></div>
+    <p id="demo-lesson">—</p>
+    <p class="demo-takeaway" id="demo-takeaway">—</p>
+    <div class="demo-outcome-grid">
+      <div><span>Original take-profit</span><strong id="demo-original-target">—</strong><small id="demo-original-target-time">—</small></div>
+      <div><span>Typical target</span><strong id="demo-typical-target">—</strong><small id="demo-typical-target-time">—</small></div>
+      <div><span>Illustrative stop</span><strong id="demo-stop">—</strong><small id="demo-stop-time">—</small></div>
+      <div><span>Price path</span><strong id="demo-path">—</strong><small id="demo-path-time">—</small></div>
+      <div><span>Favorable / adverse</span><strong id="demo-movement">—</strong><small>Maximum movement after the decision</small></div>
+    </div>
+    <p class="demo-ambiguity" id="demo-ambiguity"></p>
+    <div class="demo-chart-shell" id="demo-chart-shell" hidden>
+      <div class="demo-chart-head">
+        <div><strong>What price did next</strong><span id="demo-chart-window-label">Focused event window</span></div>
+        <div class="demo-chart-controls" role="group" aria-label="Historical chart time window">
+          <button class="demo-chart-window is-active" data-chart-window="focused" type="button" aria-pressed="true">Focused events</button>
+          <button class="demo-chart-window" data-chart-window="full" type="button" aria-pressed="false">Full 24 hours</button>
+        </div>
+      </div>
+      <svg class="demo-price-chart" id="demo-price-chart" viewBox="0 0 780 260" role="img" aria-labelledby="demo-chart-title demo-chart-desc">
+        <title id="demo-chart-title">Historical price movement after the decision</title>
+        <desc id="demo-chart-desc">A line chart of the actual subsequent 5-minute closing prices with the entry, targets and stop-loss marked.</desc>
+      </svg>
+      <div class="demo-chart-legend" id="demo-chart-legend"></div>
+    </div>
+    <details class="demo-verification" id="demo-verification" hidden>
+      <summary>View historical data</summary>
+      <div class="demo-verification-body">
+        <div class="demo-verification-facts">
+          <div><span>Token address</span><code id="demo-token-address">—</code></div>
+          <div><span>Historical entry candle</span><strong id="demo-entry-candle">—</strong></div>
+          <div><span>Reference input</span><strong id="demo-reference-input">—</strong></div>
+          <div><span>Subsequent candles</span><strong id="demo-candle-count">—</strong></div>
+        </div>
+        <p class="demo-endpoint">CoinGecko endpoint: <code id="demo-endpoint">—</code></p>
+        <p class="demo-verification-note">Prices and timestamps below are from the cached token OHLCV response. The plan is hypothetical; the candles are historical.</p>
+        <pre class="demo-crossing-events" id="demo-crossing-events">—</pre>
+        <button class="demo-download-button" id="demo-download-button" type="button">Download candle evidence (CSV) <span aria-hidden="true">↓</span></button>
+      </div>
+    </details>
+  </div>
+  <p class="demo-disclaimer">Selected educational examples, not representative strategy performance. Historical outcomes do not predict the next move.</p>
+</section>
