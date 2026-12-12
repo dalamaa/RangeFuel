@@ -43,6 +43,11 @@
     return number(value).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   }
 
+  function ratio(value) {
+    if (value == null || !Number.isFinite(Number(value))) return "No positive reward";
+    return number(value).toFixed(2) + ":1";
+  }
+
   function shortDate(value) {
     if (!value) return "—";
     return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(value));
@@ -237,23 +242,42 @@
     value.title = label + " at " + price(result.price);
   }
 
+  function renderDemoPath(outcome) {
+    const original = outcome.original_take_profit;
+    const typical = outcome.typical_target;
+    const reversal = outcome.reversal_after_typical_target;
+    if (reversal && reversal.reached) return { label: "Reversed after typical target", detail: elapsed(reversal.hours) };
+    if (original && original.reached) return { label: "Original target reached", detail: elapsed(original.hours) };
+    if (typical && typical.reached) return { label: "Typical target only", detail: elapsed(typical.hours) };
+    return { label: "Neither target reached", detail: "within 24h" };
+  }
+
   function renderDemo(data) {
     const demo = data.demo;
     if (!demo) return;
+    const plan = demo.plan || {};
+    const rangefuel = demo.rangefuel || {};
     $("#demo-section").hidden = false;
     $("#demo-asset").textContent = demo.asset_name;
     $("#demo-timestamp").textContent = utcDateTime(demo.event_timestamp);
     $("#demo-direction").textContent = demo.direction === "buy" ? "Illustrative Buy" : "Illustrative Sell";
     $("#demo-scenario-title").textContent = demo.title;
     $("#demo-scenario-description").textContent = demo.description;
-    $("#demo-price").textContent = price(data.analysis.current_price);
-    $("#demo-typical-move").textContent = price(data.analysis.historical_atr);
-    $("#demo-fuel-used").textContent = percentageValue(Math.max(0, data.analysis.range_consumption_pct)) + "%";
-    $("#demo-room-left").textContent = data.analysis.remaining_range_allowance > 0
-      ? price(data.analysis.remaining_range_allowance)
-      : "Past the typical move";
-    const stopCopy = data.stop != null ? " · stop " + price(data.stop) : "";
-    $("#demo-decision").textContent = demo.entry_label + ": " + (demo.direction === "buy" ? "Buy" : "Sell") + " at " + price(data.entry) + stopCopy + ".";
+    $("#demo-plan-direction").textContent = demo.direction === "buy" ? "Buy" : "Sell";
+    $("#demo-plan-entry").textContent = price(plan.entry);
+    $("#demo-plan-take-profit").textContent = price(plan.intended_take_profit);
+    $("#demo-plan-stop").textContent = price(plan.intended_stop_loss);
+    $("#demo-plan-reward-risk").textContent = ratio(plan.planned_reward_risk);
+    $("#demo-plan-note").textContent = "Plan assumes a " + percentageValue(number(plan.target_multiple) * 100) + "% typical-move take-profit and a " + percentageValue(number(plan.stop_multiple) * 100) + "% typical-move stop distance.";
+    $("#demo-fuel-used").textContent = percentageValue(rangefuel.fuel_used_pct) + "%";
+    $("#demo-fuel-remaining").textContent = percentageValue(rangefuel.fuel_remaining_pct) + "%";
+    const typicalDistance = number(rangefuel.typical_target_distance, NaN);
+    $("#demo-typical-distance").textContent = Number.isFinite(typicalDistance)
+      ? distance(typicalDistance) + (rangefuel.typical_target_ahead ? "" : " · behind entry")
+      : "Unavailable";
+    $("#demo-typical-reward-risk").textContent = ratio(rangefuel.typical_reward_risk);
+    $("#demo-original-move").textContent = percentageValue(rangefuel.original_target_required_pct) + "%";
+    $("#demo-implication").textContent = demo.implication || "RangeFuel compares the hypothetical plan with the typical directional target available at this historical timestamp.";
     $$(".demo-tab").forEach((tab) => {
       const active = tab.dataset.scenarioId === demo.id;
       tab.setAttribute("aria-selected", active ? "true" : "false");
@@ -268,17 +292,17 @@
 
     $("#demo-window").textContent = demo.window;
     $("#demo-lesson").textContent = demo.lesson;
-    renderOutcomeValue("#demo-target-100", "#demo-target-100-time", demo.outcome.target_100, "Target");
-    renderOutcomeValue("#demo-target-120", "#demo-target-120-time", demo.outcome.target_120, "Reference");
+    renderOutcomeValue("#demo-original-target", "#demo-original-target-time", demo.outcome.original_take_profit, "Original take-profit");
+    renderOutcomeValue("#demo-typical-target", "#demo-typical-target-time", demo.outcome.typical_target, "Typical target");
     renderOutcomeValue("#demo-stop", "#demo-stop-time", demo.outcome.stop, "Stop");
+    const path = renderDemoPath(demo.outcome);
+    $("#demo-path").textContent = path.label;
+    $("#demo-path-time").textContent = path.detail;
     $("#demo-movement").textContent = "+" + price(demo.outcome.max_favorable_move) + " / −" + price(demo.outcome.max_adverse_move);
-    const target = demo.outcome.target_100;
-    const stop = demo.outcome.stop;
-    $("#demo-ambiguity").textContent = !stop
-      ? ""
-      : target && stop && target.reached && stop.reached && target.timestamp === stop.timestamp
-        ? "The target and stop were crossed in the same 5-minute candle. Their intrabar order is unknown, so this outcome is ambiguous."
-        : "Target and stop order is based on the first observed 5-minute candle crossing; intrabar order inside that candle is unknown.";
+    const ambiguous = demo.outcome.ambiguous_events || [];
+    $("#demo-ambiguity").textContent = ambiguous.length
+      ? "Ambiguous order: " + ambiguous.join("; ") + " crossed in the same 5-minute candle. Their intrabar order is unknown."
+      : "First-crossing times use cached 5-minute candles; order inside one candle is unknown.";
   }
 
   function render(data) {

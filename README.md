@@ -63,14 +63,20 @@ is a guaranteed limit.
 ### Guided historical demo
 
 Select **Try the demo** in the live app to walk through six selected examples
-from the cached CoinGecko history: late Buy, late Sell, typical versus 120%
-targets, reward versus risk, an early move, and a move beyond 100% of its
-typical range. Each scenario is labeled with its asset and UTC observation
-time. Future prices stay hidden until **Reveal what happened** is selected.
+from the cached CoinGecko history: a late Buy, a late Sell, an unrealistic
+take-profit, a reward-versus-risk mismatch, plenty of fuel, and a move beyond
+100% of the typical range. Each scenario starts with a clearly labeled
+hypothetical plan, then compares that plan with the typical directional target
+visible at the historical decision time. Each scenario is labeled with its
+asset and UTC observation time. Future prices stay hidden until **Reveal what
+happened** is selected.
 
-These are educational examples, not representative strategy performance. The
-demo uses the same daily UTC calculations as the dashboard and a clearly
-defined 24-hour observation window.
+The demo shows the original take-profit, stop-loss, and planned reward versus
+risk alongside the range context. It then reports whether the original target,
+the typical target, or the illustrative stop was crossed in the following
+24-hour window. First-crossing times use cached 5-minute candles; order inside
+one candle is unknown. These are selected educational examples, not
+representative strategy performance.
 
 ## Screenshots
 

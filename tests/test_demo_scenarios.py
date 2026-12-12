@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from app import app
 
 
@@ -23,26 +25,46 @@ def test_demo_scenario_outcomes_match_their_story_types():
 
     late_buy = scenarios["late-buy-sp500"]
     assert late_buy["direction"] == "buy"
-    assert late_buy["threshold_pct"] == 90
+    assert late_buy["threshold_pct"] == 80
+    assert late_buy["outcome"]["original_take_profit"]["reached"] is False
+    assert late_buy["outcome"]["max_adverse_move"] > 0
 
     late_sell = scenarios["late-sell-sp500"]
     assert late_sell["direction"] == "sell"
-    assert late_sell["threshold_pct"] == 90
+    assert late_sell["threshold_pct"] == 80
+    assert late_sell["outcome"]["original_take_profit"]["reached"] is False
+    assert late_sell["outcome"]["max_adverse_move"] > 0
 
-    profit_target = scenarios["profit-target-sp500"]["outcome"]
-    assert profit_target["target_100"]["reached"] is True
-    assert profit_target["target_120"]["reached"] is False
+    unrealistic = scenarios["unrealistic-take-profit-gold"]["outcome"]
+    assert unrealistic["original_take_profit"]["reached"] is False
+    assert unrealistic["typical_target"]["reached"] is True
+    assert unrealistic["reversal_after_typical_target"]["reached"] is True
 
     reward_risk = scenarios["reward-risk-gold"]["outcome"]
+    assert scenarios["reward-risk-gold"]["plan"]["target_multiple"] == pytest.approx(1.0)
     assert reward_risk["stop"]["reached"] is True
-    assert reward_risk["target_100"]["reached"] is False
+    assert reward_risk["original_take_profit"]["reached"] is False
 
-    early_move = scenarios["early-move-gold"]
-    assert early_move["threshold_pct"] == 30
+    plenty = scenarios["plenty-of-fuel-gold"]["outcome"]
+    assert plenty["original_take_profit"]["reached"] is True
+    assert plenty["stop"]["reached"] is False
 
     beyond = scenarios["beyond-100-gold"]["outcome"]
-    assert beyond["target_100"]["reached"] is True
+    assert beyond["target_120"]["reached"] is True
     assert beyond["session_range_expansion_after_observation"] > 0
+
+
+def test_demo_plan_context_is_decision_point_only():
+    scenarios = {scenario["id"]: scenario for scenario in _definitions()}
+    client = app.test_client()
+    hidden = client.get("/api/demo/scenarios/unrealistic-take-profit-gold").get_json()
+    plan = hidden["demo"]["plan"]
+    rangefuel = hidden["demo"]["rangefuel"]
+    assert hidden["demo"]["outcome"] is None
+    assert "lesson" not in hidden["demo"]
+    assert plan["planned_reward_risk"] == pytest.approx(3.0)
+    assert rangefuel["original_target_required_pct"] == pytest.approx(150.0)
+    assert scenarios["unrealistic-take-profit-gold"]["source"].startswith("Existing cached CoinGecko")
 
 
 def test_demo_api_hides_outcomes_until_reveal():
@@ -66,3 +88,4 @@ def test_demo_api_hides_outcomes_until_reveal():
     revealed = revealed_response.get_json()
     assert revealed["demo"]["revealed"] is True
     assert revealed["demo"]["outcome"] is not None
+    assert "lesson" in revealed["demo"]

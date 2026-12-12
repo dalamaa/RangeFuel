@@ -81,13 +81,30 @@
           <div class="demo-story-meta"><span id="demo-asset">—</span><span id="demo-timestamp">—</span><span id="demo-direction">—</span></div>
           <h3 id="demo-scenario-title">Choose a scenario</h3>
           <p id="demo-scenario-description">Each example uses an actual historical CoinGecko candle. Future prices stay hidden until you reveal what happened.</p>
-          <div class="demo-facts">
-            <div><span>Historical price</span><strong id="demo-price">—</strong></div>
-            <div><span>Typical daily move</span><strong id="demo-typical-move">—</strong></div>
-            <div><span>Fuel used</span><strong id="demo-fuel-used">—</strong></div>
-            <div><span>Room left</span><strong id="demo-room-left">—</strong></div>
+          <div class="demo-comparison">
+            <section class="demo-card" aria-labelledby="demo-plan-title">
+              <div class="demo-card-head"><h4 id="demo-plan-title">The trader's original plan</h4><span>Hypothetical · not an observed order</span></div>
+              <div class="demo-facts demo-plan-facts">
+                <div><span>Direction</span><strong id="demo-plan-direction">—</strong></div>
+                <div><span>Entry price</span><strong id="demo-plan-entry">—</strong></div>
+                <div><span>Intended take-profit</span><strong id="demo-plan-take-profit">—</strong></div>
+                <div><span>Intended stop-loss</span><strong id="demo-plan-stop">—</strong></div>
+                <div><span>Planned reward vs. risk</span><strong id="demo-plan-reward-risk">—</strong></div>
+              </div>
+              <p class="demo-plan-note" id="demo-plan-note">—</p>
+            </section>
+            <section class="demo-card demo-rangefuel-card" aria-labelledby="demo-rangefuel-title">
+              <div class="demo-card-head"><h4 id="demo-rangefuel-title">What RangeFuel reveals</h4><span>Only information visible at the decision time</span></div>
+              <div class="demo-facts demo-rangefuel-facts">
+                <div><span>Typical move covered</span><strong id="demo-fuel-used">—</strong></div>
+                <div><span>Fuel remaining</span><strong id="demo-fuel-remaining">—</strong></div>
+                <div><span>Typical target from entry</span><strong id="demo-typical-distance">—</strong></div>
+                <div><span>Reward vs. risk there</span><strong id="demo-typical-reward-risk">—</strong></div>
+                <div><span>Original TP requires</span><strong id="demo-original-move">—</strong></div>
+              </div>
+              <p class="demo-decision" id="demo-implication">—</p>
+            </section>
           </div>
-          <p class="demo-decision" id="demo-decision">—</p>
         </div>
         <div class="demo-actions">
           <button class="demo-reveal-button" id="demo-reveal-button" type="button">Reveal what happened <span aria-hidden="true">→</span></button>
@@ -97,9 +114,10 @@
           <div class="demo-outcome-head"><strong>What happened</strong><span id="demo-window">—</span></div>
           <p id="demo-lesson">—</p>
           <div class="demo-outcome-grid">
-            <div><span>Typical target</span><strong id="demo-target-100">—</strong><small id="demo-target-100-time">—</small></div>
-            <div><span>120% reference</span><strong id="demo-target-120">—</strong><small id="demo-target-120-time">—</small></div>
+            <div><span>Original take-profit</span><strong id="demo-original-target">—</strong><small id="demo-original-target-time">—</small></div>
+            <div><span>Typical target</span><strong id="demo-typical-target">—</strong><small id="demo-typical-target-time">—</small></div>
             <div><span>Illustrative stop</span><strong id="demo-stop">—</strong><small id="demo-stop-time">—</small></div>
+            <div><span>Price path</span><strong id="demo-path">—</strong><small id="demo-path-time">—</small></div>
             <div><span>Favorable / adverse</span><strong id="demo-movement">—</strong><small>Maximum movement after the decision</small></div>
           </div>
           <p class="demo-ambiguity" id="demo-ambiguity"></p>

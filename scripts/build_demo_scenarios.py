@@ -22,12 +22,11 @@ SCENARIOS = (
         "asset": "sp500",
         "research_asset": "tokenized_sp500",
         "direction": "buy",
-        "event_timestamp": "2026-11-23T14:00:00Z",
-        "threshold_pct": 90,
-        "description": "The market had already covered almost a full typical move before this Buy decision.",
-        "lesson": "The standard upside reference was only a few cents above the historical price. RangeFuel makes that limited distance visible before treating a late entry as ordinary.",
+        "event_timestamp": "2026-09-22T00:10:00Z",
+        "threshold_pct": 80,
+        "description": "A hypothetical Buy was considered after the session had already covered most of its typical move.",
         "entry_label": "Illustrative Buy entry",
-        "stop_policy": None,
+        "plan": {"target_multiple": 1.5, "stop_multiple": 0.5},
         "story_key": "late_buy",
     },
     {
@@ -37,28 +36,26 @@ SCENARIOS = (
         "asset": "sp500",
         "research_asset": "tokenized_sp500",
         "direction": "sell",
-        "event_timestamp": "2026-09-23T14:10:00Z",
-        "threshold_pct": 90,
-        "description": "The price was already sitting at the session low after nearly a full typical move down.",
-        "lesson": "The standard downside reference was only a few cents below the historical price. A late Sell can have little reference distance even when the session looks dramatic.",
+        "event_timestamp": "2026-09-25T05:05:00Z",
+        "threshold_pct": 80,
+        "description": "A hypothetical Sell was considered after the session had already covered most of its typical move downward.",
         "entry_label": "Illustrative Sell entry",
-        "stop_policy": None,
+        "plan": {"target_multiple": 1.5, "stop_multiple": 0.5},
         "story_key": "late_sell",
     },
     {
-        "id": "profit-target-sp500",
-        "title": "Profit target",
-        "tab_label": "Profit target",
-        "asset": "sp500",
-        "research_asset": "tokenized_sp500",
+        "id": "unrealistic-take-profit-gold",
+        "title": "Unrealistic take-profit",
+        "tab_label": "Unrealistic target",
+        "asset": "gold",
+        "research_asset": "tokenized_gold",
         "direction": "buy",
-        "event_timestamp": "2026-10-21T00:00:00Z",
+        "event_timestamp": "2026-10-15T00:15:00Z",
         "threshold_pct": 30,
-        "description": "An early Buy decision had room to a typical target and a still-farther 120% reference.",
-        "lesson": "Within the following 24 hours, the typical 100% reference was reached while the more ambitious 120% reference was not. That is a planning comparison, not a promise that the trade was profitable.",
+        "description": "A hypothetical Buy used a much farther take-profit than the typical directional target suggested by the session.",
         "entry_label": "Illustrative Buy entry",
-        "stop_policy": None,
-        "story_key": "profit_target",
+        "plan": {"target_multiple": 1.5, "stop_multiple": 0.5},
+        "story_key": "unrealistic_target",
     },
     {
         "id": "reward-risk-gold",
@@ -69,26 +66,24 @@ SCENARIOS = (
         "direction": "buy",
         "event_timestamp": "2026-11-21T06:25:00Z",
         "threshold_pct": 90,
-        "description": "The standard Buy target was barely above the historical price, so a wide illustrative stop created very little reward for the risk.",
-        "lesson": "The target distance was about $1.33 against an illustrative risk of about $84.36. The stop was reached within five minutes and the target was not reached in the following 24 hours.",
+        "description": "A hypothetical Buy used a 2:1 plan, but the typical directional target was already very close to the historical entry.",
         "entry_label": "Illustrative Buy entry",
-        "stop_policy": {"kind": "half_typical_move", "label": "Stop set half a typical move below entry"},
+        "plan": {"target_multiple": 1.0, "stop_multiple": 0.5},
         "story_key": "reward_risk",
     },
     {
-        "id": "early-move-gold",
-        "title": "Early move",
-        "tab_label": "Early move",
+        "id": "plenty-of-fuel-gold",
+        "title": "Plenty of fuel",
+        "tab_label": "Plenty of fuel",
         "asset": "gold",
         "research_asset": "tokenized_gold",
         "direction": "buy",
-        "event_timestamp": "2026-12-07T01:55:00Z",
+        "event_timestamp": "2026-10-27T06:50:00Z",
         "threshold_pct": 30,
-        "description": "Only about one-third of the typical move had been covered at this early-session Buy decision.",
-        "lesson": "A large amount of range allowance remained, but the historical target was not reached within the following 24 hours. Room left is context, not a forecast.",
+        "description": "A hypothetical Buy was considered while only about one-third of the typical move had been covered.",
         "entry_label": "Illustrative Buy entry",
-        "stop_policy": None,
-        "story_key": "early_move",
+        "plan": {"target_multiple": 0.8, "stop_multiple": 0.5},
+        "story_key": "plenty_of_fuel",
     },
     {
         "id": "beyond-100-gold",
@@ -99,10 +94,9 @@ SCENARIOS = (
         "direction": "sell",
         "event_timestamp": "2026-09-28T05:40:00Z",
         "threshold_pct": 100,
-        "description": "The session had already exceeded its typical daily move, and the range expanded further after this historical observation.",
-        "lesson": "The typical move is not a hard ceiling. The session added more range after crossing 100%, while the target and adverse path still had to be evaluated separately.",
+        "description": "A hypothetical Sell was considered after the session had just passed 100% of its typical move.",
         "entry_label": "Illustrative Sell entry",
-        "stop_policy": None,
+        "plan": {"target_multiple": 1.2, "stop_multiple": 0.5},
         "story_key": "beyond_100",
     },
 )
@@ -132,6 +126,54 @@ def _hit_details(future: pd.DataFrame, *, direction: str, target: float, observa
     }
 
 
+def _stop_details(future: pd.DataFrame, *, direction: str, stop: float, observation: pd.Timestamp) -> dict[str, object]:
+    crossed = future["low"] <= stop if direction == "buy" else future["high"] >= stop
+    if not bool(crossed.any()):
+        return {"price": float(stop), "reached": False, "timestamp": None, "hours": None}
+    first_index = crossed[crossed].index[0]
+    timestamp = pd.Timestamp(future.loc[first_index, "timestamp"])
+    return {
+        "price": float(stop),
+        "reached": True,
+        "timestamp": _iso(timestamp),
+        "hours": float((timestamp - observation).total_seconds() / 3600.0),
+    }
+
+
+def _entry_cross_details(
+    future: pd.DataFrame,
+    *,
+    direction: str,
+    entry: float,
+    observation: pd.Timestamp,
+    after: pd.Timestamp | None = None,
+) -> dict[str, object] | None:
+    if after is not None:
+        future = future[future["timestamp"] > after]
+    if future.empty:
+        return None
+    crossed = future["low"] <= entry if direction == "buy" else future["high"] >= entry
+    if not bool(crossed.any()):
+        return {"reached": False, "timestamp": None, "hours": None, "price": float(entry)}
+    first_index = crossed[crossed].index[0]
+    timestamp = pd.Timestamp(future.loc[first_index, "timestamp"])
+    return {
+        "reached": True,
+        "timestamp": _iso(timestamp),
+        "hours": float((timestamp - observation).total_seconds() / 3600.0),
+        "price": float(entry),
+    }
+
+
+def _ambiguous_events(events: dict[str, dict[str, object] | None]) -> list[str]:
+    by_timestamp: dict[str, list[str]] = {}
+    for label, result in events.items():
+        timestamp = result.get("timestamp") if result else None
+        if timestamp:
+            by_timestamp.setdefault(str(timestamp), []).append(label)
+    return [" + ".join(labels) for labels in by_timestamp.values() if len(labels) > 1]
+
+
 def _build_scenario(definition: dict[str, object], events: pd.DataFrame, raw: dict[str, pd.DataFrame]) -> dict[str, object]:
     observation = pd.Timestamp(str(definition["event_timestamp"]), tz="UTC")
     direction = str(definition["direction"])
@@ -157,10 +199,11 @@ def _build_scenario(definition: dict[str, object], events: pd.DataFrame, raw: di
         raise ValueError(f"Cached event price does not match OHLCV for {definition['id']}")
     analysis = analyze_daily_session(visible, current_price=current_price, as_of=observation, reference_days=7)
 
-    stop = None
-    stop_policy = definition.get("stop_policy")
-    if isinstance(stop_policy, dict) and stop_policy.get("kind") == "half_typical_move":
-        stop = current_price - analysis["historical_atr"] / 2 if direction == "buy" else current_price + analysis["historical_atr"] / 2
+    plan = dict(definition["plan"])
+    target_multiple = float(plan["target_multiple"])
+    stop_multiple = float(plan["stop_multiple"])
+    stop = current_price - analysis["historical_atr"] * stop_multiple if direction == "buy" else current_price + analysis["historical_atr"] * stop_multiple
+    original_take_profit = current_price + analysis["historical_atr"] * target_multiple if direction == "buy" else current_price - analysis["historical_atr"] * target_multiple
     targets = target_rows(analysis, direction, current_price, stop)
     target_100 = next(target for target in targets if target["range_pct"] == 100)
     target_120 = next(target for target in targets if target["range_pct"] == 120)
@@ -176,26 +219,33 @@ def _build_scenario(definition: dict[str, object], events: pd.DataFrame, raw: di
         same_session = frame[frame["timestamp"].dt.date == observation.date()]
         session_expansion = float(max(0.0, analysis["session_low"] - same_session["low"].min()))
 
-    stop_hit = None
-    if stop is not None:
-        stop_hits = future["low"] <= stop if direction == "buy" else future["high"] >= stop
-        if bool(stop_hits.any()):
-            first_index = stop_hits[stop_hits].index[0]
-            stop_timestamp = pd.Timestamp(future.loc[first_index, "timestamp"])
-            stop_hit = {
-                "price": float(stop),
-                "reached": True,
-                "timestamp": _iso(stop_timestamp),
-                "hours": float((stop_timestamp - observation).total_seconds() / 3600.0),
-            }
-        else:
-            stop_hit = {"price": float(stop), "reached": False, "timestamp": None, "hours": None}
+    original_hit = _hit_details(future, direction=direction, target=float(original_take_profit), observation=observation)
+    typical_hit = _hit_details(future, direction=direction, target=float(target_100["target_price"]), observation=observation)
+    stop_hit = _stop_details(future, direction=direction, stop=float(stop), observation=observation)
+    reversal = _entry_cross_details(
+        future,
+        direction=direction,
+        entry=current_price,
+        observation=observation,
+        after=pd.Timestamp(typical_hit["timestamp"]) if typical_hit["reached"] else None,
+    ) if typical_hit["reached"] else None
+    ambiguous = _ambiguous_events(
+        {
+            "Original take-profit": original_hit,
+            "Typical target": typical_hit,
+            "Stop-loss": stop_hit,
+        }
+    )
 
     outcome = {
         "window": "The following 24 hours after the decision point",
+        "original_take_profit": original_hit,
+        "typical_target": typical_hit,
         "target_100": _hit_details(future, direction=direction, target=float(target_100["target_price"]), observation=observation),
         "target_120": _hit_details(future, direction=direction, target=float(target_120["target_price"]), observation=observation),
         "stop": stop_hit,
+        "reversal_after_typical_target": reversal,
+        "ambiguous_events": ambiguous,
         "max_favorable_move": favorable,
         "max_adverse_move": adverse,
         "session_range_expansion_after_observation": session_expansion,
@@ -213,9 +263,8 @@ def _build_scenario(definition: dict[str, object], events: pd.DataFrame, raw: di
         "event_timestamp": _iso(observation),
         "threshold_pct": int(definition["threshold_pct"]),
         "description": definition["description"],
-        "lesson": definition["lesson"],
         "entry_label": definition["entry_label"],
-        "stop_policy": stop_policy,
+        "plan": plan,
         "story_key": definition["story_key"],
         "outcome": outcome,
         "source": "Existing cached CoinGecko token OHLCV and direction-agnostic validation event",

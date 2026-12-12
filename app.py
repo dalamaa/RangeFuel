@@ -163,11 +163,70 @@ def _demo_summary(scenario: dict[str, Any]) -> dict[str, Any]:
         "direction": scenario["direction"],
         "event_timestamp": scenario["event_timestamp"],
         "description": scenario["description"],
-        "lesson": scenario["lesson"],
         "entry_label": scenario["entry_label"],
-        "stop_policy": scenario.get("stop_policy"),
+        "plan": scenario["plan"],
         "threshold_pct": scenario["threshold_pct"],
     }
+
+
+def _demo_lesson(demo: dict[str, Any], outcome: dict[str, Any]) -> str:
+    """Explain the revealed path using the stored 5-minute observations."""
+
+    original = outcome["original_take_profit"]
+    typical = outcome["typical_target"]
+    stop = outcome["stop"]
+    direction_word = "Buy" if demo["direction"] == "buy" else "Sell"
+    sentences = []
+    if original["reached"]:
+        sentences.append(f"The hypothetical {direction_word} take-profit was reached {elapsed_hours(original['hours'])} after the decision.")
+    else:
+        sentences.append("The hypothetical take-profit was not reached during the 24-hour observation window.")
+    if typical["reached"]:
+        sentences.append(f"The typical directional target was reached {elapsed_hours(typical['hours'])} after the decision.")
+    else:
+        sentences.append("The typical directional target was not reached during the same window.")
+    if not original["reached"] and outcome.get("max_adverse_move", 0) > 0:
+        sentences.append(f"Price moved against the historical entry by {_money(float(outcome['max_adverse_move']))} before the original target was reached.")
+    if stop["reached"]:
+        sentences.append(f"The illustrative stop-loss was crossed {elapsed_hours(stop['hours'])} after the decision.")
+    else:
+        sentences.append("The illustrative stop-loss was not crossed during the same window.")
+    reversal = outcome.get("reversal_after_typical_target")
+    if reversal and reversal.get("reached"):
+        sentences.append("After the typical target was crossed, price moved back through the historical entry before the original target was reached.")
+    if outcome.get("session_range_expansion_after_observation", 0) > 0:
+        sentences.append(
+            f"The session also added {_money(float(outcome['session_range_expansion_after_observation']))} of range after the observation; the typical move was not a hard limit."
+        )
+    return " ".join(sentences)
+
+
+def _demo_implication(demo: dict[str, Any]) -> str:
+    plan = demo["plan"]
+    rangefuel = demo["rangefuel"]
+    direction_word = "upside" if demo["direction"] == "buy" else "downside"
+    planned_rr = f"{float(plan['planned_reward_risk']):.2f}:1" if plan.get("planned_reward_risk") is not None else "not available"
+    typical_distance = rangefuel.get("typical_target_distance")
+    typical_rr = rangefuel.get("typical_reward_risk")
+    required_pct = float(rangefuel["original_target_required_pct"])
+    if typical_distance is None or typical_distance <= 0:
+        return (
+            f"Your original target is {_money(float(plan['planned_reward_distance']))} away, but the typical {direction_word} target is not ahead of the entry. "
+            f"The plan is {planned_rr} before RangeFuel's range context, and the original target would require {required_pct:.1f}% of a typical move from entry."
+        )
+    typical_rr_text = f"{float(typical_rr):.2f}:1" if typical_rr is not None else "no positive reward"
+    return (
+        f"Your original target is {_money(float(plan['planned_reward_distance']))} away, but the typical {direction_word} target is only {_money(float(typical_distance))} away. "
+        f"The planned {planned_rr} reward vs. risk is {typical_rr_text} at that typical target; the original target would require {required_pct:.1f}% of a typical move from entry."
+    )
+
+
+def elapsed_hours(hours: float | None) -> str:
+    if hours is None:
+        return ""
+    if hours < 1:
+        return f"{round(hours * 60):.0f} minutes"
+    return f"{hours:.1f} hours"
 
 
 def _parse_ohlcv(payload: Any) -> pd.DataFrame:
@@ -385,21 +444,50 @@ def build_demo_dashboard(scenario_id: str, reveal: bool = False) -> dict[str, An
         as_of=observation,
         reference_days=7,
     )
-    stop_policy = scenario.get("stop_policy") or {}
-    stop = None
-    if stop_policy.get("kind") == "half_typical_move":
-        stop = current_price - analysis["historical_atr"] / 2 if direction == "buy" else current_price + analysis["historical_atr"] / 2
+    plan = scenario["plan"]
+    target_multiple = float(plan["target_multiple"])
+    stop_multiple = float(plan["stop_multiple"])
+    stop = current_price - analysis["historical_atr"] * stop_multiple if direction == "buy" else current_price + analysis["historical_atr"] * stop_multiple
+    original_take_profit = current_price + analysis["historical_atr"] * target_multiple if direction == "buy" else current_price - analysis["historical_atr"] * target_multiple
     stop_error = validate_stop(direction, current_price, stop)
     valid_stop = None if stop_error else stop
     targets = target_rows(analysis, direction, current_price, valid_stop)
+    typical_target = next((row for row in targets if row["range_pct"] == 100), None)
+    risk_distance = abs(current_price - valid_stop) if valid_stop is not None else None
+    planned_reward_distance = abs(original_take_profit - current_price)
+    planned_reward_risk = planned_reward_distance / risk_distance if risk_distance and risk_distance > 0 else None
+    typical_reward_risk = typical_target.get("reward_risk") if typical_target else None
     demo = _demo_summary(scenario)
     demo.update(
         {
             "revealed": bool(reveal),
             "window": scenario["outcome"]["window"],
             "outcome": scenario["outcome"] if reveal else None,
+            "plan": {
+                "entry": current_price,
+                "intended_take_profit": original_take_profit,
+                "intended_stop_loss": valid_stop,
+                "planned_reward_distance": planned_reward_distance,
+                "planned_risk_distance": risk_distance,
+                "planned_reward_risk": planned_reward_risk,
+                "target_multiple": target_multiple,
+                "stop_multiple": stop_multiple,
+            },
+            "rangefuel": {
+                "fuel_used_pct": max(0.0, float(analysis["range_consumption_pct"])),
+                "fuel_remaining_pct": max(0.0, 100.0 - float(analysis["range_consumption_pct"])),
+                "typical_move": float(analysis["historical_atr"]),
+                "typical_target_price": typical_target["target_price"] if typical_target else None,
+                "typical_target_distance": typical_target["directional_distance"] if typical_target else None,
+                "typical_target_ahead": typical_target["target_ahead"] if typical_target else False,
+                "typical_reward_risk": typical_reward_risk,
+                "original_target_required_pct": planned_reward_distance / float(analysis["historical_atr"]) * 100.0,
+            },
         }
     )
+    demo["implication"] = _demo_implication(demo)
+    if reveal:
+        demo["lesson"] = _demo_lesson(demo, scenario["outcome"])
     target_row = next((row for row in targets if row["range_pct"] == 100), None)
     return {
         "asset": {
