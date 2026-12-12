@@ -22,6 +22,7 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#dashboard">Dashboard</a>
+        <a href="#demo" id="demo-nav-link">Demo</a>
         <a href="#evidence">Evidence</a>
         <a href="/methodology">Methodology</a>
       </nav>
@@ -35,6 +36,10 @@
           <p class="hero-lede">See how far the price has moved today compared to how far it normally moves in a day.</p>
           <p class="hero-description">Check if a trade still makes sense, whether the reward is worth the risk, and where to set realistic profit targets.</p>
           <p class="hero-attribution">Powered by CoinGecko</p>
+          <div class="hero-actions" aria-label="Choose a starting point">
+            <button class="hero-action hero-action-primary" id="live-market-button" type="button">Explore live market <span aria-hidden="true">↗</span></button>
+            <button class="hero-action hero-action-secondary" id="demo-button" type="button">Try the demo <span aria-hidden="true">→</span></button>
+          </div>
         </div>
       </section>
 
@@ -61,6 +66,45 @@
             <button class="reference-button is-active" data-reference="7">7 days</button>
           </div>
         </div>
+      </section>
+
+      <section class="demo-section" id="demo" aria-labelledby="demo-title" hidden>
+        <div class="demo-header">
+          <div>
+            <p class="demo-kicker">Historical Demo</p>
+            <h2 id="demo-title">See the range in context</h2>
+          </div>
+          <button class="demo-return-button" id="demo-live-button" type="button">Return to live market <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="demo-tabs" id="demo-tabs" role="tablist" aria-label="Historical demo scenarios"></div>
+        <div class="demo-story" aria-live="polite">
+          <div class="demo-story-meta"><span id="demo-asset">—</span><span id="demo-timestamp">—</span><span id="demo-direction">—</span></div>
+          <h3 id="demo-scenario-title">Choose a scenario</h3>
+          <p id="demo-scenario-description">Each example uses an actual historical CoinGecko candle. Future prices stay hidden until you reveal what happened.</p>
+          <div class="demo-facts">
+            <div><span>Historical price</span><strong id="demo-price">—</strong></div>
+            <div><span>Typical daily move</span><strong id="demo-typical-move">—</strong></div>
+            <div><span>Fuel used</span><strong id="demo-fuel-used">—</strong></div>
+            <div><span>Room left</span><strong id="demo-room-left">—</strong></div>
+          </div>
+          <p class="demo-decision" id="demo-decision">—</p>
+        </div>
+        <div class="demo-actions">
+          <button class="demo-reveal-button" id="demo-reveal-button" type="button">Reveal what happened <span aria-hidden="true">→</span></button>
+          <button class="demo-next-button" id="demo-next-button" type="button">Next scenario <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="demo-outcome" id="demo-outcome" aria-live="polite" hidden>
+          <div class="demo-outcome-head"><strong>What happened</strong><span id="demo-window">—</span></div>
+          <p id="demo-lesson">—</p>
+          <div class="demo-outcome-grid">
+            <div><span>Typical target</span><strong id="demo-target-100">—</strong><small id="demo-target-100-time">—</small></div>
+            <div><span>120% reference</span><strong id="demo-target-120">—</strong><small id="demo-target-120-time">—</small></div>
+            <div><span>Illustrative stop</span><strong id="demo-stop">—</strong><small id="demo-stop-time">—</small></div>
+            <div><span>Favorable / adverse</span><strong id="demo-movement">—</strong><small>Maximum movement after the decision</small></div>
+          </div>
+          <p class="demo-ambiguity" id="demo-ambiguity"></p>
+        </div>
+        <p class="demo-disclaimer">Selected educational examples, not representative strategy performance. Historical outcomes do not predict the next move.</p>
       </section>
 
       <section class="dashboard-section" id="dashboard" aria-labelledby="dashboard-title">

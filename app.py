@@ -21,6 +21,7 @@ from flask import Flask, jsonify, render_template, request
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_ROOT / "data"
+DEMO_DATA_PATH = DATA_DIR / "demo_scenarios.json"
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from config import get_coingecko_api_key  # noqa: E402
@@ -129,6 +130,44 @@ def _load_history(asset: dict[str, str]) -> pd.DataFrame:
     frame = frame.dropna(subset=["timestamp", "open", "high", "low", "close"])
     frame = frame[(frame[["open", "high", "low", "close"]] > 0).all(axis=1)]
     return frame.drop_duplicates("timestamp").sort_values("timestamp").reset_index(drop=True)
+
+
+def _load_demo_definitions() -> list[dict[str, Any]]:
+    if not DEMO_DATA_PATH.exists():
+        raise MarketDataError("The historical demo is not available in this deployment.")
+    try:
+        payload = json.loads(DEMO_DATA_PATH.read_text())
+    except (OSError, ValueError) as exc:
+        raise MarketDataError("The historical demo could not be read.") from exc
+    scenarios = payload.get("scenarios") if isinstance(payload, dict) else None
+    if not isinstance(scenarios, list) or not scenarios:
+        raise MarketDataError("The historical demo has no scenarios.")
+    return [scenario for scenario in scenarios if isinstance(scenario, dict)]
+
+
+def _demo_definition(scenario_id: str) -> dict[str, Any]:
+    for scenario in _load_demo_definitions():
+        if scenario.get("id") == scenario_id:
+            return scenario
+    raise MarketDataError("That historical demo scenario is not available.")
+
+
+def _demo_summary(scenario: dict[str, Any]) -> dict[str, Any]:
+    asset = _asset(str(scenario["asset"]))
+    return {
+        "id": scenario["id"],
+        "title": scenario["title"],
+        "tab_label": scenario["tab_label"],
+        "asset": scenario["asset"],
+        "asset_name": asset["short_name"],
+        "direction": scenario["direction"],
+        "event_timestamp": scenario["event_timestamp"],
+        "description": scenario["description"],
+        "lesson": scenario["lesson"],
+        "entry_label": scenario["entry_label"],
+        "stop_policy": scenario.get("stop_policy"),
+        "threshold_pct": scenario["threshold_pct"],
+    }
 
 
 def _parse_ohlcv(payload: Any) -> pd.DataFrame:
@@ -327,12 +366,102 @@ def build_dashboard(asset_key: str, mode: str, direction: str, entry_arg: str | 
     }
 
 
+def build_demo_dashboard(scenario_id: str, reveal: bool = False) -> dict[str, Any]:
+    """Build one historical demo view without making a live API request."""
+
+    scenario = _demo_definition(scenario_id)
+    asset = _asset(str(scenario["asset"]))
+    history = _load_history(asset)
+    observation = pd.Timestamp(str(scenario["event_timestamp"]), tz="UTC")
+    visible = history[history["timestamp"] <= observation].copy()
+    if visible.empty:
+        raise MarketDataError("The historical demo candle is not available.")
+
+    direction = str(scenario["direction"])
+    current_price = float(visible.iloc[-1]["close"])
+    analysis = analyze_daily_session(
+        visible,
+        current_price=current_price,
+        as_of=observation,
+        reference_days=7,
+    )
+    stop_policy = scenario.get("stop_policy") or {}
+    stop = None
+    if stop_policy.get("kind") == "half_typical_move":
+        stop = current_price - analysis["historical_atr"] / 2 if direction == "buy" else current_price + analysis["historical_atr"] / 2
+    stop_error = validate_stop(direction, current_price, stop)
+    valid_stop = None if stop_error else stop
+    targets = target_rows(analysis, direction, current_price, valid_stop)
+    demo = _demo_summary(scenario)
+    demo.update(
+        {
+            "revealed": bool(reveal),
+            "window": scenario["outcome"]["window"],
+            "outcome": scenario["outcome"] if reveal else None,
+        }
+    )
+    target_row = next((row for row in targets if row["range_pct"] == 100), None)
+    return {
+        "asset": {
+            "key": str(scenario["asset"]),
+            "name": asset["name"],
+            "short_name": asset["short_name"],
+            "symbol": asset["symbol"],
+            "pool_name": asset["pool_name"],
+        },
+        "mode": "demo",
+        "is_replay": True,
+        "is_demo": True,
+        "status": "demo",
+        "stale_reason": None,
+        "freshness": "Historical demo",
+        "fetched_at": datetime.now(timezone.utc).isoformat(),
+        "price_timestamp": observation.isoformat(),
+        "analysis": analysis,
+        "targets": targets,
+        "direction": direction,
+        "reference_days": 7,
+        "entry": current_price,
+        "stop": valid_stop,
+        "stop_error": stop_error,
+        "explanation": _explanation(analysis, targets, direction),
+        "warning": float(analysis["range_consumption_pct"]) >= 90.0,
+        "coingecko": {
+            "provider": "CoinGecko Analyst API",
+            "network": "Solana",
+            "source": "Cached CoinGecko token OHLCV, 5-minute candles aggregated into UTC daily sessions",
+        },
+        "evidence": _load_evidence(),
+        "demo": demo,
+        "demo_target": target_row,
+    }
+
+
 app = Flask(__name__, static_folder="public/static")
 
 
 @app.get("/")
 def index() -> str:
     return render_template("index.html")
+
+
+@app.get("/api/demo/scenarios")
+def demo_scenarios_api() -> tuple[Any, int]:
+    try:
+        return jsonify({"scenarios": [_demo_summary(scenario) for scenario in _load_demo_definitions()]}), 200
+    except MarketDataError as exc:
+        return jsonify({"error": str(exc), "status": "error"}), 503
+
+
+@app.get("/api/demo/scenarios/<scenario_id>")
+def demo_scenario_api(scenario_id: str) -> tuple[Any, int]:
+    reveal = request.args.get("reveal", "0").lower() in {"1", "true", "yes"}
+    try:
+        return jsonify(build_demo_dashboard(scenario_id, reveal=reveal)), 200
+    except MarketDataError as exc:
+        return jsonify({"error": str(exc), "status": "error"}), 503
+    except (ValueError, KeyError) as exc:
+        return jsonify({"error": "The historical demo scenario is not usable right now.", "status": "error"}), 422
 
 
 @app.get("/methodology")

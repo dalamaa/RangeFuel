@@ -60,6 +60,18 @@ The 20-point allowance describes remaining range size. It is not the same as
 the 50-point or 130-point directional distance, and none of these references
 is a guaranteed limit.
 
+### Guided historical demo
+
+Select **Try the demo** in the live app to walk through six selected examples
+from the cached CoinGecko history: late Buy, late Sell, typical versus 120%
+targets, reward versus risk, an early move, and a move beyond 100% of its
+typical range. Each scenario is labeled with its asset and UTC observation
+time. Future prices stay hidden until **Reveal what happened** is selected.
+
+These are educational examples, not representative strategy performance. The
+demo uses the same daily UTC calculations as the dashboard and a clearly
+defined 24-hour observation window.
+
 ## Screenshots
 
 The repository does not yet contain fabricated or placeholder screenshots. The

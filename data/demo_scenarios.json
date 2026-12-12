@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "late-buy-sp500",
+      "title": "Late buy",
+      "tab_label": "Late buy",
+      "asset": "sp500",
+      "research_asset": "tokenized_sp500",
+      "direction": "buy",
+      "event_timestamp": "2026-11-23T14:00:00Z",
+      "threshold_pct": 90,
+      "description": "The market had already covered almost a full typical move before this Buy decision.",
+      "lesson": "The standard upside reference was only a few cents above the historical price. RangeFuel makes that limited distance visible before treating a late entry as ordinary.",
+      "entry_label": "Illustrative Buy entry",
+      "stop_policy": null,
+      "story_key": "late_buy",
+      "outcome": {
+        "window": "The following 24 hours after the decision point",
+        "target_100": {
+          "price": 728.9567282571438,
+          "reached": true,
+          "timestamp": "2026-11-23T14:15:00Z",
+          "hours": 0.25
+        },
+        "target_120": {
+          "price": 733.4289906687768,
+          "reached": true,
+          "timestamp": "2026-11-23T14:30:00Z",
+          "hours": 0.5
+        },
+        "stop": null,
+        "max_favorable_move": 8.1848028003634,
+        "max_adverse_move": 14.388797894700247,
+        "session_range_expansion_after_observation": 8.179849648115464,
+        "future_high": 737.1082923495999,
+        "future_low": 714.5346916545362
+      },
+      "source": "Existing cached CoinGecko token OHLCV and direction-agnostic validation event"
+    },
+    {
+      "id": "late-sell-sp500",
+      "title": "Late sell",
+      "tab_label": "Late sell",
+      "asset": "sp500",
+      "research_asset": "tokenized_sp500",
+      "direction": "sell",
+      "event_timestamp": "2026-09-23T14:10:00Z",
+      "threshold_pct": 90,
+      "description": "The price was already sitting at the session low after nearly a full typical move down.",
+      "lesson": "The standard downside reference was only a few cents below the historical price. A late Sell can have little reference distance even when the session looks dramatic.",
+      "entry_label": "Illustrative Sell entry",
+      "stop_policy": null,
+      "story_key": "late_sell",
+      "outcome": {
+        "window": "The following 24 hours after the decision point",
+        "target_100": {
+          "price": 768.3175704887631,
+          "reached": true,
+          "timestamp": "2026-09-23T14:30:00Z",
+          "hours": 0.3333333333333333
+        },
+        "target_120": {
+          "price": 764.4934933896461,
+          "reached": true,
+          "timestamp": "2026-09-24T08:30:00Z",
+          "hours": 18.333333333333332
+        },
+        "stop": null,
+        "max_favorable_move": 7.601433494166031,
+        "max_adverse_move": 14.599452650825583,
+        "session_range_expansion_after_observation": 2.006251792645344,
+        "future_high": 783.0512975581652,
+        "future_low": 760.8504114131736
+      },
+      "source": "Existing cached CoinGecko token OHLCV and direction-agnostic validation event"
+    },
+    {
+      "id": "profit-target-sp500",
+      "title": "Profit target",
+      "tab_label": "Profit target",
+      "asset": "sp500",
+      "research_asset": "tokenized_sp500",
+      "direction": "buy",
+      "event_timestamp": "2026-10-21T00:00:00Z",
+      "threshold_pct": 30,
+      "description": "An early Buy decision had room to a typical target and a still-farther 120% reference.",
+      "lesson": "Within the following 24 hours, the typical 100% reference was reached while the more ambitious 120% reference was not. That is a planning comparison, not a promise that the trade was profitable.",
+      "entry_label": "Illustrative Buy entry",
+      "stop_policy": null,
+      "story_key": "profit_target",
+      "outcome": {
+        "window": "The following 24 hours after the decision point",
+        "target_100": {
+          "price": 784.1866044497244,
+          "reached": true,
+          "timestamp": "2026-10-21T18:40:00Z",
+          "hours": 18.666666666666668
+        },
+        "target_120": {
+          "price": 787.4267883233039,
+          "reached": false,
+          "timestamp": null,
+          "hours": null
+        },
+        "stop": null,
+        "max_favorable_move": 13.741489251055782,
+        "max_adverse_move": 2.25702022127939,
+        "session_range_expansion_after_observation": 12.094188899151163,
+        "future_high": 785.2462631967321,
+        "future_low": 769.247753724397
+      },
+      "source": "Existing cached CoinGecko token OHLCV and direction-agnostic validation event"
+    },
+    {
+      "id": "reward-risk-gold",
+      "title": "Reward vs. risk",
+      "tab_label": "Reward vs. risk",
+      "asset": "gold",
+      "research_asset": "tokenized_gold",
+      "direction": "buy",
+      "event_timestamp": "2026-11-21T06:25:00Z",
+      "threshold_pct": 90,
+      "description": "The standard Buy target was barely above the historical price, so a wide illustrative stop created very little reward for the risk.",
+      "lesson": "The target distance was about $1.33 against an illustrative risk of about $84.36. The stop was reached within five minutes and the target was not reached in the following 24 hours.",
+      "entry_label": "Illustrative Buy entry",
+      "stop_policy": {
+        "kind": "half_typical_move",
+        "label": "Stop set half a typical move below entry"
+      },
+      "story_key": "reward_risk",
+      "outcome": {
+        "window": "The following 24 hours after the decision point",
+        "target_100": {
+          "price": 3642.3103511666864,
+          "reached": false,
+          "timestamp": null,
+          "hours": null
+        },
+        "target_120": {
+          "price": 3676.052499910446,
+          "reached": false,
+          "timestamp": null,
+          "hours": null
+        },
+        "stop": {
+          "price": 3556.629337964431,
+          "reached": true,
+          "timestamp": "2026-11-21T06:30:00Z",
+          "hours": 0.08333333333333333
+        },
+        "max_favorable_move": 0.0,
+        "max_adverse_move": 147.65360124061,
+        "session_range_expansion_after_observation": 0.0,
+        "future_high": 3640.9847098238297,
+        "future_low": 3493.3311085832197
+      },
+      "source": "Existing cached CoinGecko token OHLCV and direction-agnostic validation event"
+    },
+    {
+      "id": "early-move-gold",
+      "title": "Early move",
+      "tab_label": "Early move",
+      "asset": "gold",
+      "research_asset": "tokenized_gold",
+      "direction": "buy",
+      "event_timestamp": "2026-12-07T01:55:00Z",
+      "threshold_pct": 30,
+      "description": "Only about one-third of the typical move had been covered at this early-session Buy decision.",
+      "lesson": "A large amount of range allowance remained, but the historical target was not reached within the following 24 hours. Room left is context, not a forecast.",
+      "entry_label": "Illustrative Buy entry",
+      "stop_policy": null,
+      "story_key": "early_move",
+      "outcome": {
+        "window": "The following 24 hours after the decision point",
+        "target_100": {
+          "price": 3979.5105895357397,
+          "reached": false,
+          "timestamp": null,
+          "hours": null
+        },
+        "target_120": {
+          "price": 4030.3080807259935,
+          "reached": false,
+          "timestamp": null,
+          "hours": null
+        },
+        "stop": null,
+        "max_favorable_move": 50.46861624079975,
+        "max_adverse_move": 11.116444361049616,
+        "session_range_expansion_after_observation": 0.0,
+        "future_high": 3775.9917498252694,
+        "future_low": 3714.40668922342
+      },
+      "source": "Existing cached CoinGecko token OHLCV and direction-agnostic validation event"
+    },
+    {
+      "id": "beyond-100-gold",
+      "title": "Beyond 100%",
+      "tab_label": "Beyond 100%",
+      "asset": "gold",
+      "research_asset": "tokenized_gold",
+      "direction": "sell",
+      "event_timestamp": "2026-09-28T05:40:00Z",
+      "threshold_pct": 100,
+      "description": "The session had already exceeded its typical daily move, and the range expanded further after this historical observation.",
+      "lesson": "The typical move is not a hard ceiling. The session added more range after crossing 100%, while the target and adverse path still had to be evaluated separately.",
+      "entry_label": "Illustrative Sell entry",
+      "stop_policy": null,
+      "story_key": "beyond_100",
+      "outcome": {
+        "window": "The following 24 hours after the decision point",
+        "target_100": {
+          "price": 4173.479751466175,
+          "reached": true,
+          "timestamp": "2026-09-28T06:20:00Z",
+          "hours": 0.6666666666666666
+        },
+        "target_120": {
+          "price": 4154.0939104049085,
+          "reached": true,
+          "timestamp": "2026-09-28T07:10:00Z",
+          "hours": 1.5
+        },
+        "stop": null,
+        "max_favorable_move": 64.92663538157012,
+        "max_adverse_move": 33.992496683360514,
+        "session_range_expansion_after_observation": 64.07678734342062,
+        "future_high": 4208.30450555898,
+        "future_low": 4109.385373494049
+      },
+      "source": "Existing cached CoinGecko token OHLCV and direction-agnostic validation event"
+    }
+  ]
+}
