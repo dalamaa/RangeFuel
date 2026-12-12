@@ -1,8 +1,10 @@
 # RangeFuel MVP
 
 RangeFuel is a one-page trade-planning tool for tokenized gold and tokenized
-S&P 500 on Solana. It answers one question before a trade: **is this move
-already exhausted, and what historically informed target references remain?**
+S&P 500 on Solana. It helps traders see how far the price has moved today
+compared to how far it normally moves in a day, check if a trade still makes
+sense, assess whether the reward is worth the risk, and set realistic profit
+targets.
 
 The app uses CoinGecko Analyst API data exclusively. It is not a trading
 signal, an automated trader, or a profitability claim.
