@@ -312,7 +312,7 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
 .demo-story-meta span + span::before { color: var(--rule-strong); content: "•"; margin-right: 16px; }
 .demo-story h3 { font-size: 18px; margin: 10px 0 5px; }
 .demo-story > p:not(.demo-decision) { color: var(--muted); font-size: 12px; line-height: 1.55; margin: 0; max-width: 720px; }
-.demo-comparison { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; }
+.demo-comparison { align-items: start; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; }
 .demo-card { background: rgba(13, 18, 16, .34); border: 1px solid var(--rule); min-width: 0; padding: 13px 14px 12px; }
 .demo-rangefuel-card { border-color: rgba(69, 214, 155, .42); }
 .demo-card-head { align-items: baseline; display: flex; flex-wrap: wrap; gap: 5px 10px; justify-content: space-between; }

@@ -27,14 +27,14 @@
   function price(value) {
     if (value == null || !Number.isFinite(Number(value))) return "—";
     const amount = number(value);
-    const decimals = Math.abs(amount) >= 1 ? 2 : 5;
+    const decimals = 2;
     return "$" + amount.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
 
   function distance(value) {
     if (value == null || !Number.isFinite(Number(value))) return "—";
     const amount = number(value);
-    const decimals = Math.abs(amount) >= 1 ? 2 : 5;
+    const decimals = 2;
     return (amount >= 0 ? "+" : "−") + "$" + Math.abs(amount).toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
 
@@ -117,12 +117,16 @@
     return { level: "low", color: "#ff9459", label: "Low fuel", copy: "Only a short distance remains to the suggested TP in this direction." };
   }
 
+  function directionalNeedleAngle(remaining) {
+    const visual = Math.max(0, Math.min(100, number(remaining)));
+    return -90 + (visual / 100) * 180;
+  }
+
   function animateDirectionalNeedle(direction, remaining) {
     const key = direction + "-fuel";
     const needle = $("#" + key.replace("-fuel", "") + "-gauge-needle");
     if (!needle) return;
-    const visual = Math.max(0, Math.min(120, remaining));
-    const targetAngle = -90 + (visual / 120) * 180;
+    const targetAngle = directionalNeedleAngle(remaining);
     const startAngle = state.needleVisualAngles[direction] == null ? -90 : state.needleVisualAngles[direction];
     window.cancelAnimationFrame(state.needleFrames[direction]);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -155,7 +159,7 @@
       $("#" + key + "-fuel-copy").textContent = "Directional target data is unavailable.";
       return;
     }
-    const remaining = Math.max(0, number(info.fuel_remaining_pct));
+    const remaining = Math.max(0, Math.min(100, number(info.fuel_remaining_pct)));
     const status = directionalStatus(remaining, Boolean(info.target_reached));
     card.dataset.level = status.level;
     card.style.setProperty("--gauge-color", status.color);
@@ -166,7 +170,7 @@
     $("#" + key + "-fuel-status").title = status.copy;
     $("#" + key + "-fuel-copy").textContent = status.copy;
     const svg = $("#" + key + "-fuel-gauge-svg");
-    if (svg) svg.setAttribute("aria-label", percentageValue(remaining) + " percent of the " + direction + " target distance remains. " + status.label + ". Suggested TP " + price(info.target_price) + ".");
+    if (svg) svg.setAttribute("aria-label", percentageValue(remaining) + " percent of the " + direction + " target distance remains on a 0 to 100 percent scale. " + status.label + ". Suggested TP " + price(info.target_price) + ".");
     animateDirectionalNeedle(direction, remaining);
   }
 

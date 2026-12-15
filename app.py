@@ -452,9 +452,7 @@ def _replay_timestamp(frame: pd.DataFrame) -> pd.Timestamp:
 def _money(value: float | None) -> str | None:
     if value is None:
         return None
-    magnitude = abs(value)
-    decimals = 2 if magnitude >= 1 else 4
-    return f"${value:,.{decimals}f}"
+    return f"${value:,.2f}"
 
 
 def _explanation(analysis: dict[str, Any], targets: list[dict[str, Any]], direction: str) -> str:
