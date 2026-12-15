@@ -4,13 +4,9 @@
 
 [Open the live application](https://rangefuel.vercel.app/) · [Try the interactive demo](https://rangefuel.vercel.app/demo) · [Read the methodology](https://rangefuel.vercel.app/methodology)
 
-Avoid unnecessary losses. Set realistic profit targets. Know when a trade is worth taking.
+RangeFuel helps traders avoid unnecessary losses, set realistic profit targets and determine whether a trading opportunity is worth the risk. By assessing how much further the market could typically move, RangeFuel supports better-informed entry, risk management and profit-taking decisions. Powered by CoinGecko market data for tokenized gold and S&P 500 assets on Solana.
 
-Ever watched a profitable trade turn into a loss because your take-profit was never reached? Or entered a trade only to realise you were already too late?
-
-RangeFuel helps you assess how much further the market could typically move, so you can make better trading decisions without changing your existing strategy.
-
-For intraday traders of tokenized gold and S&P 500 on Solana. Powered by CoinGecko. Built for Solana.
+RangeFuel is useful whether the session has just opened or a large portion of the typical move has already occurred: a target can be too ambitious whenever it exceeds the typical directional distance from entry.
 
 ![RangeFuel dashboard showing the fuel gauge and directional profit targets](docs/assets/rangefuel-dashboard.png)
 
@@ -18,7 +14,7 @@ The dashboard shows the selected Solana asset, today's UTC move, the percentage 
 
 ## The problem: you can get the direction right and still lose money
 
-Many trading signals identify when to enter without accounting for how much of the market's typical move has already happened. A familiar take-profit can be unrealistic after a large move, even when the entry signal itself remains valid.
+Many trading signals identify when to enter without accounting for how far the market could typically move from the planned entry. A familiar take-profit can be unrealistic at any stage of the session, even when the entry signal itself remains valid.
 
 ### A simple example
 
