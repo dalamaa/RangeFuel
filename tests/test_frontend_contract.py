@@ -43,7 +43,7 @@ def test_benefit_led_landing_copy_and_actions_are_present():
     assert 'class="hero-action hero-action-secondary" id="demo-button"' in template
     assert "Use RangeFuel Now" in template
     assert "Try the Demo" in template
-    assert "Live price and historical candles: CoinGecko Onchain API." in app_template
+    assert "Live price and historical candles: CoinGecko Onchain API." not in app_template
     assert "Keep your strategy. Add range context." in template
     assert 'id="how-it-works"' in template
     assert "See detailed calculations and limitations" in template

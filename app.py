@@ -346,19 +346,21 @@ def _demo_lesson(demo: dict[str, Any], outcome: dict[str, Any]) -> str:
 def _demo_implication(demo: dict[str, Any]) -> str:
     plan = demo["plan"]
     rangefuel = demo["rangefuel"]
-    planned_rr = f"{float(plan['planned_reward_risk']):.2f}:1" if plan.get("planned_reward_risk") is not None else "not available"
-    typical_distance = rangefuel.get("typical_target_distance")
+    planned_value = float(plan["planned_reward_risk"]) if plan.get("planned_reward_risk") is not None else None
     typical_rr = rangefuel.get("typical_reward_risk")
-    required_pct = float(rangefuel["original_target_required_pct"])
-    if typical_distance is None or typical_distance <= 0:
-        return (
-            f"RangeFuel suggested TP is {_money(abs(float(typical_distance or 0)))} behind entry. "
-            f"Your {planned_rr} plan needs {required_pct:.1f}% of a typical daily range from entry, so review the target before chasing the move."
-        )
-    typical_rr_text = f"{float(typical_rr):.2f}:1" if typical_rr is not None else "no positive reward"
-    return (
-        f"RangeFuel suggested TP is {_money(float(typical_distance))} away. At that target, your {planned_rr} reward-to-risk becomes {typical_rr_text}; Your intended TP needs {required_pct:.1f}% of a typical daily range from entry."
-    )
+
+    def ratio_text(value: float | None) -> str:
+        if value is None:
+            return "not available"
+        return f"{value:.0f}:1" if value.is_integer() else f"{value:.2f}:1"
+
+    original = ratio_text(planned_value)
+    if typical_rr is None:
+        return f"Your original reward-to-risk is {original}. RangeFuel's suggested TP is unavailable for this plan."
+    suggested = ratio_text(float(typical_rr))
+    if planned_value is not None and float(typical_rr) < planned_value:
+        return f"Your original reward-to-risk is {original}. At RangeFuel's suggested TP, it drops to {suggested}. Is this trade worth taking?"
+    return f"Your original reward-to-risk is {original}. At RangeFuel's suggested TP, it rises to {suggested}. The target fits within the typical move."
 
 
 def elapsed_hours(hours: float | None) -> str:

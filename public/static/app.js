@@ -93,28 +93,13 @@
       ? "Replay · " + shortDate(data.price_timestamp)
       : (data.status === "stale" ? "Stored" : "Live") + " · " + freshnessTime(data.fetched_at);
     if (data.status === "stale") toast(data.stale_reason || "Showing stored market data.");
-    updateSourceLabel(data);
-  }
-
-  function updateSourceLabel(data) {
-    const label = $("#source-label");
-    if (!label) return;
-    if (data.is_demo) {
-      label.textContent = "Real historical CoinGecko market data · " + utcDateTime(data.price_timestamp) + ".";
-    } else if (data.is_replay) {
-      label.textContent = "Historical replay from CoinGecko market data · " + utcDateTime(data.price_timestamp) + ".";
-    } else if (data.status === "stale") {
-      label.textContent = "Saved market data from " + utcDateTime(data.price_timestamp) + " · not live.";
-    } else {
-      label.textContent = "Live price and historical candles: CoinGecko Onchain API.";
-    }
   }
 
   function directionalStatus(remaining, targetReached) {
-    if (targetReached || remaining <= 0) return { level: "empty", color: "#ff625b", label: "At target reference", copy: "The suggested target is at or behind the current price. Further movement remains possible." };
-    if (remaining >= 50) return { level: "plenty", color: "#45d69b", label: "Plenty of fuel", copy: "The selected direction still has substantial distance to its suggested TP." };
-    if (remaining > 20) return { level: "running-down", color: "#f2c45c", label: "Fuel running down", copy: "The selected direction has a moderate distance left to its suggested TP." };
-    return { level: "low", color: "#ff9459", label: "Low fuel", copy: "Only a short distance remains to the suggested TP in this direction." };
+    if (targetReached || remaining <= 0) return { level: "empty", color: "#ff625b", label: "At target reference" };
+    if (remaining >= 50) return { level: "plenty", color: "#45d69b", label: "Plenty of fuel" };
+    if (remaining > 20) return { level: "running-down", color: "#f2c45c", label: "Fuel running down" };
+    return { level: "low", color: "#ff9459", label: "Low fuel" };
   }
 
   function directionalNeedleAngle(remaining) {
@@ -156,7 +141,6 @@
       $("#" + key + "-fuel-distance").textContent = "Unavailable";
       $("#" + key + "-fuel-target").textContent = "—";
       $("#" + key + "-fuel-status").textContent = "Unavailable";
-      $("#" + key + "-fuel-copy").textContent = "Directional target data is unavailable.";
       return;
     }
     const remaining = Math.max(0, Math.min(100, number(info.fuel_remaining_pct)));
@@ -167,8 +151,6 @@
     $("#" + key + "-fuel-distance").textContent = price(Math.max(0, number(info.remaining_distance)));
     $("#" + key + "-fuel-target").textContent = price(info.target_price);
     $("#" + key + "-fuel-status").textContent = status.label + " · " + percentageValue(remaining) + "% left";
-    $("#" + key + "-fuel-status").title = status.copy;
-    $("#" + key + "-fuel-copy").textContent = status.copy;
     const svg = $("#" + key + "-fuel-gauge-svg");
     if (svg) svg.setAttribute("aria-label", percentageValue(remaining) + " percent of the " + direction + " target distance remains on a 0 to 100 percent scale. " + status.label + ". Suggested TP " + price(info.target_price) + ".");
     animateDirectionalNeedle(direction, remaining);
@@ -192,7 +174,6 @@
     $("#overall-consumption").textContent = percentageValue(Math.max(0, consumption)) + "%";
     $("#overall-observed-range").textContent = price(analysis.observed_range);
     $("#overall-typical-range").textContent = price(analysis.historical_atr);
-    $("#gauge-summary").textContent = "Based on the last " + data.reference_days + " trading days";
     $("#session-high").textContent = price(analysis.session_high);
     $("#session-low").textContent = price(analysis.session_low);
     $("#observed-range").textContent = price(analysis.observed_range);
@@ -264,6 +245,10 @@
   function setDirection(direction) {
     state.direction = direction;
     updateTargetDirectionCopy();
+    const directionToggle = $(".direction-toggle");
+    if (directionToggle) directionToggle.dataset.direction = direction;
+    const targetsPanel = $(".targets-panel");
+    if (targetsPanel) targetsPanel.dataset.direction = direction;
     $$(".direction-button").forEach((button) => {
       const active = button.dataset.direction === direction;
       button.classList.toggle("is-active", active);
@@ -557,7 +542,6 @@
     $("#demo-plan-take-profit").textContent = price(plan.intended_take_profit);
     $("#demo-plan-stop").textContent = price(plan.intended_stop_loss);
     $("#demo-plan-reward-risk").textContent = ratio(plan.planned_reward_risk);
-    $("#demo-plan-note").textContent = planLabel(plan) + ": Your intended TP is " + price(plan.intended_take_profit) + " and your stop-loss is " + price(plan.intended_stop_loss) + " for " + ratio(plan.planned_reward_risk) + " reward-to-risk.";
     renderDemoPlanOptions(demo);
     renderDemoDistanceContrast(plan, rangefuel);
     setVisibleDirectionalFuel(demo.direction, "demo");
@@ -565,18 +549,13 @@
     $("#demo-typical-move").textContent = price(rangefuel.typical_move);
     $("#demo-covered-move").textContent = price(rangefuel.observed_range);
     $("#demo-fuel-used").textContent = percentageValue(rangefuel.fuel_used_pct) + "%";
-    $("#demo-fuel-remaining").textContent = percentageValue(rangefuel.fuel_remaining_pct) + "%";
-    const typicalDistance = number(rangefuel.typical_target_distance, NaN);
-    $("#demo-typical-distance").textContent = Number.isFinite(typicalDistance)
-      ? distance(typicalDistance) + (rangefuel.typical_target_ahead ? "" : " · behind entry")
-      : "Unavailable";
     const extendedDistance = number(rangefuel.extended_target_distance, NaN);
     $("#demo-extended-distance").textContent = Number.isFinite(extendedDistance)
       ? distance(extendedDistance) + (rangefuel.extended_target_ahead ? "" : " · behind entry")
       : "Unavailable";
     $("#demo-typical-reward-risk").textContent = ratio(rangefuel.typical_reward_risk);
     $("#demo-original-move").textContent = percentageValue(rangefuel.original_target_required_pct) + "%";
-    $("#demo-implication").textContent = demo.implication || "RangeFuel compares your intended TP with the room available from this entry.";
+    $("#demo-implication").textContent = demo.implication || "";
     $$(".demo-tab").forEach((tab) => {
       const active = tab.dataset.scenarioId === demo.id;
       tab.setAttribute("aria-selected", active ? "true" : "false");

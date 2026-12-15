@@ -13,7 +13,7 @@
     <p id="demo-scenario-description">Each example starts with a trade plan. Real historical CoinGecko price movements stay hidden until you reveal what happened next.</p>
     <div class="demo-comparison">
       <section class="demo-card" aria-labelledby="demo-plan-title">
-        <div class="demo-card-head"><h4 id="demo-plan-title">Your original plan</h4><span>Example trade plan</span></div>
+        <div class="demo-card-head"><h4 id="demo-plan-title">Your original plan</h4></div>
         <div class="demo-facts demo-plan-facts">
           <div><span>Direction</span><strong id="demo-plan-direction">—</strong></div>
           <div><span>Entry price</span><strong id="demo-plan-entry">—</strong></div>
@@ -21,11 +21,10 @@
           <div><span>Stop-loss</span><strong id="demo-plan-stop">—</strong></div>
           <div><span>Reward-to-risk</span><strong id="demo-plan-reward-risk">—</strong></div>
         </div>
-        <p class="demo-plan-note" id="demo-plan-note">—</p>
         <div class="demo-plan-options" id="demo-plan-options" hidden></div>
       </section>
       <section class="demo-card demo-rangefuel-card" aria-labelledby="demo-rangefuel-title">
-        <div class="demo-card-head"><h4 id="demo-rangefuel-title">RangeFuel at the time</h4><span>What the plan could have shown then</span></div>
+        <div class="demo-card-head"><h4 id="demo-rangefuel-title">RangeFuel at the time</h4></div>
         <p class="demo-contrast" id="demo-distance-contrast">—</p>
         <div class="demo-directional-fuel" aria-label="Directional fuel at the historical decision point">
           <article class="demo-directional-gauge-card is-buy" id="demo-buy-fuel-card" data-direction="buy">
@@ -39,7 +38,6 @@
               <div class="gauge-center-mark" aria-hidden="true"><svg class="fuel-pump-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 22h12" /><path d="M4 9h10" /><path d="M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18" /><path d="M14 6h1a2 2 0 0 1 2 2v4" /><path d="m17 5 2 2v11a2 2 0 0 1-2 2h-1" /><path d="M8 6h3" /></svg></div>
             </div>
             <div class="demo-directional-gauge-reading"><strong><span id="demo-buy-fuel-remaining">—</span>%</strong><span id="demo-buy-fuel-distance">—</span><small>to suggested TP · <span id="demo-buy-fuel-target">—</span></small></div>
-            <p id="demo-buy-fuel-copy">—</p>
           </article>
           <article class="demo-directional-gauge-card is-sell" id="demo-sell-fuel-card" data-direction="sell" hidden>
             <div class="demo-directional-gauge-head"><strong>Sell fuel remaining</strong><span id="demo-sell-fuel-status">—</span></div>
@@ -52,21 +50,16 @@
               <div class="gauge-center-mark" aria-hidden="true"><svg class="fuel-pump-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 22h12" /><path d="M4 9h10" /><path d="M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18" /><path d="M14 6h1a2 2 0 0 1 2 2v4" /><path d="m17 5 2 2v11a2 2 0 0 1-2 2h-1" /><path d="M8 6h3" /></svg></div>
             </div>
             <div class="demo-directional-gauge-reading"><strong><span id="demo-sell-fuel-remaining">—</span>%</strong><span id="demo-sell-fuel-distance">—</span><small>to suggested TP · <span id="demo-sell-fuel-target">—</span></small></div>
-            <p id="demo-sell-fuel-copy">—</p>
           </article>
         </div>
-        <p class="demo-directional-note">Directional fuel uses only the range known at this historical decision point. It can replenish when price retraces without a new daily high or low.</p>
         <div class="demo-facts demo-rangefuel-facts">
           <div><span>Typical daily range</span><strong id="demo-typical-move">—</strong></div>
           <div><span>Today's range</span><strong id="demo-covered-move">—</strong></div>
           <div><span>Daily range covered</span><strong id="demo-fuel-used">—</strong></div>
-          <div><span>Daily range remaining</span><strong id="demo-fuel-remaining">—</strong></div>
-          <div><span>RangeFuel suggested TP from entry</span><strong id="demo-typical-distance">—</strong></div>
           <div><span>Extended target from entry</span><strong id="demo-extended-distance">—</strong></div>
           <div><span>Reward-to-risk at suggested TP</span><strong id="demo-typical-reward-risk">—</strong></div>
           <div><span>Your intended TP needs</span><strong id="demo-original-move">—</strong></div>
         </div>
-        <p class="demo-distance-note">Target distances start at this entry. Daily range remaining describes the size of the whole move, not the direction.</p>
         <p class="demo-decision" id="demo-implication">—</p>
       </section>
     </div>

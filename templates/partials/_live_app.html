@@ -24,18 +24,17 @@
         <button class="reference-button is-active" data-reference="7">Last 7 trading days</button>
       </div>
     </div>
+    <div class="overall-range-summary" aria-label="Overall daily range context">
+      <div><span>Daily range covered</span><strong id="overall-consumption">—</strong></div>
+      <div><span>Today's range</span><strong id="overall-observed-range">—</strong></div>
+      <div><span>Typical daily range</span><strong id="overall-typical-range">—</strong></div>
+    </div>
   </section>
 
   <section class="dashboard-section" aria-labelledby="dashboard-title">
     <h2 class="visually-hidden" id="dashboard-title">Today's fuel and profit targets</h2>
     <div class="dashboard-grid">
-      <section class="gauge-panel" aria-labelledby="gauge-title">
-        <div class="instrument-head"><div><h3 id="gauge-title">Directional fuel</h3><p class="gauge-intro">The Buy/Sell selector controls this gauge and the target references.</p></div><span class="gauge-reference" id="gauge-summary">Based on the last 7 trading days</span></div>
-        <div class="overall-range-summary" aria-label="Overall daily range context">
-          <div><span>Daily range covered</span><strong id="overall-consumption">—</strong></div>
-          <div><span>Today's range</span><strong id="overall-observed-range">—</strong></div>
-          <div><span>Typical daily range</span><strong id="overall-typical-range">—</strong></div>
-        </div>
+      <section class="gauge-panel" aria-label="Fuel gauge">
         <div class="directional-gauge-grid">
           <article class="directional-gauge-card is-buy" id="buy-fuel-card" data-direction="buy" aria-labelledby="buy-fuel-title">
             <div class="directional-gauge-head"><h4 class="directional-gauge-title" id="buy-fuel-title">Buy fuel remaining</h4><span id="buy-fuel-status">Loading…</span></div>
@@ -51,7 +50,6 @@
               <div class="directional-reading" aria-live="polite"><strong><span id="buy-fuel-remaining">—</span><small>%</small></strong><span>fuel remaining</span></div>
             </div>
             <div class="directional-gauge-metrics"><div><span>Distance to suggested TP</span><strong id="buy-fuel-distance">—</strong></div><div><span>Suggested TP</span><strong id="buy-fuel-target">—</strong></div></div>
-            <p class="directional-gauge-status" id="buy-fuel-copy">—</p>
           </article>
           <article class="directional-gauge-card is-sell" id="sell-fuel-card" data-direction="sell" aria-labelledby="sell-fuel-title" hidden>
             <div class="directional-gauge-head"><h4 class="directional-gauge-title" id="sell-fuel-title">Sell fuel remaining</h4><span id="sell-fuel-status">Loading…</span></div>
@@ -67,11 +65,8 @@
               <div class="directional-reading" aria-live="polite"><strong><span id="sell-fuel-remaining">—</span><small>%</small></strong><span>fuel remaining</span></div>
             </div>
             <div class="directional-gauge-metrics"><div><span>Distance to suggested TP</span><strong id="sell-fuel-distance">—</strong></div><div><span>Suggested TP</span><strong id="sell-fuel-target">—</strong></div></div>
-            <p class="directional-gauge-status" id="sell-fuel-copy">—</p>
           </article>
         </div>
-        <p class="gauge-disclaimer">Directional fuel is the distance to a historical volatility-based target reference, not a prediction or independent reserve.</p>
-        <p class="source-label" id="source-label">Live price and historical candles: CoinGecko Onchain API.</p>
         <details class="detail-disclosure range-breakdown">
           <summary>View calculation breakdown <span>+</span></summary>
           <div class="breakdown-grid"><div><span>Typical daily move</span><strong id="atr-reference">—</strong></div><div><span>Today (UTC) high</span><strong id="session-high">—</strong></div><div><span>Today (UTC) low</span><strong id="session-low">—</strong></div><div><span>Today's range so far</span><strong id="observed-range">—</strong></div><div><span>Room left</span><strong id="remaining">—</strong></div><div><span>Past the typical move</span><strong id="range-exceeded">—</strong></div></div>
@@ -79,11 +74,10 @@
         </details>
       </section>
 
-      <section class="targets-panel" aria-labelledby="targets-title">
-        <div class="targets-title-row"><h3 id="targets-title">Take-profit references</h3><div class="direction-toggle" role="group" aria-label="Trade direction"><button class="direction-button is-active" data-direction="buy" aria-pressed="true">Buy <span aria-hidden="true">↑</span></button><button class="direction-button" data-direction="sell" aria-pressed="false">Sell <span aria-hidden="true">↓</span></button></div></div>
+      <section class="targets-panel" data-direction="buy" aria-labelledby="targets-title">
+        <div class="targets-title-row"><h3 id="targets-title">Take-profit references</h3><div class="direction-toggle" data-direction="buy" role="group" aria-label="Trade direction"><button class="direction-button is-active" data-direction="buy" aria-pressed="true">Buy <span aria-hidden="true">↑</span></button><button class="direction-button" data-direction="sell" aria-pressed="false">Sell <span aria-hidden="true">↓</span></button></div></div>
         <p class="targets-intro" id="targets-intro">Buy targets are measured from today's low.</p>
         <div class="target-table" aria-label="Take-profit reference table"><div class="targets-head" aria-hidden="true"><span>% of typical move</span><span>Target price</span><span>Distance from current price</span><span></span></div><div id="target-list" class="target-list"><div class="target-empty">Loading target references…</div></div></div>
-        <div class="target-note"><span class="legend-line"></span><span>Planning references for your trade plan</span></div>
         <details class="detail-disclosure risk-disclosure"><summary>Check your reward vs. risk <span>+</span></summary><div class="risk-fields"><label class="field-label" for="entry-price">Planned entry price</label><div class="input-wrap"><span>$</span><input id="entry-price" type="number" inputmode="decimal" step="any" placeholder="Current price"></div><label class="field-label" for="stop-price">Optional stop-loss price</label><div class="input-wrap"><span>$</span><input id="stop-price" type="number" inputmode="decimal" step="any" placeholder="Add a stop-loss" aria-describedby="stop-help stop-error"></div><p class="field-error" id="stop-error" role="alert" hidden></p><p class="input-help" id="stop-help">For a Buy, a stop sits below entry. For a Sell, it sits above. Use it to compare the reward available at each target.</p></div></details>
         <details class="detail-disclosure explanation-disclosure"><summary>Why this target is shown <span>+</span></summary><p class="explanation" id="explanation">Loading the calculation…</p></details>
       </section>
