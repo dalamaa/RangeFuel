@@ -97,9 +97,11 @@
 
   function directionalStatus(remaining, targetReached) {
     if (targetReached || remaining <= 0) return { level: "empty", color: "#ff625b", label: "At target reference" };
-    if (remaining >= 50) return { level: "plenty", color: "#45d69b", label: "Plenty of fuel" };
-    if (remaining > 20) return { level: "running-down", color: "#f2c45c", label: "Fuel running down" };
-    return { level: "low", color: "#ff9459", label: "Low fuel" };
+    if (remaining <= 25) return { level: "nearly-empty", color: "#ff625b", label: "Nearly empty" };
+    if (remaining <= 50) return { level: "low", color: "#ff9459", label: "Low fuel" };
+    if (remaining <= 75) return { level: "running-down", color: "#f2c45c", label: "Fuel running down" };
+    if (remaining < 85) return { level: "plenty", color: "#c6d65b", label: "Plenty of fuel" };
+    return { level: "plenty", color: "#45d69b", label: "Plenty of fuel" };
   }
 
   function directionalNeedleAngle(remaining) {
