@@ -7,10 +7,10 @@
     <span>RangeFuel</span>
   </a>
   <nav class="nav-links" aria-label="Main navigation">
-    <a href="/">Home</a>
-    <a href="/#trade-context">How It Works</a>
-    <a href="/demo" id="demo-nav-link">Demo</a>
-    <a href="/#dashboard" id="use-rangefuel-nav-link">Use RangeFuel</a>
+    <a class="{% if active_page == 'home' %}is-active{% endif %}" href="/" {% if active_page == 'home' %}aria-current="page"{% endif %}>Home</a>
+    <a class="{% if active_page == 'how-it-works' %}is-active{% endif %}" href="/how-it-works" {% if active_page == 'how-it-works' %}aria-current="page"{% endif %}>How It Works</a>
+    <a class="{% if active_page == 'demo' %}is-active{% endif %}" href="/demo" id="demo-nav-link" {% if active_page == 'demo' %}aria-current="page"{% endif %}>Demo</a>
+    <a class="{% if active_page == 'app' %}is-active{% endif %}" href="/app" id="use-rangefuel-nav-link" {% if active_page == 'app' %}aria-current="page"{% endif %}>Use RangeFuel</a>
   </nav>
   <div class="provider-chip"><span class="provider-dot"></span> Tokenized gold and S&amp;P 500 on Solana</div>
 </header>

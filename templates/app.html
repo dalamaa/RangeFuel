@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Live range analysis and directional profit targets for tokenized gold and S&amp;P 500 on Solana.">
+  <title>RangeFuel — Live market analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='information-architecture-20261215') }}">
+</head>
+<body data-page="app">
+  <div class="page-shell" id="app">
+    {% include "partials/_topbar.html" %}
+    <main id="main-content">
+      {% include "partials/_live_app.html" %}
+    </main>
+    {% include "partials/_footer.html" %}
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js', v='information-architecture-20261215') }}"></script>
+</body>
+</html>

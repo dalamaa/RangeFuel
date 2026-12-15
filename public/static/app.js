@@ -100,9 +100,9 @@
     const label = $("#source-label");
     if (!label) return;
     if (data.is_demo) {
-      label.textContent = "Historical demo from cached CoinGecko 5-minute candles · " + utcDateTime(data.price_timestamp) + ".";
+      label.textContent = "Historical demo from real CoinGecko market data · " + utcDateTime(data.price_timestamp) + ".";
     } else if (data.is_replay) {
-      label.textContent = "Historical replay from cached CoinGecko 5-minute candles · " + utcDateTime(data.price_timestamp) + ".";
+      label.textContent = "Historical replay from CoinGecko market data · " + utcDateTime(data.price_timestamp) + ".";
     } else if (data.status === "stale") {
       label.textContent = "Stored CoinGecko snapshot from " + utcDateTime(data.price_timestamp) + " · not live.";
     } else {
@@ -210,6 +210,7 @@
 
   function renderEvidence(data) {
     const body = $("#evidence-body");
+    if (!body) return;
     body.innerHTML = (data.evidence || []).map((row) => "<tr>" +
       "<td>" + row.asset + "</td><td>" + row.target_hit_rate_label + "</td><td>" + row.baseline_label + "</td>" +
       "<td class='positive'>+" + row.delta_label + " <small>(CI lower +" + row.delta_ci_low_label + ")</small></td>" +

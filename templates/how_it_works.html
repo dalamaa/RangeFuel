@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how RangeFuel uses historical market ranges to help traders assess realistic targets and reward versus risk.">
+  <title>RangeFuel — How it works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='information-architecture-20261215') }}">
+</head>
+<body data-page="how-it-works">
+  <div class="page-shell how-works-page">
+    {% include "partials/_topbar.html" %}
+    <main>
+      <section class="hero-grid how-works-hero">
+        <div class="hero-copy"><p class="eyebrow">How RangeFuel works</p><h1>Make room for a<br><span class="visually-hidden"> </span><em>realistic target.</em></h1></div>
+        <div class="hero-lede"><p>RangeFuel complements the strategy you already use. It compares today's move with the asset's typical daily movement, then shows how much directional distance remains from the entry you are considering.</p><div class="how-works-actions"><a class="hero-action hero-action-primary" href="/app">Use RangeFuel Now <span aria-hidden="true">→</span></a><a class="hero-action hero-action-secondary" href="/demo">Explore the Demo <span aria-hidden="true">→</span></a></div></div>
+      </section>
+
+      <section class="landing-context how-problem" id="trade-context" aria-labelledby="trade-context-title">
+        <div class="landing-context-head">
+          <p class="eyebrow">The trading problem</p>
+          <h2 id="trade-context-title">You can get the direction right and still lose money.</h2>
+          <p>A valid Buy or Sell signal does not tell you how far the market could typically move from your planned entry. A familiar take-profit can be too ambitious whether the session has just opened or the move is already underway.</p>
+        </div>
+        <div class="landing-context-grid">
+          <article class="landing-context-card">
+            <h3>Illustrative Buy plan</h3>
+            <p>Your strategy gives a valid Buy signal. Your stop-loss is 60 points away, so you need a 60-point profit target for 1:1 reward-to-risk.</p>
+            <div class="example-metrics"><div><span>Intended target</span><strong>60 points</strong><small>1:1 planned reward-to-risk</small></div><div><span>Typical target</span><strong>20 points</strong><small>0.33:1 reward-to-risk</small></div></div>
+            <p class="context-note">At the typical target, the available reward-to-risk is 20 ÷ 60 = 0.33:1.</p>
+          </article>
+          <article class="landing-context-card">
+            <h3>What RangeFuel adds</h3>
+            <p>The market could move 35 points in your favour, reverse and eventually hit the stop-loss. You can keep the plan, move the target closer, take partial profits, use a trailing stop or skip the trade.</p>
+            <p class="context-note">RangeFuel provides context for your decision; it does not generate an entry signal or automate the trade.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="landing-use-cases" aria-labelledby="use-cases-title">
+        <div class="landing-section-heading"><p class="eyebrow">How to use it</p><h2 id="use-cases-title">Keep your strategy. Add range context.</h2><p>Use the same workflow whether you already have a signal, a fixed target, a fixed stop-loss or a reward-to-risk rule.</p></div>
+        <div class="use-case-grid">
+          <article><strong>Start with your plan.</strong><span>Bring your own Buy or Sell idea, entry, target and stop-loss.</span></article>
+          <article><strong>Check the move covered.</strong><span>See how much of the typical daily move has already been used.</span></article>
+          <article><strong>Compare target distances.</strong><span>Measure your intended target against the typical and extended references.</span></article>
+          <article><strong>Decide with more context.</strong><span>Keep, adjust or skip the plan based on the reward available for the risk.</span></article>
+        </div>
+      </section>
+
+      <section class="range-section how-calculations" aria-labelledby="calculation-title">
+        <div class="section-heading"><div><p class="eyebrow">The calculation</p><h2 id="calculation-title">A simple range comparison.</h2></div><p class="section-aside">Plain-language view of the planning references</p></div>
+        <p class="how-calculation-intro">RangeFuel uses completed daily history to estimate a typical move. It then compares today's high and low with that reference and measures the projected upper or lower target from the price you are considering.</p>
+        <div class="methodology-grid">
+          <div class="formula-block"><span>Today's move so far</span><code>today's high − today's low</code><p>How much price has moved in the current UTC session.</p></div>
+          <div class="formula-block"><span>Room left</span><code>typical daily move − today's move</code><p>A size reference, not a directional forecast.</p></div>
+          <div class="formula-block"><span>Buy reference</span><code>today's low + typical daily move</code><p>The projected upper boundary used for Buy target distances.</p></div>
+          <div class="formula-block"><span>Sell reference</span><code>today's high − typical daily move</code><p>The projected lower boundary used for Sell target distances.</p></div>
+          <div class="formula-block"><span>Buy target distance</span><code>projected upper − entry</code><p>How far the projected Buy target is from your entry.</p></div>
+          <div class="formula-block"><span>Sell target distance</span><code>entry − projected lower</code><p>How far the projected Sell target is from your entry.</p></div>
+        </div>
+        <p class="range-footnote">The upper and lower boundaries are historical planning references, not guaranteed limits. A negative room allowance means today's range has already exceeded the typical reference; it does not guarantee a reversal.</p>
+      </section>
+
+      <section class="secondary-section how-evidence" id="evidence" aria-labelledby="evidence-title">
+        <div class="landing-section-heading"><p class="eyebrow">Historical research</p><h2 id="evidence-title">What the historical check found.</h2><p>RangeFuel's evidence tests whether directional target references were reached in real historical observations. It does not measure trading profitability.</p></div>
+        <div class="secondary-body"><div class="provenance-copy"><h2>How we checked it</h2><p>We used CoinGecko price history for verified Solana assets, grouped into daily UTC sessions, and kept the current price separate from the historical reference. Both long and short boundaries were evaluated independently.</p><a class="text-link" href="/methodology">Read the full methodology <span aria-hidden="true">↗</span></a></div><div class="evidence-table-wrap"><p class="evidence-intro">Our historical research found that the 7-day reference reached more often than matched baselines across the displayed 70%–100% consumption observations. Threshold rows overlap, so these ranges are not independent results.</p><table class="evidence-table"><thead><tr><th>Asset</th><th>Target hit rate</th><th>Matched baseline</th><th>Improvement</th><th>Eligible / event rows</th></tr></thead><tbody>{% for row in evidence %}<tr><td>{{ row.asset }}</td><td>{{ row.target_hit_rate_label }}</td><td>{{ row.baseline_label }}</td><td class="positive">+{{ row.delta_label }}</td><td>{{ row.eligible_count }} / {{ row.event_count }}</td></tr>{% endfor %}</tbody></table><p class="evidence-note">These are historical target-reachability results, not win rates. The continuation/reversal labels are session-open directional proxies, not trading signals. Events overlap, and matched controls do not continuously match target distance in ATR units.</p></div></div>
+      </section>
+
+      <section class="range-section limitations-section" aria-labelledby="limitations-title">
+        <div class="section-heading compact-heading"><div><p class="eyebrow">Read before use</p><h2 id="limitations-title">Useful context, not a promise.</h2></div></div>
+        <div class="limitations-list">
+          <p><strong>Not a guarantee.</strong> Historical range behavior cannot promise a target, reversal or profitability. You still make the entry, stop, liquidity and execution decisions.</p>
+          <p><strong>Intrabar order is unknown.</strong> OHLC candles show that a high and low occurred, not which came first inside one candle.</p>
+          <p><strong>Liquidity varies.</strong> Tokenized assets can have sparse trading, spread and slippage. A displayed price is not a promise of executable size.</p>
+          <p><strong>Limited evidence.</strong> The research covers two assets and selected cached periods. Market regimes can change, and overlapping observations are not independent.</p>
+          <p><strong>Data freshness.</strong> If CoinGecko is unavailable, RangeFuel labels the stored snapshot instead of presenting it as live.</p>
+        </div>
+      </section>
+
+      <section class="landing-final-cta how-final-cta" aria-labelledby="how-final-title">
+        <h2 id="how-final-title">Ready to add range context?</h2>
+        <p>Use your own trading plan, then see whether the typical move leaves enough room for the reward you want.</p>
+        <div class="how-works-actions"><a class="hero-action hero-action-primary" href="/app">Use RangeFuel Now <span aria-hidden="true">→</span></a><a class="hero-action hero-action-secondary" href="/demo">Explore the Demo <span aria-hidden="true">→</span></a></div>
+      </section>
+    </main>
+    {% include "partials/_footer.html" %}
+  </div>
+</body>
+</html>

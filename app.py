@@ -711,12 +711,22 @@ app = Flask(__name__, static_folder="public/static")
 
 @app.get("/")
 def index() -> str:
-    return render_template("index.html", hero_replay=_hero_replay_chart())
+    return render_template("index.html", active_page="home", hero_replay=_hero_replay_chart())
+
+
+@app.get("/how-it-works")
+def how_it_works() -> str:
+    return render_template("how_it_works.html", active_page="how-it-works", evidence=_load_evidence())
+
+
+@app.get("/app")
+def application_page() -> str:
+    return render_template("app.html", active_page="app")
 
 
 @app.get("/demo")
 def demo_page() -> str:
-    return render_template("demo.html")
+    return render_template("demo.html", active_page="demo")
 
 
 @app.get("/api/demo/scenarios")
@@ -740,7 +750,7 @@ def demo_scenario_api(scenario_id: str) -> tuple[Any, int]:
 
 @app.get("/methodology")
 def methodology() -> str:
-    return render_template("methodology.html", evidence=_load_evidence())
+    return render_template("methodology.html", active_page="how-it-works", evidence=_load_evidence())
 
 
 @app.get("/healthz")
