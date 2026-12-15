@@ -460,18 +460,17 @@ def _money(value: float | None) -> str | None:
 def _explanation(analysis: dict[str, Any], targets: list[dict[str, Any]], direction: str) -> str:
     consumption = analysis["range_consumption_pct"]
     standard = next((row for row in targets if row["label"] == "100%"), None)
-    direction_word = "Buy" if direction == "buy" else "Sell"
     if standard is None:
-        return "The standard reference is unavailable until enough completed daily candles are loaded."
+        return "RangeFuel suggested TP will appear when enough market history is available."
     if not standard["target_ahead"]:
         return (
-            f"Today's move has reached {consumption:.0f}% of its {analysis['historical_reference_days']}-day average. "
-            f"The standard {direction_word} target is already behind the planned entry, so review the trade before chasing it."
+            f"The market has used {consumption:.0f}% of its typical daily range. "
+            f"RangeFuel suggested TP is already behind your planned entry, so review the target before chasing the move."
         )
     return (
-        f"Today's move has reached {consumption:.0f}% of its {analysis['historical_reference_days']}-day average. "
-        f"The standard {direction_word} target is {_money(standard['directional_distance'])} away "
-        f"({standard['movement_pct']:.2f}%). These are planning references, not guarantees."
+        f"The market has used {consumption:.0f}% of its typical daily range. "
+        f"RangeFuel suggested TP is {_money(standard['directional_distance'])} away from your planned entry. "
+        "Use that distance to review whether your intended TP still fits."
     )
 
 

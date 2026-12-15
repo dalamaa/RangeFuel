@@ -181,7 +181,7 @@
       list.innerHTML = "<div class='target-empty'>Profit targets will appear when enough market history is available.</div>";
       return;
     }
-    const boundaryLabel = state.direction === "buy" ? "Projected upper boundary" : "Projected lower boundary";
+    const boundaryLabel = state.direction === "buy" ? "Buy target price" : "Sell target price";
     const boundary = state.direction === "buy" ? data.analysis.projected_upper_boundary : data.analysis.projected_lower_boundary;
     list.innerHTML = data.targets.map((target) => {
       const targetAhead = target.target_ahead;
