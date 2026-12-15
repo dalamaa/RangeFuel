@@ -226,7 +226,7 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
 .live-analysis-heading h1 { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 8px; }
 .live-analysis-heading p { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0; }
 .dashboard-section { padding: 22px 0 40px; }
-.reference-control { align-items: center; background: var(--surface-raised); border: 1px solid var(--rule); display: flex; gap: 2px; padding: 3px; }
+.reference-control { align-items: center; background: var(--surface-raised); border: 1px solid var(--rule); display: flex; flex-wrap: nowrap; gap: 2px; padding: 3px; white-space: nowrap; }
 .reference-label { color: var(--muted); font-size: 10px; padding: 0 7px 0 8px; white-space: nowrap; }
 .reference-button {
   background: transparent;
@@ -323,8 +323,9 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
 .demo-facts div, .demo-outcome-grid div { border-top: 1px solid var(--rule); padding-top: 9px; }
 .demo-facts span, .demo-outcome-grid span { color: var(--dim); display: block; font-size: 10px; margin-bottom: 4px; }
 .demo-facts strong, .demo-outcome-grid strong { font-family: var(--mono); font-size: 13px; font-weight: 500; }
-.demo-directional-fuel { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 13px; }
+.demo-directional-fuel { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); margin-top: 13px; }
 .demo-directional-gauge-card { --gauge-color: var(--fuel-green); background: rgba(8, 12, 10, .3); border: 1px solid var(--rule); min-width: 0; padding: 10px; }
+.demo-directional-gauge-card { margin-left: auto; margin-right: auto; max-width: 360px; width: 100%; }
 .demo-directional-gauge-card.is-sell { --direction-color: var(--fuel-red); }
 .demo-directional-gauge-card.is-buy > .demo-directional-gauge-head strong { color: var(--fuel-green); }
 .demo-directional-gauge-card.is-sell > .demo-directional-gauge-head strong { color: var(--fuel-red); }
@@ -422,7 +423,7 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
 .overall-range-summary div { min-width: 0; }
 .overall-range-summary span { color: var(--dim); display: block; font-size: 9px; margin-bottom: 4px; }
 .overall-range-summary strong { color: var(--ink); font-family: var(--mono); font-size: 12px; font-weight: 500; }
-.directional-gauge-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.directional-gauge-grid { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
 .directional-gauge-card { --gauge-color: var(--fuel-green); background: rgba(8, 12, 10, .28); border: 1px solid var(--rule); min-width: 0; padding: 12px 12px 11px; }
 .directional-gauge-card.is-sell { --direction-color: var(--fuel-red); }
 .directional-gauge-title { color: var(--fuel-green); font-size: 13px; margin: 0; }
@@ -444,6 +445,13 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
 .segment-orange { stroke: var(--fuel-orange); }
 .segment-red { stroke: var(--fuel-red); }
 .segment-dark-red { stroke: var(--fuel-deep-red); }
+/* Directional gauges show remaining fuel: empty is red and a full reserve is green. */
+.directional-gauge-card .segment-green, .demo-directional-gauge-card .segment-green { stroke: var(--fuel-red); }
+.directional-gauge-card .segment-lime, .demo-directional-gauge-card .segment-lime { stroke: var(--fuel-orange); }
+.directional-gauge-card .segment-gold, .demo-directional-gauge-card .segment-gold { stroke: var(--fuel-amber); }
+.directional-gauge-card .segment-orange, .demo-directional-gauge-card .segment-orange { stroke: var(--fuel-lime); }
+.directional-gauge-card .segment-red, .demo-directional-gauge-card .segment-red,
+.directional-gauge-card .segment-dark-red, .demo-directional-gauge-card .segment-dark-red { stroke: var(--fuel-green); }
 .gauge-ticks line { stroke: #b5c1b7; stroke-width: 2; }
 .gauge-ticks text { fill: var(--dim); font-family: var(--mono); font-size: 10px; text-anchor: middle; }
 .gauge-needle {
@@ -713,7 +721,8 @@ input::placeholder { color: #627369; }
   .hero-replay-outcome { grid-template-columns: 1fr; gap: 8px; }
   .hero-proof { font-size: 12px; }
   .asset-toolbar { gap: 12px; padding: 12px; }
-  .market-strip { align-items: center; gap: 12px; justify-content: space-between; width: 100%; }
+  .market-strip { align-items: center; flex-wrap: wrap; gap: 12px; justify-content: space-between; width: 100%; }
+  .reference-control { flex-wrap: wrap; white-space: normal; width: 100%; }
   .freshness { flex: 1 1 auto; }
   .live-analysis-section { padding-top: 56px; }
   .live-analysis-section.app-surface { padding-top: 28px; }

@@ -111,11 +111,10 @@
   }
 
   function directionalStatus(remaining, targetReached) {
-    if (targetReached || remaining <= 0) return { level: "target-reached", color: "#45d69b", label: "Target reached", copy: "Price is at or beyond this historical target reference. Further movement is still possible." };
-    if (remaining > 50) return { level: "plenty", color: "#45d69b", label: "Plenty of fuel", copy: "There is room to the suggested TP in this direction." };
-    if (remaining > 20) return { level: "running-down", color: "#c6d65b", label: "Fuel running down", copy: "The suggested TP is getting closer in this direction." };
-    if (remaining > 10) return { level: "low", color: "#f2c45c", label: "Low fuel", copy: "Only a smaller part of the historical target distance remains." };
-    return { level: "nearly-empty", color: "#ff625b", label: "Nearly empty", copy: "Most of the historical target distance has been covered." };
+    if (targetReached || remaining <= 0) return { level: "empty", color: "#ff625b", label: "At target reference", copy: "The suggested target is at or behind the current price. Further movement remains possible." };
+    if (remaining >= 50) return { level: "plenty", color: "#45d69b", label: "Plenty of fuel", copy: "The selected direction still has substantial distance to its suggested TP." };
+    if (remaining > 20) return { level: "running-down", color: "#f2c45c", label: "Fuel running down", copy: "The selected direction has a moderate distance left to its suggested TP." };
+    return { level: "low", color: "#ff9459", label: "Low fuel", copy: "Only a short distance remains to the suggested TP in this direction." };
   }
 
   function animateDirectionalNeedle(direction, remaining) {
@@ -171,11 +170,17 @@
     animateDirectionalNeedle(direction, remaining);
   }
 
+  function setVisibleDirectionalFuel(direction, scope = "") {
+    const selector = scope ? ".demo-directional-gauge-card" : ".directional-gauge-card";
+    $$(selector).forEach((card) => {
+      card.hidden = card.dataset.direction !== direction;
+    });
+  }
+
   function renderRange(data) {
     const analysis = data.analysis;
     const consumption = number(analysis.range_consumption_pct);
     const status = statusFor(consumption);
-    const remainingFuel = Math.max(0, 100 - consumption);
     const panel = $(".gauge-panel");
     panel.dataset.level = status.level;
     panel.style.setProperty("--gauge-color", status.color);
@@ -184,16 +189,14 @@
     $("#overall-observed-range").textContent = price(analysis.observed_range);
     $("#overall-typical-range").textContent = price(analysis.historical_atr);
     $("#gauge-summary").textContent = "Based on the last " + data.reference_days + " trading days";
-    $("#gauge-summary-secondary").textContent = "Based on the last " + data.reference_days + " trading days";
-    $("#fuel-remaining").textContent = percentageValue(remainingFuel) + "%";
     $("#session-high").textContent = price(analysis.session_high);
     $("#session-low").textContent = price(analysis.session_low);
     $("#observed-range").textContent = price(analysis.observed_range);
     $("#atr-reference").textContent = price(analysis.historical_atr);
     $("#remaining").textContent = analysis.remaining_range_allowance > 0 ? price(analysis.remaining_range_allowance) : "None";
     $("#range-exceeded").textContent = analysis.remaining_range_allowance < 0 ? distance(Math.abs(analysis.remaining_range_allowance)) : "None";
-    renderDirectionalFuel("buy", analysis.directional_fuel?.buy);
-    renderDirectionalFuel("sell", analysis.directional_fuel?.sell);
+    setVisibleDirectionalFuel(state.direction);
+    renderDirectionalFuel(state.direction, analysis.directional_fuel?.[state.direction]);
   }
 
   function updateTargetDirectionCopy() {
@@ -226,12 +229,12 @@
       const statusClass = targetAhead ? "" : "is-behind";
       const entryDistance = targetAhead ? distance(target.directional_distance) : "Not available";
       const exceededNote = targetAhead ? "" : "<small>Already exceeded · " + distance(target.directional_distance) + "</small>";
-      const currentDistance = distance(target.from_current_price);
+      const currentDistance = targetAhead ? distance(target.from_current_price) : "Not available";
       return "<details class='target-row " + (target.range_pct === 100 ? "is-standard" : "") + "'>" +
         "<summary class='target-summary'>" +
           "<span class='target-range'><span class='target-dot " + dotClass + "'></span><span><strong>" + target.range_pct + "%</strong><small>" + targetName(target.range_pct) + "</small></span></span>" +
           "<span class='target-number'>" + price(target.target_price) + "</span>" +
-          "<span class='target-distance " + statusClass + "'>" + entryDistance + exceededNote + "</span>" +
+          "<span class='target-distance " + statusClass + "'>" + currentDistance + exceededNote + "</span>" +
           "<span class='target-chevron' aria-hidden='true'>+</span>" +
         "</summary>" +
         "<div class='target-detail'>" +
@@ -262,6 +265,11 @@
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
+    if (isDemoPage) setVisibleDirectionalFuel(direction, "demo");
+    if (!isDemoPage && state.data?.analysis?.directional_fuel) {
+      setVisibleDirectionalFuel(direction);
+      renderDirectionalFuel(direction, state.data.analysis.directional_fuel[direction]);
+    }
   }
 
   function renderDemoTabs() {
@@ -548,8 +556,8 @@
     $("#demo-plan-note").textContent = planLabel(plan) + ": Your intended TP is " + price(plan.intended_take_profit) + " and your stop-loss is " + price(plan.intended_stop_loss) + " for " + ratio(plan.planned_reward_risk) + " reward-to-risk.";
     renderDemoPlanOptions(demo);
     renderDemoDistanceContrast(plan, rangefuel);
-    renderDirectionalFuel("buy", rangefuel.directional_fuel?.buy, "demo");
-    renderDirectionalFuel("sell", rangefuel.directional_fuel?.sell, "demo");
+    setVisibleDirectionalFuel(demo.direction, "demo");
+    renderDirectionalFuel(demo.direction, rangefuel.directional_fuel?.[demo.direction], "demo");
     $("#demo-typical-move").textContent = price(rangefuel.typical_move);
     $("#demo-covered-move").textContent = price(rangefuel.observed_range);
     $("#demo-fuel-used").textContent = percentageValue(rangefuel.fuel_used_pct) + "%";
@@ -810,6 +818,7 @@
 
     $$(".direction-button").forEach((button) => button.addEventListener("click", () => {
       setDirection(button.dataset.direction);
+      $("#target-list").innerHTML = "<div class='target-empty'>Updating " + (button.dataset.direction === "buy" ? "Buy" : "Sell") + " target references…</div>";
       queueLoad();
     }));
 

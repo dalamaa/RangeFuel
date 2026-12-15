@@ -41,7 +41,7 @@
             <div class="demo-directional-gauge-reading"><strong><span id="demo-buy-fuel-remaining">—</span>%</strong><span id="demo-buy-fuel-distance">—</span><small>to suggested TP · <span id="demo-buy-fuel-target">—</span></small></div>
             <p id="demo-buy-fuel-copy">—</p>
           </article>
-          <article class="demo-directional-gauge-card is-sell" id="demo-sell-fuel-card" data-direction="sell">
+          <article class="demo-directional-gauge-card is-sell" id="demo-sell-fuel-card" data-direction="sell" hidden>
             <div class="demo-directional-gauge-head"><strong>Sell fuel remaining</strong><span id="demo-sell-fuel-status">—</span></div>
             <div class="demo-directional-gauge-visual">
               <svg class="fuel-gauge" viewBox="0 0 520 320" role="img" aria-label="Sell directional fuel" id="demo-sell-fuel-gauge-svg">
@@ -58,9 +58,9 @@
         <p class="demo-directional-note">Directional fuel uses only the range known at this historical decision point. It can replenish when price retraces without a new daily high or low.</p>
         <div class="demo-facts demo-rangefuel-facts">
           <div><span>Typical daily range</span><strong id="demo-typical-move">—</strong></div>
-          <div><span>Move so far</span><strong id="demo-covered-move">—</strong></div>
-          <div><span>Market fuel used</span><strong id="demo-fuel-used">—</strong></div>
-          <div><span>Market fuel remaining</span><strong id="demo-fuel-remaining">—</strong></div>
+          <div><span>Today's range</span><strong id="demo-covered-move">—</strong></div>
+          <div><span>Daily range covered</span><strong id="demo-fuel-used">—</strong></div>
+          <div><span>Daily range remaining</span><strong id="demo-fuel-remaining">—</strong></div>
           <div><span>RangeFuel suggested TP from entry</span><strong id="demo-typical-distance">—</strong></div>
           <div><span>Extended target from entry</span><strong id="demo-extended-distance">—</strong></div>
           <div><span>Reward-to-risk at suggested TP</span><strong id="demo-typical-reward-risk">—</strong></div>
