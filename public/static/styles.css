@@ -79,8 +79,15 @@ button { cursor: pointer; touch-action: manipulation; }
 .status-dot.is-stale { background: var(--fuel-amber); }
 
 .control-deck {
-  padding: 18px 0 12px;
+  padding: 28px 0 22px;
 }
+.hero-layout {
+  align-items: center;
+  display: grid;
+  gap: clamp(28px, 5vw, 70px);
+  grid-template-columns: minmax(0, .92fr) minmax(360px, 1.08fr);
+}
+.title-block { min-width: 0; }
 .eyebrow {
   color: var(--copper);
   font-family: var(--mono);
@@ -96,6 +103,7 @@ h1 {
   line-height: 1.02;
   margin-bottom: 0;
 }
+.control-deck h1 { max-width: 15ch; }
 h1 em { color: var(--fuel-green); font-style: normal; }
 h2 {
   font-size: clamp(1.7rem, 2.6vw, 2.25rem);
@@ -107,11 +115,14 @@ h2 {
 }
 h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
 .hero-lede { color: var(--ink); font-size: 16px; font-weight: 700; line-height: 1.45; margin: 14px 0 0; max-width: 760px; }
+.hero-benefits { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 20px 0 0; max-width: 570px; padding: 0; }
+.hero-benefits li { background: rgba(26, 36, 30, .82); border-left: 2px solid var(--fuel-green); color: var(--ink); font-size: 11px; font-weight: 700; line-height: 1.35; min-height: 54px; padding: 10px 10px 9px 12px; }
 .hero-problem { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 12px 0 0; max-width: 760px; }
-.hero-description { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 12px 0 0; }
-.hero-audience { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 11px 0 0; }
+.hero-description { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 12px 0 0; max-width: 560px; }
+.hero-meta { align-items: center; display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; }
+.hero-audience, .hero-attribution { color: var(--muted); font-size: 11px; line-height: 1.5; margin: 0; }
+.hero-attribution { border-left: 1px solid var(--rule-strong); color: var(--dim); padding-left: 16px; }
 .hero-proof { color: var(--fuel-amber); font-size: 13px; font-weight: 700; line-height: 1.5; margin: 10px 0 0; }
-.hero-attribution { color: var(--dim); font-size: 12px; line-height: 1.5; margin: 12px 0 0; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .hero-action, .demo-return-button, .demo-reveal-button, .demo-next-button {
   align-items: center;
@@ -128,6 +139,26 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
 .hero-action-primary:hover, .demo-reveal-button:hover { background: #6de8b1; }
 .hero-action-secondary, .demo-return-button, .demo-next-button { background: transparent; color: var(--ink); }
 .hero-action-secondary:hover, .demo-return-button:hover, .demo-next-button:hover { border-color: var(--fuel-green); color: var(--fuel-green); }
+.hero-plan-card { background: linear-gradient(145deg, rgba(26, 36, 30, .98), rgba(18, 26, 22, .98)); border: 1px solid var(--rule-strong); min-height: 276px; padding: 24px 26px 20px; position: relative; }
+.hero-plan-card::after { border: 1px solid rgba(69, 214, 155, .2); content: ""; inset: 8px; pointer-events: none; position: absolute; }
+.hero-plan-header, .hero-plan-footer { align-items: center; display: flex; justify-content: space-between; position: relative; z-index: 1; }
+.hero-plan-kicker { color: var(--fuel-green); font-family: var(--mono); font-size: 10px; letter-spacing: .05em; text-transform: uppercase; }
+.hero-plan-context { color: var(--dim); font-family: var(--mono); font-size: 10px; }
+.hero-plan-card h2 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); margin: 25px 0 9px; max-width: 11ch; position: relative; z-index: 1; }
+.hero-plan-intro { color: var(--muted); font-size: 12px; line-height: 1.55; margin: 0; max-width: 340px; position: relative; z-index: 1; }
+.hero-plan-bars { display: grid; gap: 14px; margin: 25px 0 19px; position: relative; z-index: 1; }
+.hero-plan-row { align-items: center; display: grid; gap: 10px; grid-template-columns: 104px minmax(0, 1fr) 54px; }
+.hero-plan-row > span { color: var(--muted); font-size: 11px; }
+.hero-plan-row strong { color: var(--ink); font-family: var(--mono); font-size: 12px; font-weight: 500; text-align: right; }
+.hero-plan-track { background: var(--surface-soft); border: 1px solid var(--rule); height: 12px; overflow: hidden; }
+.hero-plan-fill { display: block; height: 100%; }
+.hero-plan-fill-typical { background: var(--fuel-green); width: 33.333%; }
+.hero-plan-fill-intended { background: var(--fuel-amber); width: 100%; }
+.hero-plan-footer { border-top: 1px solid var(--rule); padding-top: 13px; }
+.hero-plan-footer span, .hero-plan-footer strong { font-size: 11px; }
+.hero-plan-footer span { color: var(--dim); }
+.hero-plan-footer strong { color: var(--fuel-amber); font-family: var(--mono); font-weight: 500; }
+.hero-plan-note { color: var(--dim); font-family: var(--mono); font-size: 9px; margin: 13px 0 0; position: relative; text-align: right; z-index: 1; }
 .asset-toolbar {
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -561,6 +592,8 @@ input::placeholder { color: #627369; }
   .nav-links { gap: 17px; margin-left: 0; }
   .secondary-body, .provenance-section { gap: 35px; grid-template-columns: 1fr; }
   .control-deck { padding-top: 18px; }
+  .hero-layout { align-items: stretch; grid-template-columns: 1fr; }
+  .hero-plan-card { min-height: 0; }
   .asset-toolbar { grid-template-columns: 1fr; }
   .secondary-body, .provenance-section { padding-bottom: 44px; }
   .section-aside { max-width: none; text-align: left; }
@@ -579,10 +612,17 @@ input::placeholder { color: #627369; }
   .provider-chip { display: none; }
   .nav-links { font-size: 10px; gap: 14px; }
   .nav-links a:nth-child(1) { display: none; }
-  .control-deck { padding: 18px 0 12px; }
+  .control-deck { padding: 18px 0 16px; }
   h1 { font-size: clamp(2.35rem, 11vw, 3.2rem); }
+  .hero-benefits { grid-template-columns: 1fr; margin-top: 16px; }
+  .hero-benefits li { min-height: 0; }
   .hero-actions { width: 100%; }
   .hero-action { flex: 1 1 145px; }
+  .hero-meta { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .hero-attribution { border-left: 0; padding-left: 0; }
+  .hero-plan-card { padding: 20px 18px 18px; }
+  .hero-plan-card h2 { margin-top: 21px; }
+  .hero-plan-row { grid-template-columns: 92px minmax(0, 1fr) 50px; }
   .hero-proof { font-size: 12px; }
   .asset-toolbar { gap: 12px; padding: 12px; }
   .market-strip { align-items: center; gap: 12px; justify-content: space-between; width: 100%; }

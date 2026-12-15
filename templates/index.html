@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='positioning-20261214') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='hero-layout-20261214') }}">
 </head>
 <body data-page="home">
   <div class="page-shell" id="app">
@@ -16,17 +16,36 @@
 
     <main id="main-content">
       <section class="control-deck" aria-labelledby="page-title">
-        <div class="title-block">
-          <h1 id="page-title">Before you trade, know how much room the market has left.</h1>
-          <p class="hero-lede">Avoid unnecessary losses. Set realistic profit targets. Know when a trade is worth taking.</p>
+        <div class="hero-layout">
+          <div class="title-block">
+            <h1 id="page-title">Before you trade, know how much room the market has left.</h1>
+            <ul class="hero-lede hero-benefits" aria-label="Avoid unnecessary losses. Set realistic profit targets. Know when a trade is worth taking.">
+              <li>Avoid unnecessary losses.</li>
+              <li>Set realistic profit targets.</li>
+              <li>Know when a trade is worth taking.</li>
+            </ul>
           <p class="hero-problem">Ever watched a profitable trade turn into a loss because your take-profit was never reached? Or set a target that was too ambitious for the move available?</p>
           <p class="hero-description">RangeFuel helps you assess how much further the market could typically move, so you can make better trading decisions without changing your existing strategy.</p>
-          <p class="hero-audience">For intraday traders of tokenized gold and S&amp;P 500 on Solana.</p>
-          <p class="hero-attribution">Powered by CoinGecko. Built for Solana.</p>
-          <div class="hero-actions" aria-label="Choose a starting point">
-            <a class="hero-action hero-action-primary" id="live-market-button" href="#dashboard">Use RangeFuel Now <span aria-hidden="true">↓</span></a>
-            <a class="hero-action hero-action-secondary" id="demo-button" href="/demo">Try the Demo <span aria-hidden="true">→</span></a>
+            <div class="hero-actions" aria-label="Choose a starting point">
+              <a class="hero-action hero-action-primary" id="live-market-button" href="#dashboard">Use RangeFuel Now <span aria-hidden="true">↓</span></a>
+              <a class="hero-action hero-action-secondary" id="demo-button" href="/demo">Try the Demo <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-meta" aria-label="Product context">
+              <p class="hero-audience">For intraday traders of tokenized gold and S&amp;P 500 on Solana.</p>
+              <p class="hero-attribution">Powered by CoinGecko. Built for Solana.</p>
+            </div>
           </div>
+          <aside class="hero-plan-card" aria-labelledby="hero-plan-title">
+            <div class="hero-plan-header"><span class="hero-plan-kicker">Illustrative plan</span><span class="hero-plan-context">Buy · from entry</span></div>
+            <h2 id="hero-plan-title">Your target vs. the move available</h2>
+            <p class="hero-plan-intro">A valid plan can still ask for more movement than a typical day provides.</p>
+            <div class="hero-plan-bars" role="img" aria-label="Illustrative Buy plan comparing a 20 point typical target with a 60 point intended target.">
+              <div class="hero-plan-row"><span>Typical target</span><div class="hero-plan-track"><i class="hero-plan-fill hero-plan-fill-typical"></i></div><strong>20 pts</strong></div>
+              <div class="hero-plan-row"><span>Intended target</span><div class="hero-plan-track"><i class="hero-plan-fill hero-plan-fill-intended"></i></div><strong>60 pts</strong></div>
+            </div>
+            <div class="hero-plan-footer"><span>At the typical target</span><strong>0.33:1 reward vs. risk</strong></div>
+            <p class="hero-plan-note">Illustrative values · not a live signal</p>
+          </aside>
         </div>
       </section>
 
