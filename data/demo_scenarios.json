@@ -29,31 +29,31 @@
       "outcome": {
         "window": "The following 24 hours after the decision point",
         "original_take_profit": {
-          "price": 791.1778132584312,
+          "price": 790.698331821383,
           "reached": false,
           "timestamp": null,
           "hours": null
         },
         "typical_target": {
-          "price": 784.1866044497244,
+          "price": 783.2276415756281,
           "reached": true,
           "timestamp": "2026-10-21T18:40:00Z",
           "hours": 0.4166666666666667
         },
         "target_100": {
-          "price": 784.1866044497244,
+          "price": 783.2276415756281,
           "reached": true,
           "timestamp": "2026-10-21T18:40:00Z",
           "hours": 0.4166666666666667
         },
         "target_120": {
-          "price": 787.4267883233039,
+          "price": 786.2760328743883,
           "reached": false,
           "timestamp": null,
           "hours": null
         },
         "stop": {
-          "price": 774.9768938905341,
+          "price": 775.4563753275824,
           "reached": true,
           "timestamp": "2026-10-21T19:10:00Z",
           "hours": 0.9166666666666666
@@ -64,19 +64,19 @@
             "label": "1:1 plan",
             "target_multiple": 0.5,
             "stop_multiple": 0.5,
-            "intended_take_profit": 791.1778132584312,
-            "intended_stop_loss": 774.9768938905341,
-            "planned_reward_distance": 8.100459683948543,
-            "planned_risk_distance": 8.100459683948543,
+            "intended_take_profit": 790.698331821383,
+            "intended_stop_loss": 775.4563753275824,
+            "planned_reward_distance": 7.620978246900336,
+            "planned_risk_distance": 7.620978246900336,
             "planned_reward_risk": 1.0,
             "take_profit": {
-              "price": 791.1778132584312,
+              "price": 790.698331821383,
               "reached": false,
               "timestamp": null,
               "hours": null
             },
             "stop": {
-              "price": 774.9768938905341,
+              "price": 775.4563753275824,
               "reached": true,
               "timestamp": "2026-10-21T19:10:00Z",
               "hours": 0.9166666666666666
@@ -2128,22 +2128,22 @@
         ],
         "historical_reference": {
           "name": "ATR-7d",
-          "value": 16.200919367897022,
+          "value": 15.241956493800688,
           "references": {
-            "hl_3d": 13.456774351749345,
-            "atr_3d": 13.456774351749345,
-            "hl_7d": 16.200919367897022,
-            "atr_7d": 16.200919367897022,
-            "hl_14d": 15.2089050265154,
-            "atr_14d": 15.2089050265154,
-            "hl_min": 13.456774351749345,
-            "hl_max": 16.200919367897022,
-            "atr_min": 13.456774351749345,
-            "atr_max": 16.200919367897022
+            "hl_3d": 12.213338140292118,
+            "atr_3d": 13.27175046426161,
+            "hl_7d": 14.788351212099476,
+            "atr_7d": 15.241956493800688,
+            "hl_14d": 14.42785793829931,
+            "atr_14d": 14.654660579149915,
+            "hl_min": 12.213338140292118,
+            "hl_max": 14.788351212099476,
+            "atr_min": 13.27175046426161,
+            "atr_max": 15.241956493800688
           },
-          "completed_daily_candles": 39,
-          "history_start": "2026-09-12T00:00:00+00:00",
-          "history_end": "2026-10-20T00:00:00+00:00"
+          "completed_daily_candles": 35,
+          "history_start": "2026-09-13T00:00:00+00:00",
+          "history_end": "2026-10-19T00:00:00+00:00"
         },
         "crossing_candles": [
           {
@@ -2164,7 +2164,7 @@
         "crossing_events": [
           {
             "label": "Typical target",
-            "price": 784.1866044497244,
+            "price": 783.2276415756281,
             "timestamp": "2026-10-21T18:40:00Z",
             "candle": {
               "timestamp": "2026-10-21T18:40:00Z",
@@ -2176,7 +2176,7 @@
           },
           {
             "label": "Stop-loss",
-            "price": 774.9768938905341,
+            "price": 775.4563753275824,
             "timestamp": "2026-10-21T19:10:00Z",
             "candle": {
               "timestamp": "2026-10-21T19:10:00Z",
@@ -2218,31 +2218,31 @@
       "outcome": {
         "window": "The following 24 hours after the decision point",
         "original_take_profit": {
-          "price": 756.7768750936258,
+          "price": 756.4806498894102,
           "reached": false,
           "timestamp": null,
           "hours": null
         },
         "typical_target": {
-          "price": 761.7754601405243,
+          "price": 761.1830097320932,
           "reached": false,
           "timestamp": null,
           "hours": null
         },
         "target_100": {
-          "price": 761.7754601405243,
+          "price": 761.1830097320932,
           "reached": false,
           "timestamp": null,
           "hours": null
         },
         "target_120": {
-          "price": 758.7049230089318,
+          "price": 757.9939825188144,
           "reached": false,
           "timestamp": null,
           "hours": null
         },
         "stop": {
-          "price": 772.1295607515882,
+          "price": 772.4257859558038,
           "reached": true,
           "timestamp": "2026-10-22T13:30:00Z",
           "hours": 4.5
@@ -2253,19 +2253,19 @@
             "label": "1:1 plan",
             "target_multiple": 0.5,
             "stop_multiple": 0.5,
-            "intended_take_profit": 756.7768750936258,
-            "intended_stop_loss": 772.1295607515882,
-            "planned_reward_distance": 7.6763428289812055,
-            "planned_risk_distance": 7.6763428289812055,
+            "intended_take_profit": 756.4806498894102,
+            "intended_stop_loss": 772.4257859558038,
+            "planned_reward_distance": 7.972568033196808,
+            "planned_risk_distance": 7.972568033196808,
             "planned_reward_risk": 1.0,
             "take_profit": {
-              "price": 756.7768750936258,
+              "price": 756.4806498894102,
               "reached": false,
               "timestamp": null,
               "hours": null
             },
             "stop": {
-              "price": 772.1295607515882,
+              "price": 772.4257859558038,
               "reached": true,
               "timestamp": "2026-10-22T13:30:00Z",
               "hours": 4.5
@@ -4312,21 +4312,21 @@
         ],
         "historical_reference": {
           "name": "ATR-7d",
-          "value": 15.352685657962493,
+          "value": 15.945136066393664,
           "references": {
-            "hl_3d": 14.356754126644319,
-            "atr_3d": 14.356754126644319,
-            "hl_7d": 15.352685657962493,
-            "atr_7d": 15.352685657962493,
-            "hl_14d": 15.291216255246955,
-            "atr_14d": 15.291216255246955,
-            "hl_min": 14.356754126644319,
-            "hl_max": 15.352685657962493,
-            "atr_min": 14.356754126644319,
-            "atr_max": 15.352685657962493
+            "hl_3d": 13.986213833728698,
+            "atr_3d": 13.986213833728698,
+            "hl_7d": 15.491530784692454,
+            "atr_7d": 15.945136066393664,
+            "hl_14d": 14.955539664127757,
+            "atr_14d": 15.182342304978363,
+            "hl_min": 13.986213833728698,
+            "hl_max": 15.491530784692454,
+            "atr_min": 13.986213833728698,
+            "atr_max": 15.945136066393664
           },
-          "completed_daily_candles": 40,
-          "history_start": "2026-09-12T00:00:00+00:00",
+          "completed_daily_candles": 36,
+          "history_start": "2026-09-13T00:00:00+00:00",
           "history_end": "2026-10-21T00:00:00+00:00"
         },
         "crossing_candles": [
@@ -4341,7 +4341,7 @@
         "crossing_events": [
           {
             "label": "Stop-loss",
-            "price": 772.1295607515882,
+            "price": 772.4257859558038,
             "timestamp": "2026-10-22T13:30:00Z",
             "candle": {
               "timestamp": "2026-10-22T13:30:00Z",
@@ -6495,8 +6495,8 @@
             "atr_min": null,
             "atr_max": null
           },
-          "completed_daily_candles": 11,
-          "history_start": "2026-09-12T00:00:00+00:00",
+          "completed_daily_candles": 9,
+          "history_start": "2026-09-13T00:00:00+00:00",
           "history_end": "2026-09-22T00:00:00+00:00"
         },
         "crossing_candles": [
@@ -6598,31 +6598,31 @@
       "outcome": {
         "window": "The following 24 hours after the decision point",
         "original_take_profit": {
-          "price": 759.6828389815815,
+          "price": 759.8739704840126,
           "reached": false,
           "timestamp": null,
           "hours": null
         },
         "typical_target": {
-          "price": 772.8036089809686,
+          "price": 772.9947404833997,
           "reached": true,
           "timestamp": "2026-10-08T11:45:00Z",
           "hours": 20.666666666666668
         },
         "target_100": {
-          "price": 772.8036089809686,
+          "price": 772.9947404833997,
           "reached": true,
           "timestamp": "2026-10-08T11:45:00Z",
           "hours": 20.666666666666668
         },
         "target_120": {
-          "price": 769.5905542155759,
-          "reached": false,
-          "timestamp": null,
-          "hours": null
+          "price": 769.8199120184933,
+          "reached": true,
+          "timestamp": "2026-10-08T12:25:00Z",
+          "hours": 21.333333333333332
         },
         "stop": {
-          "price": 783.780749722026,
+          "price": 783.6851839708105,
           "reached": true,
           "timestamp": "2026-10-07T15:50:00Z",
           "hours": 0.75
@@ -6633,19 +6633,19 @@
             "label": "1:1 plan",
             "target_multiple": 0.5,
             "stop_multiple": 0.5,
-            "intended_take_profit": 767.715475895063,
-            "intended_stop_loss": 783.780749722026,
-            "planned_reward_distance": 8.032636913481497,
-            "planned_risk_distance": 8.032636913481497,
+            "intended_take_profit": 767.8110416462786,
+            "intended_stop_loss": 783.6851839708105,
+            "planned_reward_distance": 7.9370711622659655,
+            "planned_risk_distance": 7.9370711622659655,
             "planned_reward_risk": 1.0,
             "take_profit": {
-              "price": 767.715475895063,
+              "price": 767.8110416462786,
               "reached": false,
               "timestamp": null,
               "hours": null
             },
             "stop": {
-              "price": 783.780749722026,
+              "price": 783.6851839708105,
               "reached": true,
               "timestamp": "2026-10-07T15:50:00Z",
               "hours": 0.75
@@ -6656,19 +6656,19 @@
             "label": "2:1 plan",
             "target_multiple": 1.0,
             "stop_multiple": 0.5,
-            "intended_take_profit": 759.6828389815815,
-            "intended_stop_loss": 783.780749722026,
-            "planned_reward_distance": 16.065273826962994,
-            "planned_risk_distance": 8.032636913481497,
+            "intended_take_profit": 759.8739704840126,
+            "intended_stop_loss": 783.6851839708105,
+            "planned_reward_distance": 15.874142324531931,
+            "planned_risk_distance": 7.9370711622659655,
             "planned_reward_risk": 2.0,
             "take_profit": {
-              "price": 759.6828389815815,
+              "price": 759.8739704840126,
               "reached": false,
               "timestamp": null,
               "hours": null
             },
             "stop": {
-              "price": 783.780749722026,
+              "price": 783.6851839708105,
               "reached": true,
               "timestamp": "2026-10-07T15:50:00Z",
               "hours": 0.75
@@ -8720,22 +8720,22 @@
         ],
         "historical_reference": {
           "name": "ATR-7d",
-          "value": 16.065273826963043,
+          "value": 15.874142324531947,
           "references": {
-            "hl_3d": 14.751614513374571,
-            "atr_3d": 14.751614513374571,
-            "hl_7d": 16.065273826963043,
-            "atr_7d": 16.065273826963043,
-            "hl_14d": 16.9759715482665,
-            "atr_14d": 16.9759715482665,
-            "hl_min": 14.751614513374571,
-            "hl_max": 16.9759715482665,
-            "atr_min": 14.751614513374571,
-            "atr_max": 16.9759715482665
+            "hl_3d": 13.602892439281694,
+            "atr_3d": 13.602892439281694,
+            "hl_7d": 15.874142324531947,
+            "atr_7d": 15.874142324531947,
+            "hl_14d": 17.141201302227767,
+            "atr_14d": 17.141201302227767,
+            "hl_min": 13.602892439281694,
+            "hl_max": 17.141201302227767,
+            "atr_min": 13.602892439281694,
+            "atr_max": 17.141201302227767
           },
-          "completed_daily_candles": 25,
-          "history_start": "2026-09-12T00:00:00+00:00",
-          "history_end": "2026-10-06T00:00:00+00:00"
+          "completed_daily_candles": 23,
+          "history_start": "2026-09-13T00:00:00+00:00",
+          "history_end": "2026-10-05T00:00:00+00:00"
         },
         "crossing_candles": [
           {
@@ -8751,12 +8751,19 @@
             "high": 778.8852486219316,
             "low": 770.9062418965158,
             "close": 774.1671902498732
+          },
+          {
+            "timestamp": "2026-10-08T12:25:00Z",
+            "open": 776.7801586959337,
+            "high": 780.4096977215384,
+            "low": 769.6014297392095,
+            "close": 780.4096977215384
           }
         ],
         "crossing_events": [
           {
             "label": "Typical target",
-            "price": 772.8036089809686,
+            "price": 772.9947404833997,
             "timestamp": "2026-10-08T11:45:00Z",
             "candle": {
               "timestamp": "2026-10-08T11:45:00Z",
@@ -8767,8 +8774,20 @@
             }
           },
           {
+            "label": "Extended target",
+            "price": 769.8199120184933,
+            "timestamp": "2026-10-08T12:25:00Z",
+            "candle": {
+              "timestamp": "2026-10-08T12:25:00Z",
+              "open": 776.7801586959337,
+              "high": 780.4096977215384,
+              "low": 769.6014297392095,
+              "close": 780.4096977215384
+            }
+          },
+          {
             "label": "Stop-loss",
-            "price": 783.780749722026,
+            "price": 783.6851839708105,
             "timestamp": "2026-10-07T15:50:00Z",
             "candle": {
               "timestamp": "2026-10-07T15:50:00Z",
@@ -10910,15 +10929,15 @@
             "atr_3d": 13.781989610108136,
             "hl_7d": 13.55350820159135,
             "atr_7d": 13.55350820159135,
-            "hl_14d": 14.425479964691183,
-            "atr_14d": 14.425479964691183,
+            "hl_14d": 14.433348588570968,
+            "atr_14d": 14.660151229421574,
             "hl_min": 13.55350820159135,
-            "hl_max": 14.425479964691183,
+            "hl_max": 14.433348588570968,
             "atr_min": 13.55350820159135,
-            "atr_max": 14.425479964691183
+            "atr_max": 14.660151229421574
           },
-          "completed_daily_candles": 48,
-          "history_start": "2026-09-12T00:00:00+00:00",
+          "completed_daily_candles": 44,
+          "history_start": "2026-09-13T00:00:00+00:00",
           "history_end": "2026-10-29T00:00:00+00:00"
         },
         "crossing_candles": [
@@ -13099,15 +13118,15 @@
             "atr_3d": 80.43935143233345,
             "hl_7d": 96.9292053063343,
             "atr_7d": 96.9292053063343,
-            "hl_14d": 103.41913280212286,
-            "atr_14d": 103.41913280212286,
+            "hl_14d": 98.0376252347335,
+            "atr_14d": 98.0376252347335,
             "hl_min": 80.43935143233345,
-            "hl_max": 103.41913280212286,
+            "hl_max": 98.0376252347335,
             "atr_min": 80.43935143233345,
-            "atr_max": 103.41913280212286
+            "atr_max": 98.0376252347335
           },
-          "completed_daily_candles": 16,
-          "history_start": "2026-09-12T00:00:00+00:00",
+          "completed_daily_candles": 14,
+          "history_start": "2026-09-13T00:00:00+00:00",
           "history_end": "2026-09-27T00:00:00+00:00"
         },
         "crossing_candles": [

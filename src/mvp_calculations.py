@@ -15,6 +15,7 @@ import pandas as pd
 
 
 LOOKBACKS = (3, 7, 14)
+UTC_DAY_SECONDS = 24 * 60 * 60
 
 
 def _finite(value: Any) -> float | None:
@@ -39,23 +40,45 @@ def _daily_bars(frame: pd.DataFrame) -> pd.DataFrame:
     rows["timestamp"] = pd.to_datetime(rows["timestamp"], utc=True, errors="coerce")
     for column in ("open", "high", "low", "close"):
         rows[column] = pd.to_numeric(rows[column], errors="coerce")
+    if "volume" in rows.columns:
+        rows["volume"] = pd.to_numeric(rows["volume"], errors="coerce")
     rows = rows.dropna(subset=["timestamp", "open", "high", "low", "close"])
     rows = rows[(rows[["open", "high", "low", "close"]] > 0).all(axis=1)]
     rows = rows.drop_duplicates("timestamp").sort_values("timestamp")
     if rows.empty:
-        return pd.DataFrame(columns=["open", "high", "low", "close", "range", "true_range"])
+        return pd.DataFrame(
+            columns=[
+                "open", "high", "low", "close", "volume", "candle_count",
+                "expected_candles", "coverage_complete", "range", "true_range",
+            ]
+        )
+
+    positive_deltas = rows["timestamp"].diff().dt.total_seconds().dropna()
+    positive_deltas = positive_deltas[positive_deltas > 0]
+    typical_interval_seconds = float(positive_deltas.median()) if not positive_deltas.empty else float(UTC_DAY_SECONDS)
+    expected_candles = max(1, int(round(UTC_DAY_SECONDS / typical_interval_seconds)))
+    rows["_source_timestamp"] = rows["timestamp"]
+    aggregation: dict[str, tuple[str, str]] = {
+        "open": ("open", "first"),
+        "high": ("high", "max"),
+        "low": ("low", "min"),
+        "close": ("close", "last"),
+        "candle_count": ("close", "count"),
+        "first_timestamp": ("_source_timestamp", "min"),
+        "last_timestamp": ("_source_timestamp", "max"),
+    }
+    if "volume" in rows.columns:
+        aggregation["volume"] = ("volume", "sum")
 
     daily = (
         rows.set_index("timestamp")
         .resample("1D", label="left", closed="left")
-        .agg(
-            open=("open", "first"),
-            high=("high", "max"),
-            low=("low", "min"),
-            close=("close", "last"),
-        )
+        .agg(**aggregation)
         .dropna(subset=["open", "high", "low", "close"])
     )
+    daily["expected_candles"] = expected_candles
+    daily["coverage_complete"] = daily["candle_count"] >= expected_candles
+    daily["volume_known"] = "volume" in rows.columns
     daily["range"] = daily["high"] - daily["low"]
     previous_close = daily["close"].shift(1)
     daily["true_range"] = pd.concat(
@@ -67,6 +90,47 @@ def _daily_bars(frame: pd.DataFrame) -> pd.DataFrame:
         axis=1,
     ).max(axis=1)
     return daily
+
+
+def _eligible_reference_sessions(completed_daily: pd.DataFrame) -> tuple[pd.DataFrame, list[dict[str, str]]]:
+    """Keep complete, active UTC sessions for historical references.
+
+    Empty CoinGecko intervals can form a complete flat day with zero volume.
+    Those sessions are not low-volatility observations. Positive-volume
+    sessions remain eligible even when their range is small or zero. Incomplete
+    sessions are excluded because their high and low do not cover a full UTC
+    day.
+    """
+
+    if completed_daily.empty:
+        return completed_daily.copy(), []
+
+    eligible_mask = pd.Series(True, index=completed_daily.index)
+    excluded: list[dict[str, str]] = []
+    for session, row in completed_daily.iterrows():
+        if not bool(row.get("coverage_complete", True)):
+            eligible_mask.loc[session] = False
+            excluded.append({"date": session.date().isoformat(), "reason": "incomplete UTC session"})
+            continue
+
+        volume_known = bool(row.get("volume_known", False))
+        volume = row.get("volume")
+        inactive = volume_known and pd.notna(volume) and float(row["range"]) == 0.0 and float(volume) <= 0.0
+        if inactive:
+            eligible_mask.loc[session] = False
+            excluded.append({"date": session.date().isoformat(), "reason": "zero-volume, zero-range session"})
+
+    eligible = completed_daily.loc[eligible_mask].copy()
+    previous_close = eligible["close"].shift(1)
+    eligible["true_range"] = pd.concat(
+        [
+            eligible["high"] - eligible["low"],
+            (eligible["high"] - previous_close).abs(),
+            (eligible["low"] - previous_close).abs(),
+        ],
+        axis=1,
+    ).max(axis=1)
+    return eligible, excluded
 
 
 def _reference_values(completed_daily: pd.DataFrame) -> dict[str, float | None]:
@@ -124,12 +188,13 @@ def analyze_daily_session(
     session_start = as_of_ts.floor("D")
     daily = _daily_bars(visible)
     completed = daily[daily.index < session_start].copy()
+    completed, excluded_sessions = _eligible_reference_sessions(completed)
     references = _reference_values(completed)
     if reference_days not in {3, 7}:
         raise ValueError("reference_days must be 3 or 7")
     standard = references.get(f"atr_{reference_days}d")
     if standard is None or standard <= 0:
-        raise ValueError("At least 14 completed daily candles are required")
+        raise ValueError("At least 14 complete active UTC sessions are required")
 
     current_rows = visible[visible["timestamp"] >= session_start]
     if current_rows.empty:
@@ -185,6 +250,12 @@ def analyze_daily_session(
         "completed_daily_candles": int(len(completed)),
         "history_start": completed.index.min().isoformat() if not completed.empty else None,
         "history_end": completed.index.max().isoformat() if not completed.empty else None,
+        "reference_session_policy": "Most recent complete active UTC sessions; zero-volume, zero-range sessions and incomplete sessions are omitted.",
+        "excluded_reference_sessions": excluded_sessions,
+        "reference_sessions": {
+            f"{days}d": [session.date().isoformat() for session in completed.tail(days).index]
+            for days in LOOKBACKS
+        },
     }
 
 

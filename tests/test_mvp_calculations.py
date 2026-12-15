@@ -81,3 +81,47 @@ def test_no_future_candle_lookahead() -> None:
 
     assert before["historical_atr_7d"] == after["historical_atr_7d"]
     assert before["projected_upper_boundary"] == after["projected_upper_boundary"]
+
+
+def test_inactive_and_incomplete_sessions_are_not_used_as_references() -> None:
+    rows = []
+    for day in range(17):
+        date = pd.Timestamp("2026-02-01", tz="UTC") + pd.Timedelta(days=day)
+        for candle in range(288):
+            timestamp = date + pd.Timedelta(minutes=candle * 5)
+            price = 100 + day + (10 if candle == 1 else 0)
+            rows.append(
+                {
+                    "timestamp": timestamp,
+                    "open": price,
+                    "high": price,
+                    "low": price,
+                    "close": price,
+                    "volume": 1,
+                }
+            )
+
+    inactive_date = pd.Timestamp("2026-02-15", tz="UTC")
+    flat_active_date = pd.Timestamp("2026-02-14", tz="UTC")
+    incomplete_date = pd.Timestamp("2026-02-16", tz="UTC")
+    for row in rows:
+        if row["timestamp"].floor("D") == flat_active_date:
+            row.update({"open": 114, "high": 114, "low": 114, "close": 114, "volume": 5})
+        if row["timestamp"].floor("D") == inactive_date:
+            row.update({"open": 115, "high": 115, "low": 115, "close": 115, "volume": 0})
+    rows = [row for row in rows if row["timestamp"].floor("D") != incomplete_date or row["timestamp"].minute < 10]
+    current = pd.Timestamp("2026-02-18", tz="UTC")
+    rows.extend(
+        [
+            {"timestamp": current, "open": 120, "high": 122, "low": 120, "close": 121, "volume": 1},
+            {"timestamp": current + pd.Timedelta(minutes=5), "open": 121, "high": 123, "low": 119, "close": 122, "volume": 1},
+        ]
+    )
+
+    result = analyze_daily_session(pd.DataFrame(rows), current_price=122, as_of="2026-02-18T00:10:00Z")
+
+    assert result["reference_sessions"]["3d"] == ["2026-02-13", "2026-02-14", "2026-02-17"]
+    excluded = {row["date"]: row["reason"] for row in result["excluded_reference_sessions"]}
+    assert "2026-02-14" not in excluded
+    assert excluded["2026-02-15"] == "zero-volume, zero-range session"
+    assert excluded["2026-02-16"] == "incomplete UTC session"

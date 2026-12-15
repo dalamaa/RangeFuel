@@ -32,7 +32,7 @@ The directional target distance is measured from the intended entry. It is diffe
 4. Review directional target distances and the Typical target / Extended target references.
 5. Optionally enter a price and stop-loss to compare the planned reward-to-risk ratio with the reward available at a typical target.
 
-The live dashboard uses actual CoinGecko 5-minute token candles grouped into UTC daily sessions. Current price data remains separate from the historical reference.
+The live dashboard uses actual CoinGecko 5-minute token candles grouped into UTC daily sessions. Current price data remains separate from the historical reference. The 3-day and 7-day references use the most recent complete active UTC sessions; zero-volume flat sessions and incomplete sessions are skipped without removing genuine low-volatility sessions or price spikes.
 
 ## One tool. Multiple ways to trade smarter.
 

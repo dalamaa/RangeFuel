@@ -147,7 +147,7 @@
     $("#consumption").textContent = percentageValue(Math.max(0, consumption));
     $("#fuel-status").textContent = status.label + " · " + percentageValue(remainingFuel) + "% left";
     $("#fuel-status").title = status.copy;
-    $("#gauge-summary").textContent = "Compared with the " + data.reference_days + "-day average";
+    $("#gauge-summary").textContent = "Compared with the " + data.reference_days + " active-session average";
     $("#fuel-remaining").textContent = percentageValue(remainingFuel) + "%";
     $("#session-high").textContent = price(analysis.session_high);
     $("#session-low").textContent = price(analysis.session_low);
