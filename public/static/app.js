@@ -659,6 +659,7 @@
     state.demoId = scenarioId;
     state.demoIndex = state.demoScenarios.findIndex((item) => item.id === scenarioId);
     state.mode = "demo";
+    state.needleVisualAngles = { buy: null, sell: null };
     setDirection(requested.direction);
     renderDemoTabs();
     $("#demo-section").hidden = false;
