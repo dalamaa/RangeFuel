@@ -648,6 +648,7 @@ def build_demo_dashboard(scenario_id: str, reveal: bool = False) -> dict[str, An
                 "fuel_remaining_pct": max(0.0, 100.0 - float(analysis["range_consumption_pct"])),
                 "typical_move": float(analysis["historical_atr"]),
                 "observed_range": float(analysis["observed_range"]),
+                "directional_fuel": analysis["directional_fuel"],
                 "typical_target_price": typical_target["target_price"] if typical_target else None,
                 "typical_target_distance": typical_target["directional_distance"] if typical_target else None,
                 "typical_target_ahead": typical_target["target_ahead"] if typical_target else False,

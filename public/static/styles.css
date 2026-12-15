@@ -323,6 +323,23 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
 .demo-facts div, .demo-outcome-grid div { border-top: 1px solid var(--rule); padding-top: 9px; }
 .demo-facts span, .demo-outcome-grid span { color: var(--dim); display: block; font-size: 10px; margin-bottom: 4px; }
 .demo-facts strong, .demo-outcome-grid strong { font-family: var(--mono); font-size: 13px; font-weight: 500; }
+.demo-directional-fuel { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 13px; }
+.demo-directional-gauge-card { --gauge-color: var(--fuel-green); background: rgba(8, 12, 10, .3); border: 1px solid var(--rule); min-width: 0; padding: 10px; }
+.demo-directional-gauge-card.is-sell { --direction-color: var(--fuel-red); }
+.demo-directional-gauge-card.is-buy > .demo-directional-gauge-head strong { color: var(--fuel-green); }
+.demo-directional-gauge-card.is-sell > .demo-directional-gauge-head strong { color: var(--fuel-red); }
+.demo-directional-gauge-head { align-items: baseline; display: flex; gap: 5px; justify-content: space-between; }
+.demo-directional-gauge-head strong { font-size: 10px; }
+.demo-directional-gauge-head span { color: var(--gauge-color); font-family: var(--mono); font-size: 8px; text-align: right; }
+.demo-directional-gauge-visual { margin: 1px auto 0; max-width: 230px; }
+.demo-directional-gauge-visual .gauge-center-mark { margin-top: calc(-15.3846% + 5px); }
+.demo-directional-gauge-visual .fuel-pump-icon { height: 27px; width: 27px; }
+.demo-directional-gauge-reading { align-items: center; display: flex; flex-direction: column; margin-top: 1px; text-align: center; }
+.demo-directional-gauge-reading strong { color: var(--gauge-color); font-family: var(--mono); font-size: 23px; font-weight: 500; letter-spacing: -.06em; line-height: 1; }
+.demo-directional-gauge-reading > span { color: var(--ink); font-family: var(--mono); font-size: 9px; margin-top: 5px; }
+.demo-directional-gauge-reading small { color: var(--dim); font-size: 8px; margin-top: 3px; }
+.demo-directional-gauge-card > p { color: var(--gauge-color); font-size: 9px; line-height: 1.4; margin: 8px 0 0; min-height: 25px; text-align: center; }
+.demo-directional-note { color: var(--dim); font-size: 9px; line-height: 1.5; margin: 9px 0 0; }
 .demo-distance-note { color: var(--dim); font-size: 9px; line-height: 1.5; margin: 11px 0 0; }
 .demo-plan-note { color: var(--dim); font-size: 10px; line-height: 1.5; margin: 11px 0 0; }
 .demo-plan-options { border-top: 1px solid var(--rule); margin-top: 11px; padding-top: 9px; }
@@ -393,6 +410,7 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
 }
 .gauge-panel { --gauge-color: var(--fuel-green); padding: 22px 24px 18px; }
 .instrument-head, .targets-title-row { align-items: start; display: flex; justify-content: space-between; }
+.gauge-intro { color: var(--muted); font-size: 11px; line-height: 1.45; margin: 5px 0 0; }
 .gauge-reference {
   border: 1px solid var(--rule-strong);
   color: var(--muted);
@@ -400,7 +418,19 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
   font-size: 10px;
   padding: 6px 8px;
 }
+.overall-range-summary { border-bottom: 1px solid var(--rule); border-top: 1px solid var(--rule); display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 18px 0 12px; padding: 11px 0; }
+.overall-range-summary div { min-width: 0; }
+.overall-range-summary span { color: var(--dim); display: block; font-size: 9px; margin-bottom: 4px; }
+.overall-range-summary strong { color: var(--ink); font-family: var(--mono); font-size: 12px; font-weight: 500; }
+.directional-gauge-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.directional-gauge-card { --gauge-color: var(--fuel-green); background: rgba(8, 12, 10, .28); border: 1px solid var(--rule); min-width: 0; padding: 12px 12px 11px; }
+.directional-gauge-card.is-sell { --direction-color: var(--fuel-red); }
+.directional-gauge-title { color: var(--fuel-green); font-size: 13px; margin: 0; }
+.directional-gauge-card.is-sell .directional-gauge-title { color: var(--fuel-red); }
+.directional-gauge-head { align-items: baseline; display: flex; gap: 7px; justify-content: space-between; }
+.directional-gauge-head > span { color: var(--gauge-color); font-family: var(--mono); font-size: 9px; text-align: right; }
 .gauge-wrap { margin: 4px auto 0; max-width: 540px; }
+.directional-gauge-wrap { margin-top: 3px; max-width: 290px; }
 .fuel-gauge { display: block; height: auto; overflow: visible; width: 100%; }
 .gauge-track, .gauge-segment {
   fill: none;
@@ -427,6 +457,16 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
 /* Compensate for the SVG's reserved space below the needle pivot while keeping a 14px gap at every width. */
 .gauge-center-mark { align-items: center; display: flex; justify-content: center; margin: calc(-15.3846% + 14px) 0 4px; }
 .fuel-pump-icon { color: var(--gauge-color); fill: none; height: 46px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; width: 46px; }
+.directional-gauge-card .gauge-center-mark { margin-top: calc(-15.3846% + 8px); }
+.directional-gauge-card .fuel-pump-icon { height: 32px; width: 32px; }
+.directional-reading { align-items: center; display: flex; flex-direction: column; text-align: center; }
+.directional-reading strong { color: var(--gauge-color); font-family: var(--mono); font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 500; letter-spacing: -.06em; line-height: .9; white-space: nowrap; }
+.directional-reading small { font-size: .34em; letter-spacing: -.08em; margin-left: 4px; }
+.directional-reading > span { color: var(--muted); font-size: 10px; margin-top: 7px; }
+.directional-gauge-metrics { border-top: 1px solid var(--rule); display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 11px; padding-top: 10px; }
+.directional-gauge-metrics span { color: var(--dim); display: block; font-size: 9px; line-height: 1.3; }
+.directional-gauge-metrics strong { color: var(--ink); display: block; font-family: var(--mono); font-size: 11px; font-weight: 500; margin-top: 4px; }
+.directional-gauge-status { color: var(--gauge-color); font-size: 9px; line-height: 1.45; margin: 9px 0 0; min-height: 26px; }
 .gauge-reading {
   align-items: center;
   display: flex;
@@ -681,6 +721,12 @@ input::placeholder { color: #627369; }
   .live-analysis-section .dashboard-section { padding-top: 20px; }
   .gauge-panel, .targets-panel { padding-left: 18px; padding-right: 18px; }
   .gauge-panel { min-height: 0; }
+  .instrument-head { gap: 10px; }
+  .gauge-reference { font-size: 9px; white-space: nowrap; }
+  .directional-gauge-grid, .demo-directional-fuel { grid-template-columns: 1fr; }
+  .directional-gauge-card { padding: 14px; }
+  .directional-gauge-wrap { max-width: 340px; }
+  .demo-directional-gauge-visual { max-width: 280px; }
   .gauge-reading strong { font-size: clamp(3rem, 15vw, 4.2rem); }
   .gauge-meta { align-items: start; flex-direction: column; gap: 3px; }
   .gauge-meta span:last-child { text-align: left; }

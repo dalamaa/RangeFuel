@@ -10,7 +10,7 @@ RangeFuel is useful whether the session has just opened or a large portion of th
 
 ![RangeFuel dashboard showing the fuel gauge and directional profit targets](docs/assets/rangefuel-dashboard.png)
 
-The dashboard shows the selected Solana asset, today's UTC move, the percentage of a typical daily move already covered, and Buy/Sell target references measured from the current or planned entry.
+The dashboard shows the selected Solana asset, today's UTC move, overall market fuel used, and two directional gauges for the Buy and Sell distance to RangeFuel's suggested TP. The target references are measured from the current or planned entry.
 
 ## The problem: you can get the direction right and still lose money
 
@@ -18,21 +18,21 @@ Many trading signals identify when to enter without accounting for how far the m
 
 ### A simple example
 
-Illustrative Buy example: your strategy gives a valid Buy signal and your stop-loss is 60 points away. You therefore need a 60-point profit target for a 1:1 reward-to-risk ratio. But what if the typical directional target is only 20 points away?
+Example Buy trade: your strategy gives a valid Buy signal and your stop-loss is 60 points away. You therefore need a 60-point profit target for a 1:1 reward-to-risk ratio. But what if RangeFuel's suggested TP is only 20 points away?
 
-Your intended target is 60 points away, but the typical target is only 20 points away. At that typical target, the available reward-to-risk ratio is 20 ÷ 60 = **0.33:1**. The market could move 35 points in your favour, reverse and eventually hit the stop-loss.
+Your intended target is 60 points away, but RangeFuel's suggested TP is only 20 points away. At that target, the available reward-to-risk ratio is 20 ÷ 60 = **0.33:1**. The market could move 35 points in your favour, reverse and eventually hit the stop-loss.
 
 The directional target distance is measured from the intended entry. It is different from remaining daily range allowance, which is only a range-size reference. Neither is a guaranteed price limit. This example is illustrative, not a record of an executed trade.
 
 ## How RangeFuel helps
 
 1. Select an asset.
-2. See how much of today's typical move has been covered.
+2. See how much of today's typical move has been covered and how much Buy or Sell fuel remains.
 3. Choose Buy or Sell.
-4. Review directional target distances and the Typical target / Extended target references.
+4. Review the directional target distance and the Typical target / Extended target references.
 5. Optionally enter a price and stop-loss to compare the planned reward-to-risk ratio with the reward available at a typical target.
 
-The live dashboard uses actual CoinGecko 5-minute token candles grouped into UTC daily sessions. Current price data remains separate from the historical reference. The 3-day and 7-day references use the most recent complete active UTC sessions; zero-volume flat sessions and incomplete sessions are skipped without removing genuine low-volatility sessions or price spikes.
+The live dashboard uses actual CoinGecko 5-minute token candles grouped into UTC daily sessions. Current price data remains separate from the historical reference. Buy fuel is the distance from the current price to today's low plus the selected typical move; Sell fuel is the distance from the current price to today's high minus that move. A retracement can replenish directional fuel without a new daily high or low. The 3-day and 7-day references use the most recent complete active UTC sessions; zero-volume flat sessions and incomplete sessions are skipped without removing genuine low-volatility sessions or price spikes.
 
 ## One tool. Multiple ways to trade smarter.
 
@@ -49,7 +49,7 @@ RangeFuel is designed for set-and-forget traders, intraday traders, rule-based t
 
 ## What makes RangeFuel different
 
-- Remaining-range intelligence rather than a directional trading signal.
+- Separate Buy and Sell fuel gauges based on the same directional target geometry.
 - A planning layer that complements the trader's existing strategy.
 - Directional target distance and reward-to-risk references instead of only a range number.
 - An interactive historical replay where the visitor assesses the plan before revealing the outcome.
@@ -86,6 +86,8 @@ Our historical research found **5,364 directional observation rows** and **4,890
 
 These are historical target-reachability results, not trading win rates or profitability. The continuation/reversal labels are session-open directional proxies, not trading signals. Trigger rows overlap and share future price paths. Matched controls use asset, cached period, direction, elapsed-session bucket, recent-volatility bucket and target location where enough controls exist; target distance in ATR units was not continuously matched, so closer eligible targets may mechanically be easier to reach.
 
+The validation outputs above used a 95% daily coverage rule but did not apply the live dashboard's later zero-volume, zero-range active-session exclusion. They remain reachability evidence for the cached periods and should not be presented as a validation of that newer active-session filtering methodology.
+
 The fine-resolution configuration search used the non-overlapping `prior_90d` period for selection and `recent_90d` for confirmation. The later direction-agnostic correction reused both existing cached periods to correct the evaluation definition; it was not a new untouched holdout for a newly optimized configuration.
 
 Read the supporting material:
@@ -102,7 +104,7 @@ Read the supporting material:
 
 CoinGecko is central to RangeFuel. The server loads the Analyst API key with `python-dotenv`, requests onchain Solana market data, performs the calculations server-side and sends only the values needed by the browser. The API key is never included in frontend code or repository files.
 
-CoinGecko powers RangeFuel's entire market analysis engine: current prices, historical candles, target references, research and historical replays.
+CoinGecko powers RangeFuel's entire market analysis engine, helping traders make better-informed decisions across Solana's tokenized financial markets.
 
 | Endpoint | Retrieved data | RangeFuel use | User benefit |
 | --- | --- | --- | --- |
@@ -138,8 +140,10 @@ RangeFuel's formulas distinguish the observed range, remaining range allowance a
 - Projected lower reference = observed high − historical average range.
 - Buy target distance = projected upper reference − current price or planned entry.
 - Sell target distance = current price or planned entry − projected lower reference.
+- Buy fuel remaining = max(0, Buy target distance) ÷ selected typical move × 100.
+- Sell fuel remaining = max(0, Sell target distance) ÷ selected typical move × 100.
 
-Historical ranges are planning references, not price limits, predictions or trading signals. OHLCV candles do not establish intrabar order. Events overlap, market regimes change, liquidity and slippage vary, and the study covers only two assets and selected cached periods. The research measures reachability of a defined reference, not whether a trader could execute profitably.
+Historical ranges are planning references, not price limits, predictions or trading signals. Directional fuel is target distance, not an independent reserve of volatility; it can replenish during a retracement. OHLCV candles do not establish intrabar order. Events overlap, market regimes change, liquidity and slippage vary, and the study covers only two assets and selected cached periods. The research measures reachability of a defined reference, not whether a trader could execute profitably.
 
 The [methodology page](https://rangefuel.vercel.app/methodology) contains the endpoint details, ATR terminology, period definitions, matched-baseline construction and uncertainty notes.
 

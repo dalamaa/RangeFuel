@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='information-architecture-20261215') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='directional-fuel-20261215') }}">
 </head>
 <body data-page="how-it-works">
   <div class="page-shell how-works-page">
@@ -16,7 +16,7 @@
     <main>
       <section class="hero-grid how-works-hero">
         <div class="hero-copy"><p class="eyebrow">How RangeFuel works</p><h1>Make room for a<br><span class="visually-hidden"> </span><em>realistic target.</em></h1></div>
-        <div class="hero-lede"><p>RangeFuel complements the strategy you already use. It compares today's move with the asset's typical daily movement, then shows how much directional distance remains from the entry you are considering.</p><div class="how-works-actions"><a class="hero-action hero-action-primary" href="/app">Use RangeFuel Now <span aria-hidden="true">→</span></a><a class="hero-action hero-action-secondary" href="/demo">Explore the Demo <span aria-hidden="true">→</span></a></div></div>
+        <div class="hero-lede"><p>RangeFuel complements the strategy you already use. It compares today's move with the asset's typical daily movement, then shows how much directional fuel remains from the entry you are considering in both Buy and Sell directions.</p><div class="how-works-actions"><a class="hero-action hero-action-primary" href="/app">Use RangeFuel Now <span aria-hidden="true">→</span></a><a class="hero-action hero-action-secondary" href="/demo">Explore the Demo <span aria-hidden="true">→</span></a></div></div>
       </section>
 
       <section class="landing-context how-problem" id="trade-context" aria-labelledby="trade-context-title">
@@ -34,7 +34,7 @@
           </article>
           <article class="landing-context-card">
             <h3>What RangeFuel adds</h3>
-            <p>The market could move 35 points in your favour, reverse and eventually hit the stop-loss. You can keep the plan, move the target closer, take partial profits, use a trailing stop or skip the trade.</p>
+            <p>The Buy and Sell gauges show the distance to each historical target reference. The market could move 35 points in your favour, reverse and eventually hit the stop-loss. You can keep the plan, move the target closer, take partial profits, use a trailing stop or skip the trade.</p>
             <p class="context-note">RangeFuel provides context for your decision; it does not generate an entry signal or automate the trade.</p>
           </article>
         </div>
@@ -52,16 +52,16 @@
 
       <section class="range-section how-calculations" aria-labelledby="calculation-title">
         <div class="section-heading"><div><p class="eyebrow">The calculation</p><h2 id="calculation-title">A simple range comparison.</h2></div><p class="section-aside">Plain-language view of the planning references</p></div>
-        <p class="how-calculation-intro">RangeFuel uses completed daily history to estimate a typical move. It then compares today's high and low with that reference and measures the projected upper or lower target from the price you are considering.</p>
+        <p class="how-calculation-intro">RangeFuel uses completed daily history to estimate a typical move. Buy uses today's low as its reference and Sell uses today's high. The gauges then show how much distance remains from the price you are considering.</p>
         <div class="methodology-grid">
           <div class="formula-block"><span>Today's move so far</span><code>today's high − today's low</code><p>How much price has moved in the current UTC session.</p></div>
           <div class="formula-block"><span>Room left</span><code>typical daily move − today's move</code><p>A size reference, not a directional forecast.</p></div>
-          <div class="formula-block"><span>Buy reference</span><code>today's low + typical daily move</code><p>The projected upper boundary used for Buy target distances.</p></div>
-          <div class="formula-block"><span>Sell reference</span><code>today's high − typical daily move</code><p>The projected lower boundary used for Sell target distances.</p></div>
-          <div class="formula-block"><span>Buy target distance</span><code>projected upper − entry</code><p>How far the projected Buy target is from your entry.</p></div>
-          <div class="formula-block"><span>Sell target distance</span><code>entry − projected lower</code><p>How far the projected Sell target is from your entry.</p></div>
+          <div class="formula-block"><span>Buy reference</span><code>today's low + typical daily move</code><p>The projected Buy target; a new daily low can move it lower.</p></div>
+          <div class="formula-block"><span>Sell reference</span><code>today's high − typical daily move</code><p>The projected Sell target; a new daily high can move it higher.</p></div>
+          <div class="formula-block"><span>Buy fuel remaining</span><code>Buy reference − current price</code><p>The distance still available to the Buy target reference.</p></div>
+          <div class="formula-block"><span>Sell fuel remaining</span><code>current price − Sell reference</code><p>The distance still available to the Sell target reference.</p></div>
         </div>
-        <p class="range-footnote">The upper and lower boundaries are historical planning references, not guaranteed limits. A negative room allowance means today's range has already exceeded the typical reference; it does not guarantee a reversal.</p>
+        <p class="range-footnote">Directional fuel is distance to a historical volatility-based target, not a prediction or an independent reserve of volatility. It can replenish during a retracement without a new daily high or low. The upper and lower boundaries are planning references, not guaranteed limits.</p>
       </section>
 
       <section class="secondary-section how-evidence" id="evidence" aria-labelledby="evidence-title">

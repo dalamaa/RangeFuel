@@ -30,34 +30,48 @@
     <h2 class="visually-hidden" id="dashboard-title">Today's fuel and profit targets</h2>
     <div class="dashboard-grid">
       <section class="gauge-panel" aria-labelledby="gauge-title">
-        <div class="instrument-head"><h3 id="gauge-title">Moved so far today</h3></div>
-        <div class="gauge-wrap">
-          <svg class="fuel-gauge" viewBox="0 0 520 320" role="img" aria-labelledby="gauge-title gauge-desc" id="fuel-gauge-svg">
-            <desc id="gauge-desc">Automotive-style semicircular gauge showing the percentage of the typical daily move already covered.</desc>
-            <path class="gauge-track" d="M60 240 A200 200 0 0 1 460 240" pathLength="120"></path>
-            <path class="gauge-segment segment-green" d="M60 240 A200 200 0 0 1 208.2 46.6" pathLength="50"></path>
-            <path class="gauge-segment segment-lime" d="M208.2 46.6 A200 200 0 0 1 360 66.8" pathLength="30"></path>
-            <path class="gauge-segment segment-gold" d="M360 66.8 A200 200 0 0 1 401.4 98.6" pathLength="10"></path>
-            <path class="gauge-segment segment-orange" d="M401.4 98.6 A200 200 0 0 1 433.2 140" pathLength="10"></path>
-            <path class="gauge-segment segment-red" d="M433.2 140 A200 200 0 0 1 450 178.2" pathLength="10"></path>
-            <path class="gauge-segment segment-dark-red" d="M450 178.2 A200 200 0 0 1 460 240" pathLength="10"></path>
-            <g class="gauge-ticks" aria-hidden="true">
-              <line x1="60" y1="240" x2="47" y2="240"></line><line x1="208.2" y1="46.6" x2="198" y2="36"></line><line x1="360" y1="66.8" x2="367" y2="55"></line><line x1="433.2" y1="140" x2="446" y2="135"></line><line x1="460" y1="240" x2="473" y2="240"></line>
-              <text x="46" y="276">0</text><text x="187" y="28">50</text><text x="353" y="34">80</text><text x="457" y="126">100</text><text x="480" y="276">120+</text>
-            </g>
-            <g class="gauge-needle" id="gauge-needle" aria-hidden="true" style="transform: rotate(-90deg)">
-              <path class="needle-shadow" d="M260 240 L260 54"></path><path class="needle-stem" d="M260 240 L260 54"></path><circle class="needle-cap" cx="260" cy="240" r="12"></circle><circle class="needle-center" cx="260" cy="240" r="5"></circle>
-            </g>
-          </svg>
-          <div class="gauge-center-mark" aria-hidden="true">
-            <svg class="fuel-pump-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-              <path d="M3 22h12" /><path d="M4 9h10" /><path d="M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18" /><path d="M14 6h1a2 2 0 0 1 2 2v4" /><path d="m17 5 2 2v11a2 2 0 0 1-2 2h-1" /><path d="M8 6h3" />
-            </svg>
-          </div>
-          <div class="gauge-reading" aria-live="polite"><strong><span id="consumption">—</span><small>%</small></strong><span class="gauge-unit">of a typical day's move</span><span id="fuel-status">Loading range status…</span></div>
+        <div class="instrument-head"><div><h3 id="gauge-title">Directional fuel</h3><p class="gauge-intro">Room to RangeFuel's suggested TP from the current price.</p></div><span class="gauge-reference" id="gauge-summary">Based on the last 7 trading days</span></div>
+        <div class="overall-range-summary" aria-label="Overall daily range context">
+          <div><span>Market fuel used</span><strong id="overall-consumption">—</strong></div>
+          <div><span>Today's move</span><strong id="overall-observed-range">—</strong></div>
+          <div><span>Typical daily range</span><strong id="overall-typical-range">—</strong></div>
         </div>
-        <p class="gauge-disclaimer">Based on historical ranges. Not a prediction or trading signal.</p>
-        <div class="gauge-meta"><span>Fuel remaining <strong id="fuel-remaining">—</strong></span><span id="gauge-summary">Based on the last 7 trading days</span></div>
+        <div class="directional-gauge-grid">
+          <article class="directional-gauge-card is-buy" id="buy-fuel-card" data-direction="buy" aria-labelledby="buy-fuel-title">
+            <div class="directional-gauge-head"><h4 class="directional-gauge-title" id="buy-fuel-title">Buy fuel remaining</h4><span id="buy-fuel-status">Loading…</span></div>
+            <div class="gauge-wrap directional-gauge-wrap">
+              <svg class="fuel-gauge" viewBox="0 0 520 320" role="img" aria-labelledby="buy-fuel-title buy-fuel-desc" id="buy-fuel-gauge-svg">
+                <desc id="buy-fuel-desc">Automotive-style semicircular gauge showing the percentage of the historical Buy target distance still remaining.</desc>
+                <path class="gauge-track" d="M60 240 A200 200 0 0 1 460 240" pathLength="120"></path>
+                <path class="gauge-segment segment-green" d="M60 240 A200 200 0 0 1 208.2 46.6" pathLength="50"></path><path class="gauge-segment segment-lime" d="M208.2 46.6 A200 200 0 0 1 360 66.8" pathLength="30"></path><path class="gauge-segment segment-gold" d="M360 66.8 A200 200 0 0 1 401.4 98.6" pathLength="10"></path><path class="gauge-segment segment-orange" d="M401.4 98.6 A200 200 0 0 1 433.2 140" pathLength="10"></path><path class="gauge-segment segment-red" d="M433.2 140 A200 200 0 0 1 450 178.2" pathLength="10"></path><path class="gauge-segment segment-dark-red" d="M450 178.2 A200 200 0 0 1 460 240" pathLength="10"></path>
+                <g class="gauge-ticks" aria-hidden="true"><line x1="60" y1="240" x2="47" y2="240"></line><line x1="208.2" y1="46.6" x2="198" y2="36"></line><line x1="360" y1="66.8" x2="367" y2="55"></line><line x1="433.2" y1="140" x2="446" y2="135"></line><line x1="460" y1="240" x2="473" y2="240"></line><text x="46" y="276">0</text><text x="187" y="28">50</text><text x="353" y="34">80</text><text x="457" y="126">100</text><text x="480" y="276">120+</text></g>
+                <g class="gauge-needle" id="buy-gauge-needle" aria-hidden="true" style="transform: rotate(-90deg)"><path class="needle-shadow" d="M260 240 L260 54"></path><path class="needle-stem" d="M260 240 L260 54"></path><circle class="needle-cap" cx="260" cy="240" r="12"></circle><circle class="needle-center" cx="260" cy="240" r="5"></circle></g>
+              </svg>
+              <div class="gauge-center-mark" aria-hidden="true"><svg class="fuel-pump-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 22h12" /><path d="M4 9h10" /><path d="M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18" /><path d="M14 6h1a2 2 0 0 1 2 2v4" /><path d="m17 5 2 2v11a2 2 0 0 1-2 2h-1" /><path d="M8 6h3" /></svg></div>
+              <div class="directional-reading" aria-live="polite"><strong><span id="buy-fuel-remaining">—</span><small>%</small></strong><span>fuel remaining</span></div>
+            </div>
+            <div class="directional-gauge-metrics"><div><span>Distance to suggested TP</span><strong id="buy-fuel-distance">—</strong></div><div><span>Suggested TP</span><strong id="buy-fuel-target">—</strong></div></div>
+            <p class="directional-gauge-status" id="buy-fuel-copy">—</p>
+          </article>
+          <article class="directional-gauge-card is-sell" id="sell-fuel-card" data-direction="sell" aria-labelledby="sell-fuel-title">
+            <div class="directional-gauge-head"><h4 class="directional-gauge-title" id="sell-fuel-title">Sell fuel remaining</h4><span id="sell-fuel-status">Loading…</span></div>
+            <div class="gauge-wrap directional-gauge-wrap">
+              <svg class="fuel-gauge" viewBox="0 0 520 320" role="img" aria-labelledby="sell-fuel-title sell-fuel-desc" id="sell-fuel-gauge-svg">
+                <desc id="sell-fuel-desc">Automotive-style semicircular gauge showing the percentage of the historical Sell target distance still remaining.</desc>
+                <path class="gauge-track" d="M60 240 A200 200 0 0 1 460 240" pathLength="120"></path>
+                <path class="gauge-segment segment-green" d="M60 240 A200 200 0 0 1 208.2 46.6" pathLength="50"></path><path class="gauge-segment segment-lime" d="M208.2 46.6 A200 200 0 0 1 360 66.8" pathLength="30"></path><path class="gauge-segment segment-gold" d="M360 66.8 A200 200 0 0 1 401.4 98.6" pathLength="10"></path><path class="gauge-segment segment-orange" d="M401.4 98.6 A200 200 0 0 1 433.2 140" pathLength="10"></path><path class="gauge-segment segment-red" d="M433.2 140 A200 200 0 0 1 450 178.2" pathLength="10"></path><path class="gauge-segment segment-dark-red" d="M450 178.2 A200 200 0 0 1 460 240" pathLength="10"></path>
+                <g class="gauge-ticks" aria-hidden="true"><line x1="60" y1="240" x2="47" y2="240"></line><line x1="208.2" y1="46.6" x2="198" y2="36"></line><line x1="360" y1="66.8" x2="367" y2="55"></line><line x1="433.2" y1="140" x2="446" y2="135"></line><line x1="460" y1="240" x2="473" y2="240"></line><text x="46" y="276">0</text><text x="187" y="28">50</text><text x="353" y="34">80</text><text x="457" y="126">100</text><text x="480" y="276">120+</text></g>
+                <g class="gauge-needle" id="sell-gauge-needle" aria-hidden="true" style="transform: rotate(-90deg)"><path class="needle-shadow" d="M260 240 L260 54"></path><path class="needle-stem" d="M260 240 L260 54"></path><circle class="needle-cap" cx="260" cy="240" r="12"></circle><circle class="needle-center" cx="260" cy="240" r="5"></circle></g>
+              </svg>
+              <div class="gauge-center-mark" aria-hidden="true"><svg class="fuel-pump-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 22h12" /><path d="M4 9h10" /><path d="M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18" /><path d="M14 6h1a2 2 0 0 1 2 2v4" /><path d="m17 5 2 2v11a2 2 0 0 1-2 2h-1" /><path d="M8 6h3" /></svg></div>
+              <div class="directional-reading" aria-live="polite"><strong><span id="sell-fuel-remaining">—</span><small>%</small></strong><span>fuel remaining</span></div>
+            </div>
+            <div class="directional-gauge-metrics"><div><span>Distance to suggested TP</span><strong id="sell-fuel-distance">—</strong></div><div><span>Suggested TP</span><strong id="sell-fuel-target">—</strong></div></div>
+            <p class="directional-gauge-status" id="sell-fuel-copy">—</p>
+          </article>
+        </div>
+        <p class="gauge-disclaimer">Directional fuel is the distance to a historical volatility-based target reference, not a prediction or independent reserve.</p>
+        <div class="gauge-meta"><span>Market fuel remaining <strong id="fuel-remaining">—</strong></span><span id="gauge-summary-secondary">Based on the last 7 trading days</span></div>
         <p class="source-label" id="source-label">Live price and historical candles: CoinGecko Onchain API.</p>
         <details class="detail-disclosure range-breakdown">
           <summary>View calculation breakdown <span>+</span></summary>

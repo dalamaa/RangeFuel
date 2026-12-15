@@ -223,6 +223,23 @@ def analyze_daily_session(
     long_distance = projected_upper - price
     short_distance = price - projected_lower
 
+    directional_fuel = {
+        "buy": {
+            "target_price": projected_upper,
+            "target_distance": long_distance,
+            "remaining_distance": max(0.0, long_distance),
+            "fuel_remaining_pct": max(0.0, long_distance / standard * 100.0),
+            "target_reached": bool(long_distance <= 0),
+        },
+        "sell": {
+            "target_price": projected_lower,
+            "target_distance": short_distance,
+            "remaining_distance": max(0.0, short_distance),
+            "fuel_remaining_pct": max(0.0, short_distance / standard * 100.0),
+            "target_reached": bool(short_distance <= 0),
+        },
+    }
+
     references["hl_min"] = references.get("hl_min")
     references["hl_max"] = references.get("hl_max")
     references["atr_min"] = references.get("atr_min")
@@ -246,6 +263,7 @@ def analyze_daily_session(
         "projected_lower_boundary": projected_lower,
         "long_target_distance": long_distance,
         "short_target_distance": short_distance,
+        "directional_fuel": directional_fuel,
         "references": references,
         "completed_daily_candles": int(len(completed)),
         "history_start": completed.index.min().isoformat() if not completed.empty else None,

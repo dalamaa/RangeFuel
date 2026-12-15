@@ -27,6 +27,35 @@
       <section class="demo-card demo-rangefuel-card" aria-labelledby="demo-rangefuel-title">
         <div class="demo-card-head"><h4 id="demo-rangefuel-title">RangeFuel at the time</h4><span>What the plan could have shown then</span></div>
         <p class="demo-contrast" id="demo-distance-contrast">—</p>
+        <div class="demo-directional-fuel" aria-label="Directional fuel at the historical decision point">
+          <article class="demo-directional-gauge-card is-buy" id="demo-buy-fuel-card" data-direction="buy">
+            <div class="demo-directional-gauge-head"><strong>Buy fuel remaining</strong><span id="demo-buy-fuel-status">—</span></div>
+            <div class="demo-directional-gauge-visual">
+              <svg class="fuel-gauge" viewBox="0 0 520 320" role="img" aria-label="Buy directional fuel" id="demo-buy-fuel-gauge-svg">
+                <path class="gauge-track" d="M60 240 A200 200 0 0 1 460 240" pathLength="120"></path><path class="gauge-segment segment-green" d="M60 240 A200 200 0 0 1 208.2 46.6" pathLength="50"></path><path class="gauge-segment segment-lime" d="M208.2 46.6 A200 200 0 0 1 360 66.8" pathLength="30"></path><path class="gauge-segment segment-gold" d="M360 66.8 A200 200 0 0 1 401.4 98.6" pathLength="10"></path><path class="gauge-segment segment-orange" d="M401.4 98.6 A200 200 0 0 1 433.2 140" pathLength="10"></path><path class="gauge-segment segment-red" d="M433.2 140 A200 200 0 0 1 450 178.2" pathLength="10"></path><path class="gauge-segment segment-dark-red" d="M450 178.2 A200 200 0 0 1 460 240" pathLength="10"></path>
+                <g class="gauge-ticks" aria-hidden="true"><line x1="60" y1="240" x2="47" y2="240"></line><line x1="208.2" y1="46.6" x2="198" y2="36"></line><line x1="360" y1="66.8" x2="367" y2="55"></line><line x1="433.2" y1="140" x2="446" y2="135"></line><line x1="460" y1="240" x2="473" y2="240"></line><text x="46" y="276">0</text><text x="187" y="28">50</text><text x="353" y="34">80</text><text x="457" y="126">100</text><text x="480" y="276">120+</text></g>
+                <g class="gauge-needle" id="demo-buy-gauge-needle" aria-hidden="true" style="transform: rotate(-90deg)"><path class="needle-shadow" d="M260 240 L260 54"></path><path class="needle-stem" d="M260 240 L260 54"></path><circle class="needle-cap" cx="260" cy="240" r="12"></circle><circle class="needle-center" cx="260" cy="240" r="5"></circle></g>
+              </svg>
+              <div class="gauge-center-mark" aria-hidden="true"><svg class="fuel-pump-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 22h12" /><path d="M4 9h10" /><path d="M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18" /><path d="M14 6h1a2 2 0 0 1 2 2v4" /><path d="m17 5 2 2v11a2 2 0 0 1-2 2h-1" /><path d="M8 6h3" /></svg></div>
+            </div>
+            <div class="demo-directional-gauge-reading"><strong><span id="demo-buy-fuel-remaining">—</span>%</strong><span id="demo-buy-fuel-distance">—</span><small>to suggested TP · <span id="demo-buy-fuel-target">—</span></small></div>
+            <p id="demo-buy-fuel-copy">—</p>
+          </article>
+          <article class="demo-directional-gauge-card is-sell" id="demo-sell-fuel-card" data-direction="sell">
+            <div class="demo-directional-gauge-head"><strong>Sell fuel remaining</strong><span id="demo-sell-fuel-status">—</span></div>
+            <div class="demo-directional-gauge-visual">
+              <svg class="fuel-gauge" viewBox="0 0 520 320" role="img" aria-label="Sell directional fuel" id="demo-sell-fuel-gauge-svg">
+                <path class="gauge-track" d="M60 240 A200 200 0 0 1 460 240" pathLength="120"></path><path class="gauge-segment segment-green" d="M60 240 A200 200 0 0 1 208.2 46.6" pathLength="50"></path><path class="gauge-segment segment-lime" d="M208.2 46.6 A200 200 0 0 1 360 66.8" pathLength="30"></path><path class="gauge-segment segment-gold" d="M360 66.8 A200 200 0 0 1 401.4 98.6" pathLength="10"></path><path class="gauge-segment segment-orange" d="M401.4 98.6 A200 200 0 0 1 433.2 140" pathLength="10"></path><path class="gauge-segment segment-red" d="M433.2 140 A200 200 0 0 1 450 178.2" pathLength="10"></path><path class="gauge-segment segment-dark-red" d="M450 178.2 A200 200 0 0 1 460 240" pathLength="10"></path>
+                <g class="gauge-ticks" aria-hidden="true"><line x1="60" y1="240" x2="47" y2="240"></line><line x1="208.2" y1="46.6" x2="198" y2="36"></line><line x1="360" y1="66.8" x2="367" y2="55"></line><line x1="433.2" y1="140" x2="446" y2="135"></line><line x1="460" y1="240" x2="473" y2="240"></line><text x="46" y="276">0</text><text x="187" y="28">50</text><text x="353" y="34">80</text><text x="457" y="126">100</text><text x="480" y="276">120+</text></g>
+                <g class="gauge-needle" id="demo-sell-gauge-needle" aria-hidden="true" style="transform: rotate(-90deg)"><path class="needle-shadow" d="M260 240 L260 54"></path><path class="needle-stem" d="M260 240 L260 54"></path><circle class="needle-cap" cx="260" cy="240" r="12"></circle><circle class="needle-center" cx="260" cy="240" r="5"></circle></g>
+              </svg>
+              <div class="gauge-center-mark" aria-hidden="true"><svg class="fuel-pump-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 22h12" /><path d="M4 9h10" /><path d="M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18" /><path d="M14 6h1a2 2 0 0 1 2 2v4" /><path d="m17 5 2 2v11a2 2 0 0 1-2 2h-1" /><path d="M8 6h3" /></svg></div>
+            </div>
+            <div class="demo-directional-gauge-reading"><strong><span id="demo-sell-fuel-remaining">—</span>%</strong><span id="demo-sell-fuel-distance">—</span><small>to suggested TP · <span id="demo-sell-fuel-target">—</span></small></div>
+            <p id="demo-sell-fuel-copy">—</p>
+          </article>
+        </div>
+        <p class="demo-directional-note">Directional fuel uses only the range known at this historical decision point. It can replenish when price retraces without a new daily high or low.</p>
         <div class="demo-facts demo-rangefuel-facts">
           <div><span>Typical daily range</span><strong id="demo-typical-move">—</strong></div>
           <div><span>Move so far</span><strong id="demo-covered-move">—</strong></div>

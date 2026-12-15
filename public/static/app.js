@@ -7,8 +7,8 @@
     data: null,
     timer: null,
     toastTimer: null,
-    needleFrame: null,
-    needleVisualAngle: null,
+    needleFrames: { buy: null, sell: null },
+    needleVisualAngles: { buy: null, sell: null },
     demoId: null,
     demoIndex: 0,
     demoScenarios: [],
@@ -110,16 +110,25 @@
     }
   }
 
-  function animateNeedle(consumption) {
-    const needle = $("#gauge-needle");
+  function directionalStatus(remaining, targetReached) {
+    if (targetReached || remaining <= 0) return { level: "target-reached", color: "#45d69b", label: "Target reached", copy: "Price is at or beyond this historical target reference. Further movement is still possible." };
+    if (remaining > 50) return { level: "plenty", color: "#45d69b", label: "Plenty of fuel", copy: "There is room to the suggested TP in this direction." };
+    if (remaining > 20) return { level: "running-down", color: "#c6d65b", label: "Fuel running down", copy: "The suggested TP is getting closer in this direction." };
+    if (remaining > 10) return { level: "low", color: "#f2c45c", label: "Low fuel", copy: "Only a smaller part of the historical target distance remains." };
+    return { level: "nearly-empty", color: "#ff625b", label: "Nearly empty", copy: "Most of the historical target distance has been covered." };
+  }
+
+  function animateDirectionalNeedle(direction, remaining) {
+    const key = direction + "-fuel";
+    const needle = $("#" + key.replace("-fuel", "") + "-gauge-needle");
     if (!needle) return;
-    const visual = Math.max(0, Math.min(120, consumption));
+    const visual = Math.max(0, Math.min(120, remaining));
     const targetAngle = -90 + (visual / 120) * 180;
-    const startAngle = state.needleVisualAngle == null ? -90 : state.needleVisualAngle;
-    window.cancelAnimationFrame(state.needleFrame);
+    const startAngle = state.needleVisualAngles[direction] == null ? -90 : state.needleVisualAngles[direction];
+    window.cancelAnimationFrame(state.needleFrames[direction]);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       needle.style.transform = "rotate(" + targetAngle + "deg)";
-      state.needleVisualAngle = targetAngle;
+      state.needleVisualAngles[direction] = targetAngle;
       return;
     }
     const startedAt = performance.now();
@@ -129,10 +138,37 @@
       const eased = 1 - Math.pow(1 - progress, 3);
       const angle = startAngle + (targetAngle - startAngle) * eased;
       needle.style.transform = "rotate(" + angle + "deg)";
-      state.needleVisualAngle = angle;
-      if (progress < 1) state.needleFrame = window.requestAnimationFrame(step);
+      state.needleVisualAngles[direction] = angle;
+      if (progress < 1) state.needleFrames[direction] = window.requestAnimationFrame(step);
     };
-    state.needleFrame = window.requestAnimationFrame(step);
+    state.needleFrames[direction] = window.requestAnimationFrame(step);
+  }
+
+  function renderDirectionalFuel(direction, info, scope = "") {
+    const key = scope ? scope + "-" + direction : direction;
+    const card = $("#" + key + "-fuel-card");
+    if (!card) return;
+    if (!info) {
+      $("#" + key + "-fuel-remaining").textContent = "—";
+      $("#" + key + "-fuel-distance").textContent = "Unavailable";
+      $("#" + key + "-fuel-target").textContent = "—";
+      $("#" + key + "-fuel-status").textContent = "Unavailable";
+      $("#" + key + "-fuel-copy").textContent = "Directional target data is unavailable.";
+      return;
+    }
+    const remaining = Math.max(0, number(info.fuel_remaining_pct));
+    const status = directionalStatus(remaining, Boolean(info.target_reached));
+    card.dataset.level = status.level;
+    card.style.setProperty("--gauge-color", status.color);
+    $("#" + key + "-fuel-remaining").textContent = percentageValue(remaining);
+    $("#" + key + "-fuel-distance").textContent = price(Math.max(0, number(info.remaining_distance)));
+    $("#" + key + "-fuel-target").textContent = price(info.target_price);
+    $("#" + key + "-fuel-status").textContent = status.label + " · " + percentageValue(remaining) + "% left";
+    $("#" + key + "-fuel-status").title = status.copy;
+    $("#" + key + "-fuel-copy").textContent = status.copy;
+    const svg = $("#" + key + "-fuel-gauge-svg");
+    if (svg) svg.setAttribute("aria-label", percentageValue(remaining) + " percent of the " + direction + " target distance remains. " + status.label + ". Suggested TP " + price(info.target_price) + ".");
+    animateDirectionalNeedle(direction, remaining);
   }
 
   function renderRange(data) {
@@ -144,10 +180,11 @@
     panel.dataset.level = status.level;
     panel.style.setProperty("--gauge-color", status.color);
     $("#current-price").textContent = price(analysis.current_price);
-    $("#consumption").textContent = percentageValue(Math.max(0, consumption));
-    $("#fuel-status").textContent = status.label + " · " + percentageValue(remainingFuel) + "% left";
-    $("#fuel-status").title = status.copy;
+    $("#overall-consumption").textContent = percentageValue(Math.max(0, consumption)) + "%";
+    $("#overall-observed-range").textContent = price(analysis.observed_range);
+    $("#overall-typical-range").textContent = price(analysis.historical_atr);
     $("#gauge-summary").textContent = "Based on the last " + data.reference_days + " trading days";
+    $("#gauge-summary-secondary").textContent = "Based on the last " + data.reference_days + " trading days";
     $("#fuel-remaining").textContent = percentageValue(remainingFuel) + "%";
     $("#session-high").textContent = price(analysis.session_high);
     $("#session-low").textContent = price(analysis.session_low);
@@ -155,8 +192,8 @@
     $("#atr-reference").textContent = price(analysis.historical_atr);
     $("#remaining").textContent = analysis.remaining_range_allowance > 0 ? price(analysis.remaining_range_allowance) : "None";
     $("#range-exceeded").textContent = analysis.remaining_range_allowance < 0 ? distance(Math.abs(analysis.remaining_range_allowance)) : "None";
-    animateNeedle(consumption);
-    $("#fuel-gauge-svg").setAttribute("aria-label", percentageValue(Math.max(0, consumption)) + " percent of the typical daily move already covered. " + status.label + ".");
+    renderDirectionalFuel("buy", analysis.directional_fuel?.buy);
+    renderDirectionalFuel("sell", analysis.directional_fuel?.sell);
   }
 
   function updateTargetDirectionCopy() {
@@ -511,6 +548,8 @@
     $("#demo-plan-note").textContent = planLabel(plan) + ": Your intended TP is " + price(plan.intended_take_profit) + " and your stop-loss is " + price(plan.intended_stop_loss) + " for " + ratio(plan.planned_reward_risk) + " reward-to-risk.";
     renderDemoPlanOptions(demo);
     renderDemoDistanceContrast(plan, rangefuel);
+    renderDirectionalFuel("buy", rangefuel.directional_fuel?.buy, "demo");
+    renderDirectionalFuel("sell", rangefuel.directional_fuel?.sell, "demo");
     $("#demo-typical-move").textContent = price(rangefuel.typical_move);
     $("#demo-covered-move").textContent = price(rangefuel.observed_range);
     $("#demo-fuel-used").textContent = percentageValue(rangefuel.fuel_used_pct) + "%";

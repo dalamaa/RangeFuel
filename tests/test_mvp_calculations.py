@@ -35,6 +35,20 @@ def test_daily_references_exclude_developing_session() -> None:
     assert result["projected_lower_boundary"] == 110
     assert result["long_target_distance"] == 2
     assert result["short_target_distance"] == 8
+    assert result["directional_fuel"]["buy"] == {
+        "target_price": 120,
+        "target_distance": 2,
+        "remaining_distance": 2,
+        "fuel_remaining_pct": pytest.approx(2 / 15 * 100),
+        "target_reached": False,
+    }
+    assert result["directional_fuel"]["sell"] == {
+        "target_price": 110,
+        "target_distance": 8,
+        "remaining_distance": 8,
+        "fuel_remaining_pct": pytest.approx(8 / 15 * 100),
+        "target_reached": False,
+    }
     assert result["range_consumption_pct"] == 20 / 15 * 100
 
 
@@ -51,6 +65,19 @@ def test_buy_targets_cover_all_reference_levels() -> None:
     assert targets[0]["reward_risk"] is None
     assert [row["reward_risk"] for row in targets[1:]] == pytest.approx([0.0625, 0.25, 0.4375, 0.625])
     assert [row["movement_pct"] for row in targets] == pytest.approx([(-1 / 118) * 100, (0.5 / 118) * 100, (2 / 118) * 100, (3.5 / 118) * 100, (5 / 118) * 100])
+
+
+def test_directional_fuel_replenishes_without_new_session_extreme() -> None:
+    frame = synthetic_candles()
+    moved_up = analyze_daily_session(frame, current_price=124, as_of="2026-01-18T11:00:00Z")
+    retraced = analyze_daily_session(frame, current_price=106, as_of="2026-01-18T11:00:00Z")
+
+    assert moved_up["session_high"] == retraced["session_high"] == 125
+    assert moved_up["session_low"] == retraced["session_low"] == 105
+    assert moved_up["directional_fuel"]["buy"]["target_price"] == retraced["directional_fuel"]["buy"]["target_price"] == 120
+    assert moved_up["directional_fuel"]["buy"]["target_reached"] is True
+    assert moved_up["directional_fuel"]["buy"]["fuel_remaining_pct"] == 0
+    assert retraced["directional_fuel"]["buy"]["fuel_remaining_pct"] == pytest.approx(14 / 15 * 100)
 
 
 def test_sell_targets_cover_all_reference_levels_and_validate_stop() -> None:
