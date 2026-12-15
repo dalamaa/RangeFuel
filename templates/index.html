@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='hero-layout-20261214') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='hero-replay-20261214') }}">
 </head>
 <body data-page="home">
   <div class="page-shell" id="app">
@@ -35,16 +35,32 @@
               <p class="hero-attribution">Powered by CoinGecko. Built for Solana.</p>
             </div>
           </div>
-          <aside class="hero-plan-card" aria-labelledby="hero-plan-title">
-            <div class="hero-plan-header"><span class="hero-plan-kicker">Illustrative plan</span><span class="hero-plan-context">Buy · from entry</span></div>
-            <h2 id="hero-plan-title">Your target vs. the move available</h2>
-            <p class="hero-plan-intro">A valid plan can still ask for more movement than a typical day provides.</p>
-            <div class="hero-plan-bars" role="img" aria-label="Illustrative Buy plan comparing a 20 point typical target with a 60 point intended target.">
-              <div class="hero-plan-row"><span>Typical target</span><div class="hero-plan-track"><i class="hero-plan-fill hero-plan-fill-typical"></i></div><strong>20 pts</strong></div>
-              <div class="hero-plan-row"><span>Intended target</span><div class="hero-plan-track"><i class="hero-plan-fill hero-plan-fill-intended"></i></div><strong>60 pts</strong></div>
-            </div>
-            <div class="hero-plan-footer"><span>At the typical target</span><strong>0.33:1 reward vs. risk</strong></div>
-            <p class="hero-plan-note">Illustrative values · not a live signal</p>
+          <aside class="hero-replay-card" aria-labelledby="hero-replay-title">
+            <div class="hero-replay-header"><span>Historical replay</span><span>{{ hero_replay.asset_label }} · 5-minute candles</span></div>
+            <div class="hero-replay-title-row"><div><h2 id="hero-replay-title">A Sell plan, replayed</h2><p>Hypothetical plan · {{ hero_replay.date_label }} UTC</p></div><span class="hero-replay-direction">{{ hero_replay.direction }}</span></div>
+            <figure class="hero-replay-figure">
+              <svg class="hero-replay-chart" viewBox="0 0 {{ hero_replay.chart_width }} {{ hero_replay.chart_height }}" role="img" aria-labelledby="hero-replay-chart-title hero-replay-chart-desc">
+                <title id="hero-replay-chart-title">{{ hero_replay.asset_label }} Sell replay</title>
+                <desc id="hero-replay-chart-desc">Actual cached 5-minute candles move toward the RangeFuel typical target, reverse through the Sell entry and cross the stop-loss before the hypothetical original take-profit is reached.</desc>
+                <rect class="hero-replay-surface" x="0" y="0" width="{{ hero_replay.chart_width }}" height="{{ hero_replay.chart_height }}"></rect>
+                <g class="hero-replay-grid" aria-hidden="true">{% for y in hero_replay.grid_y %}<line x1="{{ hero_replay.plot_left }}" y1="{{ y }}" x2="{{ hero_replay.plot_right }}" y2="{{ y }}"></line>{% endfor %}</g>
+                <g class="hero-replay-levels" aria-hidden="true">
+                  {% for level in hero_replay.levels %}<line class="hero-replay-level {{ level.class_name }}" x1="{{ hero_replay.plot_left }}" y1="{{ level.y }}" x2="{{ hero_replay.plot_right }}" y2="{{ level.y }}"></line><text class="hero-replay-level-label {{ level.class_name }}" x="{{ hero_replay.plot_left + 7 }}" y="{{ level.y - 6 }}">{{ level.label }} {{ level.price }}</text>{% endfor %}
+                </g>
+                <g class="hero-replay-candles" aria-hidden="true">
+                  {% for candle in hero_replay.candles %}<line class="hero-replay-wick {% if candle.favorable %}is-favorable{% else %}is-adverse{% endif %}" x1="{{ candle.x }}" y1="{{ candle.high_y }}" x2="{{ candle.x }}" y2="{{ candle.low_y }}"></line><rect class="hero-replay-candle {% if candle.favorable %}is-favorable{% else %}is-adverse{% endif %}" x="{{ candle.body_x }}" y="{{ candle.body_y }}" width="6.8" height="{{ candle.body_height }}"></rect>{% endfor %}
+                </g>
+                <g class="hero-replay-events" aria-hidden="true">
+                  {% for event in hero_replay.events %}<line class="hero-replay-event-line {{ event.kind }}" x1="{{ event.x }}" y1="{{ hero_replay.plot_top }}" x2="{{ event.x }}" y2="{{ hero_replay.plot_bottom + 8 }}"></line><circle class="hero-replay-event-dot {{ event.kind }}" cx="{{ event.x }}" cy="{{ event.y }}" r="3.5"></circle>{% endfor %}
+                </g>
+              </svg>
+              <div class="hero-replay-level-key" aria-label="Replay target lines"><span class="is-entry"><i></i>Sell entry {{ hero_replay.entry_price }}</span><span class="is-typical"><i></i>Typical target {{ hero_replay.typical_price }}</span><span class="is-original"><i></i>Original take-profit {{ hero_replay.original_price }}</span><span class="is-stop"><i></i>Stop-loss {{ hero_replay.levels[0].price }}</span></div>
+              <div class="hero-replay-event-list" aria-label="Historical event timing">{% for event in hero_replay.events %}<span class="hero-replay-event {{ event.kind }}"><strong>{{ event.elapsed }}</strong>{{ event.label }}</span>{% endfor %}</div>
+              <figcaption class="hero-replay-caption">Green candles moved toward the Sell target. Red candles moved against the entry. Prices are historical; the plan is hypothetical.</figcaption>
+            </figure>
+            <div class="hero-replay-outcome"><div><span>Original take-profit</span><strong>Not reached</strong></div><div><span>RangeFuel typical target</span><strong>Reached</strong></div></div>
+            <p class="hero-replay-message">Right direction. Wrong profit target.</p>
+            <p class="hero-replay-source">Cached CoinGecko candles · entry {{ hero_replay.entry_price }} · typical target {{ hero_replay.typical_price }} · original take-profit {{ hero_replay.original_price }}.</p>
           </aside>
         </div>
       </section>

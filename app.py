@@ -170,6 +170,167 @@ def _demo_summary(scenario: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _compact_elapsed(hours: float | None) -> str:
+    if hours is None:
+        return ""
+    minutes = max(0, round(float(hours) * 60))
+    if minutes >= 60:
+        return f"{minutes // 60}h {minutes % 60:02d}m"
+    return f"{minutes}m"
+
+
+def _hero_replay_chart() -> dict[str, Any]:
+    """Prepare the compact, verified gold replay shown in the homepage hero."""
+
+    scenario = _demo_definition("take-profit-before-reversal-gold")
+    outcome = scenario["outcome"]
+    source_candles = outcome.get("future_candles", [])
+    stop_timestamp = pd.Timestamp(str(outcome["stop"]["timestamp"]), tz="UTC")
+    candles = [
+        candle
+        for candle in source_candles
+        if pd.Timestamp(str(candle["timestamp"]), tz="UTC") <= stop_timestamp
+    ]
+    if not candles:
+        raise MarketDataError("The homepage historical replay is not available.")
+
+    entry = float(candles[0]["open"])
+    levels = [
+        ("Stop-loss", "is-stop", float(outcome["stop"]["price"])),
+        ("Sell entry", "is-entry", entry),
+        ("Typical target", "is-typical", float(outcome["typical_target"]["price"])),
+        ("Original take-profit", "is-original", float(outcome["original_take_profit"]["price"])),
+    ]
+    all_prices = [
+        float(candle[key])
+        for candle in candles
+        for key in ("high", "low")
+    ] + [level[2] for level in levels]
+    price_high = max(all_prices)
+    price_low = min(all_prices)
+    price_span = max(price_high - price_low, 1.0)
+    chart_width = 520
+    chart_height = 242
+    plot_left = 112
+    plot_right = 510
+    plot_top = 16
+    plot_bottom = 184
+    plot_span = price_span * 1.08
+    chart_high = price_high + (plot_span - price_span) / 2
+    chart_low = price_low - (plot_span - price_span) / 2
+
+    def x_for_index(index: int) -> float:
+        if len(candles) == 1:
+            return float(plot_left)
+        return plot_left + index * (plot_right - plot_left) / (len(candles) - 1)
+
+    def y_for_price(price: float) -> float:
+        return plot_top + (chart_high - price) * (plot_bottom - plot_top) / (chart_high - chart_low)
+
+    chart_candles = []
+    for index, candle in enumerate(candles):
+        open_price = float(candle["open"])
+        close_price = float(candle["close"])
+        open_y = y_for_price(open_price)
+        close_y = y_for_price(close_price)
+        x = x_for_index(index)
+        chart_candles.append(
+            {
+                "x": round(x, 2),
+                "body_x": round(x - 3.4, 2),
+                "body_y": round(min(open_y, close_y), 2),
+                "body_height": round(max(abs(open_y - close_y), 2), 2),
+                "high_y": round(y_for_price(float(candle["high"])), 2),
+                "low_y": round(y_for_price(float(candle["low"])), 2),
+                "favorable": close_price <= open_price,
+            }
+        )
+
+    level_views = [
+        {
+            "label": label,
+            "class_name": class_name,
+            "price": _money(price),
+            "y": round(y_for_price(price), 2),
+        }
+        for label, class_name, price in levels
+    ]
+    grid_prices = [
+        chart_high,
+        chart_low + (chart_high - chart_low) * 0.25,
+        chart_low + (chart_high - chart_low) * 0.5,
+        chart_low + (chart_high - chart_low) * 0.75,
+        chart_low,
+    ]
+    candle_index = {
+        str(pd.Timestamp(str(candle["timestamp"]), tz="UTC")): index
+        for index, candle in enumerate(candles)
+    }
+
+    def event_view(kind: str, label: str, timestamp: str, hours: float | None, price: float) -> dict[str, Any]:
+        event_time = pd.Timestamp(timestamp, tz="UTC")
+        timestamp_key = str(event_time)
+        index = candle_index.get(
+            timestamp_key,
+            min(
+                range(len(candles)),
+                key=lambda item: abs(
+                    pd.Timestamp(str(candles[item]["timestamp"]), tz="UTC").value - event_time.value
+                ),
+            ),
+        )
+        return {
+            "kind": kind,
+            "label": label,
+            "elapsed": _compact_elapsed(hours),
+            "x": round(x_for_index(index), 2),
+            "y": round(y_for_price(price), 2),
+        }
+
+    events = [
+        event_view(
+            "typical",
+            "Typical target reached",
+            str(outcome["typical_target"]["timestamp"]),
+            outcome["typical_target"]["hours"],
+            float(outcome["typical_target"]["price"]),
+        ),
+        event_view(
+            "reversal",
+            "Reversed through entry",
+            str(outcome["reversal_after_typical_target"]["timestamp"]),
+            outcome["reversal_after_typical_target"]["hours"],
+            entry,
+        ),
+        event_view(
+            "stop",
+            "Stop crossed",
+            str(outcome["stop"]["timestamp"]),
+            outcome["stop"]["hours"],
+            float(outcome["stop"]["price"]),
+        ),
+    ]
+    event_date = pd.Timestamp(str(scenario["event_timestamp"]), tz="UTC")
+    return {
+        "asset_label": "Tokenized gold · PAXG",
+        "date_label": event_date.strftime("%d %b %Y"),
+        "direction": "Sell",
+        "levels": level_views,
+        "grid_y": [round(y_for_price(price), 2) for price in grid_prices],
+        "candles": chart_candles,
+        "events": events,
+        "plot_left": plot_left,
+        "plot_right": plot_right,
+        "plot_top": plot_top,
+        "plot_bottom": plot_bottom,
+        "chart_width": chart_width,
+        "chart_height": chart_height,
+        "typical_price": _money(float(outcome["typical_target"]["price"])),
+        "original_price": _money(float(outcome["original_take_profit"]["price"])),
+        "entry_price": _money(entry),
+    }
+
+
 def _demo_lesson(demo: dict[str, Any], outcome: dict[str, Any]) -> str:
     """Explain the revealed path using the stored 5-minute observations."""
 
@@ -576,7 +737,7 @@ app = Flask(__name__, static_folder="public/static")
 
 @app.get("/")
 def index() -> str:
-    return render_template("index.html")
+    return render_template("index.html", hero_replay=_hero_replay_chart())
 
 
 @app.get("/demo")
