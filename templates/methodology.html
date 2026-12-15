@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RangeFuel — Methodology</title>
+  <meta name="description" content="How RangeFuel calculates remaining-range trading intelligence from CoinGecko Solana market data.">
+  <title>RangeFuel — Remaining-range methodology</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='submission-refine-20261212') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='submission-corrections-20261214') }}">
 </head>
 <body>
   <div class="page-shell methodology-page">
@@ -18,7 +19,7 @@
     </header>
     <main>
       <section class="hero-grid methodology-hero">
-        <div class="hero-copy"><p class="eyebrow">How it works</p><h1>How the numbers<br><em>are calculated.</em></h1></div>
+        <div class="hero-copy"><p class="eyebrow">Remaining-range trading intelligence</p><h1>How the numbers<br><em>are calculated.</em></h1></div>
         <div class="hero-lede"><p>RangeFuel is a planning tool, not a signal generator. It compares today's UTC move with the average true range of the previous seven completed daily candles, then shows directional target references from the current price or planned entry.</p><a class="text-link" href="/">Back to the dashboard <span>↗</span></a></div>
       </section>
       <section class="provenance-section">
@@ -42,10 +43,11 @@
         <p class="range-footnote">The upper and lower boundaries are historical planning references, never guaranteed limits. A negative allowance means the session has already exceeded the reference range; it does not guarantee a reversal.</p>
       </section>
       <section class="evidence-section">
-        <div class="section-heading compact-heading"><div><p class="eyebrow">Final corrected check</p><h2>Range-only evidence</h2></div><p class="section-aside">Existing cached periods · not untouched held-out data</p></div>
+        <div class="section-heading compact-heading"><div><p class="eyebrow">Final corrected check</p><h2>Range-only evidence</h2></div><p class="section-aside">Prior 90d selected · recent 90d confirmed · correction reuses both</p></div>
         <div class="evidence-table-wrap"><table class="evidence-table"><thead><tr><th>Asset</th><th>7-day target hit<br>(70–100%)</th><th>Matched baseline</th><th>Improvement</th><th>Block CI lower</th><th>Eligible / event rows</th></tr></thead><tbody>{% for row in evidence %}<tr><td>{{ row.asset }}</td><td>{{ row.target_hit_rate_label }}</td><td>{{ row.baseline_label }}</td><td class="positive">+{{ row.delta_label }}</td><td class="positive">+{{ row.delta_ci_low_label }}</td><td>{{ row.eligible_count }} / {{ row.event_count }}</td></tr>{% endfor %}</tbody></table></div>
         <p class="evidence-note">These rows use the 7-day ATR, both long and short directions, the session-open continuation proxy, and the following 24-hour horizon. Gold: 260 eligible target observations across 333 directional event rows, with target-hit rates {{ evidence[0].target_hit_rate_label if evidence else "—" }} versus {{ evidence[0].baseline_label if evidence else "—" }} matched baseline. SP500 xStock: 327 eligible observations across 367 rows, with {{ evidence[1].target_hit_rate_label if evidence|length > 1 else "—" }} versus {{ evidence[1].baseline_label if evidence|length > 1 else "—" }}. The confidence intervals are day-block bootstrap estimates; the trigger rows overlap and are not independent.</p>
         <p class="evidence-note">The 3-day reference was evaluated on the same observations. The agreement check did not establish useful additional context: 7-day-only next-24-hour target-hit rates were 75.4% for gold (59 eligible) and 68.6% for SP500 xStock (35 eligible), while observations eligible for both references were 42.7% (520 observable) and 46.1% (657 observable). These small, mixed cells are not treated as evidence that agreement improves planning.</p>
+        <p class="evidence-note">The fine-resolution configuration search used `prior_90d` for selection and the non-overlapping `recent_90d` period for confirmation. The later direction-agnostic correction reused both existing cached periods to correct the directional evaluation; it was not a new untouched holdout for a newly optimized configuration.</p>
       </section>
       <section class="range-section limitations-section">
         <div class="section-heading compact-heading"><div><p class="eyebrow">Read before use</p><h2>What this does not know.</h2></div></div>
@@ -53,7 +55,7 @@
           <p><strong>Not a guarantee.</strong> Historical range behavior cannot promise a target, a reversal, or profitability. Users still need their own entry, stop, liquidity, and execution decisions.</p>
           <p><strong>Intrabar order is unknown.</strong> OHLC candles tell us the high and low occurred, not which came first. Historical target and adverse-move measurements therefore have path ambiguity.</p>
           <p><strong>Liquidity is uneven.</strong> Tokenized assets can experience sparse trading, pool-specific pricing, spread, and slippage. A displayed price is not a promise of executable size.</p>
-          <p><strong>Observational evidence.</strong> Events overlap, regimes change, and many configurations were compared. The research used chronological splits, matched baselines, block bootstrap intervals, and false-discovery correction, but the sample remains limited.</p>
+          <p><strong>Observational evidence.</strong> Events overlap, regimes change, and many configurations were compared. The research used chronological splits, matched baselines, block bootstrap intervals, and false-discovery correction, but the sample remains limited. Baselines matched target location, not continuous target distance in ATR units, so closer eligible targets may mechanically be easier to reach.</p>
           <p><strong>Data freshness.</strong> If CoinGecko is unavailable, RangeFuel labels the stored snapshot instead of presenting it as live.</p>
         </div>
       </section>

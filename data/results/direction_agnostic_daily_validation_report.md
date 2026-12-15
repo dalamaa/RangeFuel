@@ -4,6 +4,8 @@
 
 This is a focused correction using only the cached token-source 5-minute OHLCV files for tokenized gold and tokenized S&P 500. It evaluates the existing daily ATR-7d threshold-crossing observations in `prior_90d` and `recent_90d`; it does not search configurations, retrieve data, or modify the MVP.
 
+The fine-resolution configuration search used the non-overlapping `prior_90d` period for selection and `recent_90d` for confirmation. This later correction reuses both existing periods to correct direction-agnostic evaluation; it is not a new untouched holdout for a newly optimized configuration.
+
 - Directional observation rows: **5,364**; eligible direction rows: **4,890**.
 - Primary reference: **ATR-7d**. Secondary reference: **ATR-3d at the same observation timestamps**.
 - Threshold crossings: **30, 50, 70, 80, 90, 100, 120%**, defined by ATR-7d consumption.
@@ -12,7 +14,7 @@ This is a focused correction using only the cached token-source 5-minute OHLCV f
 
 ## Baseline definition
 
-The corrected baseline is one non-event control per valid UTC day and elapsed-session bucket, evaluated in both directions with the same reference, target geometry, forward window, and recent-volatility bucket. When possible, an event is matched to controls with the same asset, period, reference, direction, elapsed bucket, volatility bucket, and target location, excluding the event's UTC day; sparse cells fall back in that order to broader asset/period/reference/direction controls. Rates use only eligible and observable controls. Daily block bootstrap resamples UTC-day blocks, so overlapping intraday observations are not treated as independent.
+The corrected baseline is one non-event control per valid UTC day and elapsed-session bucket, evaluated in both directions with the same reference, target geometry, forward window, and recent-volatility bucket. When possible, an event is matched to controls with the same asset, period, reference, direction, elapsed bucket, volatility bucket, and target location, excluding the event's UTC day; sparse cells fall back in that order to broader asset/period/reference/direction controls. Target distance in ATR units is not continuously matched, so closer eligible targets may mechanically be easier to reach. Rates use only eligible and observable controls. Daily block bootstrap resamples UTC-day blocks, so overlapping intraday observations are not treated as independent.
 
 This differs from the earlier baseline, which came from the old single-direction `exhaustion_events()` path: it assigned one direction from the session-opening candle, used only a 24-hour forward extreme, and did not evaluate both boundaries or a separate same-session horizon. Baseline rates therefore change because direction, control timing, target eligibility, target location, horizon, and the matched denominator changed—not because new data were retrieved.
 

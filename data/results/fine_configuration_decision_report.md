@@ -266,4 +266,4 @@ The independent range findings were strong enough to run the optional overlay. T
 ## Decision
 
 The strongest practical result is **token source, 1D, ATR, 7d**. Confirmation status for the selected common configuration: `2` asset-period cells meet the 50-eligible-event and positive-lower-bound rule.
-If this confirmation is not robust in the final tables, the correct hackathon decision is to abandon the range methodology rather than deploy an unconfirmed configuration. No application has been built.
+If this confirmation is not robust in the final tables, the correct hackathon decision is to abandon the range methodology rather than deploy an unconfirmed configuration. The deployed application uses this research as planning evidence, not as a profitability guarantee.

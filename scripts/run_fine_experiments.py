@@ -651,7 +651,7 @@ def write_report(
         "## Candidate rankings", "", "### Per asset", "", md(per_asset, ["asset", "source_kind", "timeframe", "reference", "reference_label", "period", "target_eligible", "target_hit_rate_pct", "target_delta_pp", "target_delta_block_ci_low_pp", "target_improvement_q_value"], 30), "", "### Common configurations", "", md(common, ["source_kind", "timeframe", "reference", "reference_label", "assets", "min_target_delta_ci_low_pp", "min_target_delta_pp", "min_target_hit_rate_pct", "total_target_eligible", "all_assets_q_below_10pct"], 30), "",
         "## Decision", "",
         f"The strongest practical result is **{recommendation}**. Confirmation status for the selected common configuration: `{len(robust_recent)}` asset-period cells meet the 50-eligible-event and positive-lower-bound rule.",
-        "If this confirmation is not robust in the final tables, the correct hackathon decision is to abandon the range methodology rather than deploy an unconfirmed configuration. No application has been built.", "",
+        "If this confirmation is not robust in the final tables, the correct hackathon decision is to abandon the range methodology rather than deploy an unconfirmed configuration. The deployed application uses this research as planning evidence, not as a profitability guarantee.", "",
     ]
     (RESULTS_DIR / "fine_configuration_decision_report.md").write_text("\n".join(lines))
 

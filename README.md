@@ -1,116 +1,75 @@
 # RangeFuel
 
-## How much fuel is left in today's move?
+## Before you trade, know how much room the market has left.
 
-[Open the live application](https://rangefuel.vercel.app/) · [Try the historical demo](https://rangefuel.vercel.app/demo)
+[Open the live application](https://rangefuel.vercel.app/) · [Try the interactive demo](https://rangefuel.vercel.app/demo) · [Read the methodology](https://rangefuel.vercel.app/methodology)
 
-Your strategy tells you when to buy or sell. RangeFuel shows you how much room is left in today's typical move.
+Your trading strategy tells you when to enter. RangeFuel helps you decide whether the trade is worth taking.
 
-Check if a trade still makes sense, whether the reward is worth the risk, and where to set realistic profit targets.
+See how far the market has already moved and how much further it could typically travel, so you can make better-informed entries, set realistic profit targets and avoid unnecessary risk.
 
-See how RangeFuel could have helped you avoid losing trades and take profit before a reversal.
-
-Explore real historical market situations using CoinGecko data.
+RangeFuel is remaining-range trading intelligence for intraday traders of tokenized gold and S&P 500 assets on Solana. It complements an existing strategy. It does not generate entry signals, predict prices, execute trades or promise profitability.
 
 Powered by CoinGecko.
 
-RangeFuel is a trade-planning tool for tokenized gold and tokenized S&P 500 assets on Solana. It does not generate entry signals, execute trades, predict prices, or claim that a strategy is profitable.
+![RangeFuel dashboard showing the fuel gauge and directional profit targets](docs/assets/rangefuel-dashboard.png)
 
-## The problem
+The dashboard shows the selected Solana asset, today's UTC move, the percentage of a typical daily move already covered, and Buy/Sell target references measured from the current or planned entry.
 
-Your strategy says Buy near today's high. The market typically moves 150 points a day and has already moved 130. Your usual take-profit is 50 points away, but there's only 20 points to the typical upside target.
+## The problem: a good signal does not always mean a good trade
 
-That example is illustrative. RangeFuel helps a trader check this context before treating a familiar take-profit as realistic: how much of the typical move has already happened, what directional target references remain, and whether the planned reward still makes sense relative to the risk.
+Many trading signals identify when to enter without accounting for how much of the market's typical daily move has already happened. A familiar take-profit can be unrealistic after a large move, even when the entry signal itself remains valid.
 
-## Three practical checks
+### A simple example
 
-- See how much of today's typical move has already been covered.
-- Compare Buy and Sell profit-target references from the current price or planned entry.
-- Enter an entry price and stop-loss to compare the original reward-to-risk plan with the reward available at a typical target.
+Illustrative Buy example, assuming the intended entry is today's high: if the typical directional target is 30 points away, a 20-point profit target fits within that distance. A 50-point target requires an extended move.
 
-## Who it is for
+The directional target distance is measured from the intended entry. It is different from remaining daily range allowance, which is only a range-size reference. Neither is a guaranteed price limit.
 
-RangeFuel is for traders of tokenized gold and tokenized S&P 500 assets on Solana, including traditional-market traders moving to onchain assets.
+Depending on their existing strategy, traders may keep the target, adjust it, take partial profits, use a trailing stop or skip the trade. These are trader decisions, not automated RangeFuel features.
 
-## How it works
+## How RangeFuel helps
 
 1. Select an asset.
 2. See how much of today's typical move has been covered.
 3. Choose Buy or Sell.
-4. Explore directional profit-target references.
-5. Optionally enter an entry price and stop-loss to compare reward against risk.
+4. Review directional target distances and the Typical target / Extended target references.
+5. Optionally enter a price and stop-loss to compare the planned reward-to-risk ratio with the reward available at a typical target.
 
-The live dashboard uses today's UTC session, actual 5-minute token candles, and a historical daily reference. The current price is kept separate from the historical reference.
+The live dashboard uses actual CoinGecko 5-minute token candles grouped into UTC daily sessions. Current price data remains separate from the historical reference.
 
-### A simple example
+## What makes RangeFuel different
 
-Suppose the typical daily move is 160 points, today's low is 1,000, today's high is 1,140, and the current price is 1,110.
+- Remaining-range intelligence rather than a directional trading signal.
+- A planning layer that complements the trader's existing strategy.
+- Directional target distance and reward-to-risk references instead of only a range number.
+- An interactive historical replay where the visitor assesses the plan before revealing the outcome.
+- Historical research with matched baseline comparisons, day-block bootstrap uncertainty estimates and transparent limitations.
+- Initial specialization in tokenized traditional financial assets on Solana.
 
-- Today's move so far = 1,140 − 1,000 = **140 points**.
-- Room left as a range-size reference = 160 − 140 = **20 points**.
-- Projected upper reference = 1,000 + 160 = **1,160**.
-- Projected lower reference = 1,140 − 160 = **980**.
-- Buy target distance = 1,160 − 1,110 = **50 points**.
-- Sell target distance = 1,110 − 980 = **130 points**.
+## Historical demonstration
 
-The 20-point room-left figure is not the same as the 50-point or 130-point directional distance. None of these references is a guaranteed limit.
+The [guided historical demo](https://rangefuel.vercel.app/demo) uses six selected examples from cached CoinGecko 5-minute candles. Before the reveal, it shows only information available at the historical decision point. After the reveal, it shows actual subsequent candles, target and stop crossings, elapsed times, favorable/adverse movement and supporting evidence.
 
-## Historical demo
+The plan is hypothetical; the candles and outcomes are historical. These examples are educational, not representative strategy performance or proof of trading profitability. When multiple levels fall within one 5-minute candle, their intrabar order is unknown.
 
-The [guided historical demo](https://rangefuel.vercel.app/demo) compares a hypothetical Buy or Sell plan with what RangeFuel showed at the historical decision point. It uses six selected examples from cached CoinGecko 5-minute candles:
+![Historical demo comparing an original plan with RangeFuel references](docs/assets/rangefuel-demo-outcome.png)
 
-- Late Buy
-- Late Sell
-- Take profit before a reversal
-- Reward versus risk
-- Plenty of fuel
-- Beyond the typical move
+This example shows the comparison cards and the reveal flow: the original plan stays separate from the historical RangeFuel context, and the actual price path remains hidden until requested.
 
-Before the reveal, the demo shows only information available at that timestamp: the typical daily move, amount covered, fuel used and remaining, directional target distances, and the hypothetical plan's reward versus risk. After **Reveal what happened**, it shows the subsequent candles, target and stop outcomes, price path, favorable and adverse movement, and the evidence behind the example.
+![RangeFuel reward-versus-risk planning panel](docs/assets/rangefuel-risk-planning.png)
 
-These are selected educational examples, not representative strategy performance or proof that RangeFuel predicts direction. The plan is hypothetical; the candles and outcomes are historical. When two levels fall within the same 5-minute candle, their intrabar order is unknown.
-
-## How CoinGecko powers RangeFuel
-
-CoinGecko is essential to the product. The Flask server loads the Analyst API key with `python-dotenv`, calls CoinGecko's onchain endpoints, and sends only sanitized prices, calculations, and historical demo data to the browser. The credential never appears in frontend code or repository files.
-
-### Current token identity and price
-
-```text
-GET https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/{token_address}?include=top_pools
-```
-
-This provides the token identity and current USD price used by the live dashboard.
-
-### Historical token OHLCV
-
-```text
-GET https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/{token_address}/ohlcv/minute
-    ?aggregate=5&before_timestamp={unix_timestamp}&limit=1000&currency=usd&include_empty_intervals=true
-```
-
-This supplies actual 5-minute token candles. RangeFuel groups them into UTC daily sessions; it does not interpolate hourly data to manufacture lower-timeframe candles. Bundled 90-day token histories support replay and a clearly labeled stored-data fallback when live access is unavailable.
-
-## Solana assets
-
-RangeFuel uses CoinGecko onchain market data for two Solana tokenized assets:
-
-| Asset | Token | Solana token address |
-| --- | --- | --- |
-| Tokenized gold | PAX Gold (`PAXG`) | `5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW` |
-| Tokenized S&P 500 | SP500 xStock (`SPYX`) | `XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W` |
-
-RangeFuel does not execute Solana transactions, deploy smart contracts, or connect a wallet. Solana is the network for the onchain market data used by the planning surface.
+The risk panel is optional and progressive: a trader can enter an entry price and stop-loss to compare the original plan with the typical directional reference.
 
 ## Research and validation
 
-The final corrected validation evaluated long and short target references independently after the same range-consumption observation. It used the two supported assets, cached 5-minute token histories, 3-day and 7-day ATR references, 30%–120% consumption thresholds, same-session and following-24-hour horizons, matched baselines, and UTC-day block-bootstrap uncertainty estimates. The 3-day/7-day agreement check was reported separately and was not assumed to add useful context.
+The final direction-agnostic correction evaluated both long and short boundaries independently after the same range-consumption observation. It used the two supported assets, cached 5-minute token histories, 3-day and 7-day ATR references, 30%–120% thresholds, same-session and following-24-hour horizons, matched baselines and UTC-day block-bootstrap uncertainty estimates.
 
-Across all thresholds and both directions, the correction contains **5,364 directional observation rows** and **4,890 eligible direction rows**. For the concise application evidence scope—7-day ATR, 70%–100% thresholds, both directions, the session-open continuation proxy, and the following 24 hours—target-hit rates were **58.0%–83.3%** for tokenized gold versus matched baselines of **17.7%–28.9%**, and **35.0%–89.5%** for tokenized S&P 500 versus **13.9%–30.3%**. The corresponding raw improvements ranged from **34.4–63.9 percentage points** for gold and **21.1–67.3 percentage points** for S&P 500; the lower ends of the day-block bootstrap improvement intervals were **14.5–49.5** and **8.5–48.9** points.
+The evidence contains **5,364 directional observation rows** and **4,890 eligible direction rows**. In the application evidence scope—7-day ATR, 70%–100% consumption, both directions, the session-open continuation proxy and the following 24 hours—target-reference reachability was **58.0%–83.3%** for tokenized gold versus **17.7%–28.9%** matched baselines, and **35.0%–89.5%** for tokenized S&P 500 versus **13.9%–30.3%**. The lower ends of the day-block bootstrap improvement intervals were **14.5–49.5** percentage points for gold and **8.5–48.9** points for S&P 500.
 
-These trigger rows overlap and are not independent. The continuation/reversal labels are session-open directional proxies, not trading signals. The results measure historical target-reference reachability, not trading profitability, and do not prove that late entries generally lose.
+These are historical target-reachability results, not trading win rates or profitability. The continuation/reversal labels are session-open directional proxies, not trading signals. Trigger rows overlap and share future price paths. Matched controls use asset, cached period, direction, elapsed-session bucket, recent-volatility bucket and target location where enough controls exist; target distance in ATR units was not continuously matched, so closer eligible targets may mechanically be easier to reach.
 
-The 3-day reference was evaluated on the same observations. In the agreement summary, 7-day-only next-24-hour rates were 75.4% for gold (59 eligible) and 68.6% for S&P 500 (35 eligible), compared with 42.7% (520 observable) and 46.1% (657 observable) where both references were eligible. Because the 7-day-only cells are small and the results are mixed, the final report does not treat agreement as additional evidence.
+The fine-resolution configuration search used the non-overlapping `prior_90d` period for selection and `recent_90d` for confirmation. The later direction-agnostic correction reused both existing cached periods to correct the evaluation definition; it was not a new untouched holdout for a newly optimized configuration.
 
 Read the supporting material:
 
@@ -118,20 +77,52 @@ Read the supporting material:
 - [Final validation focus summary](data/results/direction_agnostic_daily_validation_focus_summary.csv)
 - [Direction-agnostic event data](data/results/direction_agnostic_daily_validation_events.csv)
 - [3-day/7-day agreement summary](data/results/direction_agnostic_daily_validation_agreement_aggregate.csv)
+- [Fine-resolution configuration decision report](data/results/fine_configuration_decision_report.md)
 - [Preserved research reports and charts](data/results/)
 - [Methodology page](https://rangefuel.vercel.app/methodology)
 
-The final correction reuses the existing `prior_90d` and `recent_90d` cached periods. It corrects the validation definition; it is not untouched validation for a newly optimized configuration. Earlier selection reports remain in `data/results/` for transparency and are not the source of the application evidence table.
+## How CoinGecko powers RangeFuel
 
-## Limitations
+CoinGecko is central to RangeFuel. The server loads the Analyst API key with `python-dotenv`, requests onchain Solana market data, performs the calculations server-side and sends only the values needed by the browser. The API key is never included in frontend code or repository files.
 
-- Historical ranges are planning references, not price limits, predictions, or trading signals.
-- OHLCV candles show that a high and low occurred, but not their order inside one candle.
-- Observations overlap within UTC days and can share future price paths. Block bootstrap reduces overconfidence from daily clustering but does not make events independent.
-- Some targets are inside the established range while others require additional range expansion.
-- Tokenized assets can have uneven liquidity, pool-specific pricing, spread, slippage, sparse observations, and changing market regimes.
-- The research covers two assets and selected cached periods; it does not establish behavior for every asset, market, or future regime.
-- If CoinGecko is unavailable, the app labels stored data as replay or stale rather than presenting it as live.
+| Endpoint | Retrieved data | RangeFuel use | User benefit |
+| --- | --- | --- | --- |
+| `GET /api/v3/onchain/networks/solana/tokens/{token_address}?include=top_pools` | Verified token identity and current USD price | Live dashboard asset identity and current price | A current planning surface for the selected asset |
+| `GET /api/v3/onchain/networks/solana/tokens/{token_address}/ohlcv/minute?aggregate=5&before_timestamp=...&limit=1000&currency=usd&include_empty_intervals=true` | Actual 5-minute token OHLCV candles | UTC session range, fuel percentage and target geometry; live candles are merged with the bundled history | Range context based on observed market data rather than fabricated lower-timeframe candles |
+
+The research phase also retrieved token and specific-pool OHLCV separately. The deployed live dashboard uses the verified token endpoint above; the bundled token histories power the demo, replay and clearly labeled stored-data fallback. If CoinGecko is removed, the application loses its live current-price/candle refresh and the data provenance behind the historical planning surface, even though bundled replay files can still support a labeled fallback.
+
+## How Solana is used
+
+RangeFuel uses real CoinGecko onchain market data for two Solana tokenized assets:
+
+| Asset | Symbol | Solana token address |
+| --- | --- | --- |
+| Tokenized gold | PAXG | `5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW` |
+| Tokenized S&P 500 | SPYX | `XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W` |
+
+RangeFuel does not execute transactions, deploy smart contracts or connect a wallet. Solana is the network carrying the onchain market data used by the planning surface.
+
+## Two assets today. A much larger market tomorrow.
+
+RangeFuel currently focuses on tokenized gold and S&P 500 assets. The methodology could potentially be extended to additional cryptocurrencies, tokenized real-world assets and long-tail markets. CoinGecko's broader market-data coverage could support historical evaluation of additional assets and help determine which ones are suitable for the methodology.
+
+This is future potential, not implemented functionality. Expansion should be driven by historical research rather than adding assets indiscriminately.
+
+## Methodology and limitations
+
+RangeFuel's formulas distinguish the observed range, remaining range allowance and directional target distance:
+
+- Observed range = today's high − today's low.
+- Remaining range allowance = historical average range − observed range.
+- Projected upper reference = observed low + historical average range.
+- Projected lower reference = observed high − historical average range.
+- Buy target distance = projected upper reference − current price or planned entry.
+- Sell target distance = current price or planned entry − projected lower reference.
+
+Historical ranges are planning references, not price limits, predictions or trading signals. OHLCV candles do not establish intrabar order. Events overlap, market regimes change, liquidity and slippage vary, and the study covers only two assets and selected cached periods. The research measures reachability of a defined reference, not whether a trader could execute profitably.
+
+The [methodology page](https://rangefuel.vercel.app/methodology) contains the endpoint details, ATR terminology, period definitions, matched-baseline construction and uncertainty notes.
 
 ## Run locally
 
@@ -170,7 +161,7 @@ Run the production server with:
 gunicorn --bind 0.0.0.0:${PORT:-5000} app:app
 ```
 
-The main routes are `/`, `/demo`, `/methodology`, `/healthz`, `/api/dashboard`, and the read-only `/api/demo/scenarios` endpoints. The server owns API credentials, live requests, caching, and calculations. The Vercel filesystem is read-only, so the app uses a per-instance `/tmp` cache when needed; bundled token histories remain available for replay.
+The main routes are `/`, `/demo`, `/methodology`, `/healthz`, `/api/dashboard`, and the read-only `/api/demo/scenarios` endpoints. The server owns credentials, live requests, caching and calculations. The Vercel filesystem is read-only, so the app uses a per-instance `/tmp` cache when possible; bundled histories remain available for replay.
 
 ### Vercel deployment
 
@@ -183,6 +174,6 @@ Import `dalamaa/RangeFuel` into Vercel with:
 - Output Directory: default/blank
 - Production Branch: `main`
 
-Add `COINGECKO_API_KEY` as an encrypted Vercel environment variable. Do not upload `.env`. Deployment configuration is in [`vercel.json`](vercel.json); it includes templates, static assets, bundled histories, and the evidence files required by the Flask function.
+Add `COINGECKO_API_KEY` as an encrypted Vercel environment variable. Do not upload `.env`. Deployment configuration is in [`vercel.json`](vercel.json).
 
-The repository preserves raw token histories, retrieval manifests, experiment scripts, reports, summary tables, and charts under [`data/`](data/) and [`scripts/`](scripts/). The application does not modify research outputs.
+The repository preserves the raw token histories, retrieval manifests, experiment scripts, reports, summary tables and charts under [`data/`](data/) and [`scripts/`](scripts/). The application does not modify research outputs.
