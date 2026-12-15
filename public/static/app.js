@@ -112,9 +112,9 @@
     };
   }
 
-  function renderDirectionalNeedle(direction, consumed) {
-    const key = direction + "-fuel";
-    const needle = $("#" + key.replace("-fuel", "") + "-gauge-needle");
+  function renderDirectionalNeedle(direction, consumed, scope = "") {
+    const key = scope ? scope + "-" + direction : direction;
+    const needle = $("#" + key + "-gauge-needle");
     if (!needle) return;
     const endpoint = directionalNeedleEndpoint(consumed);
     const line = "M260 240 L" + endpoint.x.toFixed(3) + " " + endpoint.y.toFixed(3);
@@ -144,7 +144,7 @@
     $("#" + key + "-fuel-status").textContent = status.label;
     const svg = $("#" + key + "-fuel-gauge-svg");
     if (svg) svg.setAttribute("aria-label", percentageValue(consumed) + " percent of the " + direction + " target distance is consumed on a 0 to 100 percent scale. " + status.label + ". Suggested TP " + price(info.target_price) + ".");
-    renderDirectionalNeedle(direction, consumed);
+    renderDirectionalNeedle(direction, consumed, scope);
   }
 
   function setVisibleDirectionalFuel(direction, scope = "") {
