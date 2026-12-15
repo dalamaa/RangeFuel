@@ -311,22 +311,21 @@ def _demo_lesson(demo: dict[str, Any], outcome: dict[str, Any]) -> str:
     original = outcome["original_take_profit"]
     typical = outcome["typical_target"]
     stop = outcome["stop"]
-    direction_word = "Buy" if demo["direction"] == "buy" else "Sell"
     sentences = []
     if original["reached"]:
-        sentences.append(f"The hypothetical {direction_word} take-profit was reached {elapsed_hours(original['hours'])} after the decision.")
+        sentences.append(f"Your original TP was reached {elapsed_hours(original['hours'])} after the decision.")
     else:
-        sentences.append("The hypothetical take-profit was not reached during the 24-hour observation window.")
+        sentences.append("Your original TP was not reached during the 24-hour window.")
     if typical["reached"]:
-        sentences.append(f"The typical directional target was reached {elapsed_hours(typical['hours'])} after the decision.")
+        sentences.append(f"RangeFuel suggested TP was reached {elapsed_hours(typical['hours'])} after the decision.")
     else:
-        sentences.append("The typical directional target was not reached during the same window.")
+        sentences.append("RangeFuel suggested TP was not reached during the same window.")
     if not original["reached"] and outcome.get("max_adverse_move", 0) > 0:
-        sentences.append(f"Price moved against the historical entry by {_money(float(outcome['max_adverse_move']))} before the end of the observation window.")
+        sentences.append(f"Price then moved {_money(float(outcome['max_adverse_move']))} against the entry before the window ended.")
     if stop["reached"]:
-        sentences.append(f"The illustrative stop-loss was crossed {elapsed_hours(stop['hours'])} after the decision.")
+        sentences.append(f"The stop-loss was crossed {elapsed_hours(stop['hours'])} after the decision.")
     else:
-        sentences.append("The illustrative stop-loss was not crossed during the same window.")
+        sentences.append("The stop-loss was not crossed during the same window.")
     plan_outcomes = outcome.get("plan_outcomes", [])
     if len(plan_outcomes) > 1:
         plans = "; ".join(
@@ -336,10 +335,10 @@ def _demo_lesson(demo: dict[str, Any], outcome: dict[str, Any]) -> str:
         sentences.append(f"Using the same stop-loss, the alternative plans ended as follows: {plans}.")
     reversal = outcome.get("reversal_after_typical_target")
     if reversal and reversal.get("reached"):
-        sentences.append("After the typical target was crossed, price moved back through the historical entry before the original target was reached.")
+        sentences.append("After RangeFuel suggested TP was reached, price moved back through entry before reaching Your original TP.")
     if outcome.get("session_range_expansion_after_observation", 0) > 0:
         sentences.append(
-            f"The session also added {_money(float(outcome['session_range_expansion_after_observation']))} of range after the observation; the typical move was not a hard limit."
+            f"The session then added {_money(float(outcome['session_range_expansion_after_observation']))} to its range, showing that the typical move is a guide, not a hard limit."
         )
     return " ".join(sentences)
 
@@ -347,19 +346,18 @@ def _demo_lesson(demo: dict[str, Any], outcome: dict[str, Any]) -> str:
 def _demo_implication(demo: dict[str, Any]) -> str:
     plan = demo["plan"]
     rangefuel = demo["rangefuel"]
-    direction_word = "upside" if demo["direction"] == "buy" else "downside"
     planned_rr = f"{float(plan['planned_reward_risk']):.2f}:1" if plan.get("planned_reward_risk") is not None else "not available"
     typical_distance = rangefuel.get("typical_target_distance")
     typical_rr = rangefuel.get("typical_reward_risk")
     required_pct = float(rangefuel["original_target_required_pct"])
     if typical_distance is None or typical_distance <= 0:
         return (
-            f"The typical {direction_word} target is not ahead of the entry. "
-            f"Your original {planned_rr} plan would require {required_pct:.1f}% of a typical move from entry."
+            f"RangeFuel suggested TP is {_money(abs(float(typical_distance or 0)))} behind entry. "
+            f"Your {planned_rr} plan needs {required_pct:.1f}% of a typical daily range from entry, so review the target before chasing the move."
         )
     typical_rr_text = f"{float(typical_rr):.2f}:1" if typical_rr is not None else "no positive reward"
     return (
-        f"At the typical {direction_word} target, your planned {planned_rr} reward versus risk becomes {typical_rr_text}; the take-profit needs {required_pct:.1f}% of a typical move from entry."
+        f"RangeFuel suggested TP is {_money(float(typical_distance))} away. At that target, your {planned_rr} reward-to-risk becomes {typical_rr_text}; Your intended TP needs {required_pct:.1f}% of a typical daily range from entry."
     )
 
 
@@ -529,7 +527,7 @@ def build_dashboard(asset_key: str, mode: str, direction: str, entry_arg: str | 
             visible = history[history["timestamp"] <= replay_at].copy()
             analysis = analyze_daily_session(visible, current_price=float(visible.iloc[-1]["close"]), as_of=replay_at, reference_days=reference_days)
             price_timestamp = replay_at
-            freshness = "Stored CoinGecko snapshot"
+            freshness = "Saved market data"
 
     try:
         entry = float(entry_arg) if entry_arg not in (None, "") else float(analysis["current_price"])
@@ -698,7 +696,7 @@ def build_demo_dashboard(scenario_id: str, reveal: bool = False) -> dict[str, An
         "coingecko": {
             "provider": "CoinGecko Analyst API",
             "network": "Solana",
-            "source": "Cached CoinGecko token OHLCV, 5-minute candles aggregated into UTC daily sessions",
+            "source": "Real historical CoinGecko market data, grouped into UTC daily sessions",
         },
         "evidence": _load_evidence(),
         "demo": demo,

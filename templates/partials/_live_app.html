@@ -18,10 +18,10 @@
     <div class="market-strip">
       <div><span class="strip-label">Current price</span><strong id="current-price">—</strong></div>
       <div class="freshness"><span class="status-dot" id="status-dot"></span><span id="freshness">Loading data…</span></div>
-      <div class="reference-control" role="group" aria-label="Typical move based on">
+      <div class="reference-control" role="group" aria-label="Typical move based on" title="Trading days are complete UTC sessions with recorded activity. Flat zero-volume sessions and incomplete data are skipped; genuine low-volatility days remain included.">
         <span class="reference-label">Typical move based on:</span>
-        <button class="reference-button" data-reference="3">3 active sessions</button>
-        <button class="reference-button is-active" data-reference="7">7 active sessions</button>
+        <button class="reference-button" data-reference="3">Last 3 trading days</button>
+        <button class="reference-button is-active" data-reference="7">Last 7 trading days</button>
       </div>
     </div>
   </section>
@@ -57,7 +57,7 @@
           <div class="gauge-reading" aria-live="polite"><strong><span id="consumption">—</span><small>%</small></strong><span class="gauge-unit">of a typical day's move</span><span id="fuel-status">Loading range status…</span></div>
         </div>
         <p class="gauge-disclaimer">Based on historical ranges. Not a prediction or trading signal.</p>
-        <div class="gauge-meta"><span>Fuel remaining <strong id="fuel-remaining">—</strong></span><span id="gauge-summary">Compared with the 7-day average</span></div>
+        <div class="gauge-meta"><span>Fuel remaining <strong id="fuel-remaining">—</strong></span><span id="gauge-summary">Based on the last 7 trading days</span></div>
         <p class="source-label" id="source-label">Live price and historical candles: CoinGecko Onchain API.</p>
         <details class="detail-disclosure range-breakdown">
           <summary>View calculation breakdown <span>+</span></summary>
@@ -70,12 +70,12 @@
         <div class="targets-title-row"><h3 id="targets-title">Take-profit references</h3><div class="direction-toggle" role="group" aria-label="Trade direction"><button class="direction-button is-active" data-direction="buy" aria-pressed="true">Buy <span aria-hidden="true">↑</span></button><button class="direction-button" data-direction="sell" aria-pressed="false">Sell <span aria-hidden="true">↓</span></button></div></div>
         <p class="targets-intro" id="targets-intro">Buy targets are measured from today's low.</p>
         <div class="target-table" aria-label="Take-profit reference table"><div class="targets-head" aria-hidden="true"><span>% of typical move</span><span>Target price</span><span>Distance from entry</span><span></span></div><div id="target-list" class="target-list"><div class="target-empty">Loading target references…</div></div></div>
-        <div class="target-note"><span class="legend-line"></span><span>Planning references · not guarantees or signals</span></div>
-        <details class="detail-disclosure risk-disclosure"><summary>Check your reward vs. risk <span>+</span></summary><div class="risk-fields"><label class="field-label" for="entry-price">Planned entry price</label><div class="input-wrap"><span>$</span><input id="entry-price" type="number" inputmode="decimal" step="any" placeholder="Current price"></div><label class="field-label" for="stop-price">Optional stop-loss price</label><div class="input-wrap"><span>$</span><input id="stop-price" type="number" inputmode="decimal" step="any" placeholder="Add a stop-loss" aria-describedby="stop-help stop-error"></div><p class="field-error" id="stop-error" role="alert" hidden></p><p class="input-help" id="stop-help">For a Buy, a stop sits below entry. For a Sell, it sits above. RangeFuel does not decide whether the risk is acceptable.</p></div></details>
+        <div class="target-note"><span class="legend-line"></span><span>Planning references for your trade plan</span></div>
+        <details class="detail-disclosure risk-disclosure"><summary>Check your reward vs. risk <span>+</span></summary><div class="risk-fields"><label class="field-label" for="entry-price">Planned entry price</label><div class="input-wrap"><span>$</span><input id="entry-price" type="number" inputmode="decimal" step="any" placeholder="Current price"></div><label class="field-label" for="stop-price">Optional stop-loss price</label><div class="input-wrap"><span>$</span><input id="stop-price" type="number" inputmode="decimal" step="any" placeholder="Add a stop-loss" aria-describedby="stop-help stop-error"></div><p class="field-error" id="stop-error" role="alert" hidden></p><p class="input-help" id="stop-help">For a Buy, a stop sits below entry. For a Sell, it sits above. Use it to compare the reward available at each target.</p></div></details>
         <details class="detail-disclosure explanation-disclosure"><summary>Why this target is shown <span>+</span></summary><p class="explanation" id="explanation">Loading the calculation…</p></details>
       </section>
     </div>
   </section>
 </section>
 
-<details class="utility-disclosure app-utility"><summary><span>Historical replay</span><small>Walk through a stored CoinGecko candle</small><b>+</b></summary><div class="utility-body"><p>Replay a fixed research candle to compare the workflow without presenting history as live data.</p><button class="replay-button" id="replay-button">Load historical replay <span aria-hidden="true">↗</span></button></div></details>
+<details class="utility-disclosure app-utility"><summary><span>Historical replay</span><small>Review a saved market example</small><b>+</b></summary><div class="utility-body"><p>Review a saved market moment to see how the planning view works.</p><button class="replay-button" id="replay-button">Load historical replay <span aria-hidden="true">↗</span></button></div></details>

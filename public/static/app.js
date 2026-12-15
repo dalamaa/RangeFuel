@@ -100,11 +100,11 @@
     const label = $("#source-label");
     if (!label) return;
     if (data.is_demo) {
-      label.textContent = "Historical demo from real CoinGecko market data · " + utcDateTime(data.price_timestamp) + ".";
+      label.textContent = "Real historical CoinGecko market data · " + utcDateTime(data.price_timestamp) + ".";
     } else if (data.is_replay) {
       label.textContent = "Historical replay from CoinGecko market data · " + utcDateTime(data.price_timestamp) + ".";
     } else if (data.status === "stale") {
-      label.textContent = "Stored CoinGecko snapshot from " + utcDateTime(data.price_timestamp) + " · not live.";
+      label.textContent = "Saved market data from " + utcDateTime(data.price_timestamp) + " · not live.";
     } else {
       label.textContent = "Live price and historical candles: CoinGecko Onchain API.";
     }
@@ -147,7 +147,7 @@
     $("#consumption").textContent = percentageValue(Math.max(0, consumption));
     $("#fuel-status").textContent = status.label + " · " + percentageValue(remainingFuel) + "% left";
     $("#fuel-status").title = status.copy;
-    $("#gauge-summary").textContent = "Compared with the " + data.reference_days + " active-session average";
+    $("#gauge-summary").textContent = "Based on the last " + data.reference_days + " trading days";
     $("#fuel-remaining").textContent = percentageValue(remainingFuel) + "%";
     $("#session-high").textContent = price(analysis.session_high);
     $("#session-low").textContent = price(analysis.session_low);
@@ -168,8 +168,8 @@
   }
 
   function targetName(rangePct) {
-    if (rangePct < 100) return "Conservative reference";
-    if (rangePct === 100) return "Typical target";
+    if (rangePct < 100) return "Conservative target";
+    if (rangePct === 100) return "RangeFuel suggested TP";
     if (rangePct === 120) return "Extended target";
     return "Extended reference";
   }
@@ -178,10 +178,9 @@
     updateTargetDirectionCopy();
     const list = $("#target-list");
     if (!data.targets.length) {
-      list.innerHTML = "<div class='target-empty'>Target references are unavailable until enough completed daily candles are loaded.</div>";
+      list.innerHTML = "<div class='target-empty'>Profit targets will appear when enough market history is available.</div>";
       return;
     }
-    const directionLabel = state.direction === "buy" ? "Buy" : "Sell";
     const boundaryLabel = state.direction === "buy" ? "Projected upper boundary" : "Projected lower boundary";
     const boundary = state.direction === "buy" ? data.analysis.projected_upper_boundary : data.analysis.projected_lower_boundary;
     list.innerHTML = data.targets.map((target) => {
@@ -202,7 +201,7 @@
           "<div><span>From current price</span><strong>" + currentDistance + "</strong></div>" +
           "<div><span>From planned entry</span><strong class='" + (targetAhead ? "" : "is-behind") + "'>" + entryDistance + "</strong></div>" +
           "<div><span>Reference distance</span><strong>" + price(target.reference_range) + "</strong></div>" +
-          "<p class='target-detail-note'>" + boundaryLabel + " is " + price(boundary) + ". This " + target.range_pct + "% " + directionLabel.toLowerCase() + " reference is a planning distance, not a guaranteed limit.</p>" +
+          "<p class='target-detail-note'>" + boundaryLabel + " is " + price(boundary) + ". This is a planning distance to help you review your trade plan.</p>" +
         "</div>" +
       "</details>";
     }).join("");
@@ -258,7 +257,7 @@
     const time = $(timeSelector);
     if (!result) {
       value.textContent = "Not set";
-      time.textContent = "No illustrative level";
+      time.textContent = "No level set";
       return;
     }
     value.textContent = result.reached ? "Reached" : "Not reached";
@@ -268,6 +267,15 @@
 
   function planLabel(plan) {
     return plan.label || ratio(number(plan.target_multiple) / Math.max(number(plan.stop_multiple), 0.000001)) + " plan";
+  }
+
+  function customerEventLabel(label) {
+    return {
+      "Original take-profit": "Your original TP",
+      "Typical target": "RangeFuel suggested TP",
+      "Extended target": "Extended target",
+      "Stop-loss": "Stop-loss",
+    }[label] || label;
   }
 
   function renderDemoPlanOptions(demo) {
@@ -282,8 +290,8 @@
     container.hidden = false;
     container.innerHTML = "<div class='demo-plan-options-head'><span>Same entry and stop-loss</span><span>Outcome after reveal</span></div>" + plans.map((item, index) => {
       const outcome = outcomes[index];
-      const outcomeText = outcome ? (outcome.take_profit.reached ? "Target reached" : "Target missed") : "Hidden until reveal";
-      return "<div class='demo-plan-option'><strong>" + planLabel(item) + "</strong><span>Take-profit " + price(item.intended_take_profit || (demo.plan.entry + (demo.direction === "buy" ? 1 : -1) * number(item.target_multiple) * number(demo.rangefuel.typical_move))) + " · " + ratio(item.planned_reward_risk) + "</span><small>" + outcomeText + "</small></div>";
+      const outcomeText = outcome ? (outcome.take_profit.reached ? "TP reached" : "TP not reached") : "Shown after reveal";
+      return "<div class='demo-plan-option'><strong>" + planLabel(item) + "</strong><span>Your intended TP " + price(item.intended_take_profit || (demo.plan.entry + (demo.direction === "buy" ? 1 : -1) * number(item.target_multiple) * number(demo.rangefuel.typical_move))) + " · " + ratio(item.planned_reward_risk) + " reward-to-risk</span><small>" + outcomeText + "</small></div>";
     }).join("");
   }
 
@@ -293,14 +301,14 @@
     const plannedDistance = number(plan.planned_reward_distance, NaN);
     const typicalDistance = number(rangefuel.typical_target_distance, NaN);
     if (!Number.isFinite(plannedDistance) || !Number.isFinite(typicalDistance)) {
-      contrast.textContent = "Directional target distance is unavailable for this example.";
+      contrast.textContent = "The target distance is unavailable for this example.";
       return;
     }
     const originalText = price(Math.abs(plannedDistance));
     const typicalText = price(Math.abs(typicalDistance));
     contrast.textContent = rangefuel.typical_target_ahead
-      ? "Your take-profit is " + originalText + " away. The typical target is only " + typicalText + " away."
-      : "Your take-profit is " + originalText + " away. The typical target is " + typicalText + " behind entry.";
+      ? "Your intended TP is " + originalText + " away. RangeFuel suggested TP is only " + typicalText + " away."
+      : "Your intended TP is " + originalText + " away. RangeFuel suggested TP is " + typicalText + " behind entry.";
   }
 
   function chartSvgElement(name, attributes = {}) {
@@ -343,9 +351,9 @@
     const valueOrNaN = (value) => value == null ? NaN : number(value, NaN);
     const levels = [
       { label: "Entry", value: valueOrNaN(demo.plan.entry), color: "#d9e5df", dash: "" },
-      { label: "Typical target", value: valueOrNaN(demo.rangefuel.typical_target_price), color: "#45d69b", dash: "" },
+      { label: "RangeFuel suggested TP", value: valueOrNaN(demo.rangefuel.typical_target_price), color: "#45d69b", dash: "" },
       { label: "Extended target", value: valueOrNaN(demo.rangefuel.extended_target_price), color: "#c6d65b", dash: "4 4" },
-      { label: "Original take-profit", value: valueOrNaN(demo.plan.intended_take_profit), color: "#f2c45c", dash: "3 3" },
+      { label: "Your original TP", value: valueOrNaN(demo.plan.intended_take_profit), color: "#f2c45c", dash: "3 3" },
       { label: "Stop-loss", value: valueOrNaN(demo.plan.intended_stop_loss), color: "#ff625b", dash: "4 4" },
     ];
     const primaryTakeProfit = valueOrNaN(demo.plan.intended_take_profit);
@@ -426,7 +434,7 @@
         y: margin.top + 12 + (index % 3) * 13,
         class: "demo-chart-event-label",
       });
-      eventLabel.textContent = event.label + elapsedText;
+      eventLabel.textContent = customerEventLabel(event.label) + elapsedText;
       svg.appendChild(eventLabel);
     });
     const legend = $("#demo-chart-legend");
@@ -467,7 +475,7 @@
       ? crossingEvents.map((event) => {
         const result = resultForLabel[event.label];
         const elapsedText = result?.hours != null ? " · " + elapsed(result.hours) : "";
-        return event.label + elapsedText + " · " + event.timestamp + " · level " + price(event.price) + " · candle H " + price(event.candle?.high) + " / L " + price(event.candle?.low);
+        return customerEventLabel(event.label) + elapsedText + " · " + event.timestamp + " · level " + price(event.price) + " · candle H " + price(event.candle?.high) + " / L " + price(event.candle?.low);
       }).join("\n")
       : "No target or stop crossing was observed in the window.";
     details.hidden = false;
@@ -477,9 +485,9 @@
     const original = outcome.original_take_profit;
     const typical = outcome.typical_target;
     const reversal = outcome.reversal_after_typical_target;
-    if (reversal && reversal.reached) return { label: "Reversed after typical target", detail: elapsed(reversal.hours) };
-    if (original && original.reached) return { label: "Original target reached", detail: elapsed(original.hours) };
-    if (typical && typical.reached) return { label: "Typical target only", detail: elapsed(typical.hours) };
+    if (reversal && reversal.reached) return { label: "Reversed after RangeFuel suggested TP", detail: elapsed(reversal.hours) };
+    if (original && original.reached) return { label: "Your original TP reached", detail: elapsed(original.hours) };
+    if (typical && typical.reached) return { label: "RangeFuel suggested TP only", detail: elapsed(typical.hours) };
     return { label: "Neither target reached", detail: "within 24h" };
   }
 
@@ -492,7 +500,7 @@
     $("#demo-section").hidden = false;
     $("#demo-asset").textContent = demo.asset_name;
     $("#demo-timestamp").textContent = utcDateTime(demo.event_timestamp);
-    $("#demo-direction").textContent = demo.direction === "buy" ? "Illustrative Buy" : "Illustrative Sell";
+    $("#demo-direction").textContent = demo.direction === "buy" ? "Example Buy trade" : "Example Sell trade";
     $("#demo-scenario-title").textContent = demo.title;
     $("#demo-scenario-description").textContent = demo.description;
     $("#demo-plan-direction").textContent = demo.direction === "buy" ? "Buy" : "Sell";
@@ -500,7 +508,7 @@
     $("#demo-plan-take-profit").textContent = price(plan.intended_take_profit);
     $("#demo-plan-stop").textContent = price(plan.intended_stop_loss);
     $("#demo-plan-reward-risk").textContent = ratio(plan.planned_reward_risk);
-    $("#demo-plan-note").textContent = planLabel(plan) + ": a fixed " + percentageValue(number(plan.stop_multiple) * 100) + "% of the typical move at risk, with the original take-profit set at " + percentageValue(number(plan.target_multiple) * 100) + "% of that move.";
+    $("#demo-plan-note").textContent = planLabel(plan) + ": Your intended TP is " + price(plan.intended_take_profit) + " and your stop-loss is " + price(plan.intended_stop_loss) + " for " + ratio(plan.planned_reward_risk) + " reward-to-risk.";
     renderDemoPlanOptions(demo);
     renderDemoDistanceContrast(plan, rangefuel);
     $("#demo-typical-move").textContent = price(rangefuel.typical_move);
@@ -517,7 +525,7 @@
       : "Unavailable";
     $("#demo-typical-reward-risk").textContent = ratio(rangefuel.typical_reward_risk);
     $("#demo-original-move").textContent = percentageValue(rangefuel.original_target_required_pct) + "%";
-    $("#demo-implication").textContent = demo.implication || "RangeFuel compares the hypothetical plan with the typical directional target available at this historical timestamp.";
+    $("#demo-implication").textContent = demo.implication || "RangeFuel compares your intended TP with the room available from this entry.";
     $$(".demo-tab").forEach((tab) => {
       const active = tab.dataset.scenarioId === demo.id;
       tab.setAttribute("aria-selected", active ? "true" : "false");
@@ -545,8 +553,8 @@
     $("#demo-movement").textContent = "+" + price(demo.outcome.max_favorable_move) + " / −" + price(demo.outcome.max_adverse_move);
     const ambiguous = demo.outcome.ambiguous_events || [];
     $("#demo-ambiguity").textContent = ambiguous.length
-      ? "Ambiguous order: " + ambiguous.join("; ") + " crossed in the same 5-minute candle. Their intrabar order is unknown."
-      : "First-crossing times use cached 5-minute candles; order inside one candle is unknown.";
+      ? "Some levels crossed in the same 5-minute candle, so their exact order cannot be confirmed: " + ambiguous.join("; ") + "."
+      : "Crossing times come from 5-minute market data, so the exact order inside one candle cannot be confirmed.";
     $("#demo-takeaway").textContent = demo.takeaway || "";
     renderDemoChart(demo);
     renderDemoVerification(demo);

@@ -41,7 +41,7 @@
             <figure class="hero-replay-figure">
               <svg class="hero-replay-chart" viewBox="0 0 {{ hero_replay.chart_width }} {{ hero_replay.chart_height }}" role="img" aria-labelledby="hero-replay-chart-title hero-replay-chart-desc">
                 <title id="hero-replay-chart-title">Right direction. Wrong profit target.</title>
-                <desc id="hero-replay-chart-desc">Real historical market data shows a hypothetical Sell entry reaching the RangeFuel suggested target before reversing, while the original profit target is not reached.</desc>
+                <desc id="hero-replay-chart-desc">Real historical market data shows an example Sell trade reaching the RangeFuel suggested TP before reversing, while Your original TP is not reached.</desc>
                 <rect class="hero-replay-surface" x="0" y="0" width="{{ hero_replay.chart_width }}" height="{{ hero_replay.chart_height }}"></rect>
                 <g class="hero-replay-levels" aria-hidden="true">
                   {% for level in hero_replay.levels %}<line class="hero-replay-level {{ level.class_name }}" x1="{{ hero_replay.label_line_start }}" y1="{{ level.y }}" x2="{{ hero_replay.plot_right }}" y2="{{ level.y }}"></line><text class="hero-replay-level-label {{ level.class_name }}" x="8" y="{{ level.label_y }}">{{ level.label }}</text><text class="hero-replay-level-price {{ level.class_name }}" x="8" y="{{ level.price_y }}">{{ level.price }}</text>{% endfor %}
@@ -69,15 +69,15 @@
         </div>
         <div class="landing-context-grid">
           <article class="landing-context-card">
-            <h3>Illustrative Buy plan</h3>
+            <h3>Example Buy trade</h3>
             <p>Your strategy gives a valid Buy signal. Your stop-loss is 60 points away, so you need a 60-point profit target for 1:1 reward-to-risk.</p>
-            <div class="example-metrics"><div><span>Intended target</span><strong>60 points</strong><small>1:1 planned reward-to-risk</small></div><div><span>Typical target</span><strong>20 points</strong><small>0.33:1 reward-to-risk</small></div></div>
-            <p class="context-note">The typical directional target is only 20 points away. That is different from remaining daily range allowance.</p>
+            <div class="example-metrics"><div><span>Your intended TP</span><strong>60 points</strong><small>1:1 planned reward-to-risk</small></div><div><span>RangeFuel suggested TP</span><strong>20 points</strong><small>0.33:1 reward-to-risk</small></div></div>
+            <p class="context-note">RangeFuel suggested TP is only 20 points away. That is different from Market fuel remaining, which describes the size of the whole move, not its direction.</p>
           </article>
           <article class="landing-context-card">
-            <h3>What the context changes</h3>
+            <h3>How RangeFuel makes a difference</h3>
             <p>The market could move 35 points in your favour, reverse and eventually hit the stop-loss. You might keep the plan, move the target closer, take partial profits, use a trailing stop or skip the trade.</p>
-            <p class="context-note">Illustrative example only. RangeFuel provides information; it does not automate the decision.</p>
+            <p class="context-note">Same trading strategy. Better-informed decisions.</p>
           </article>
         </div>
       </section>
@@ -85,7 +85,7 @@
       <section class="landing-use-cases" aria-labelledby="use-cases-title">
         <div class="landing-section-heading"><p class="eyebrow">Practical use cases</p><h2 id="use-cases-title">One tool. Multiple ways to trade smarter.</h2></div>
         <div class="use-case-grid">
-          <article><strong>Set realistic profit targets.</strong><span>Compare your target with the typical directional distance.</span></article>
+          <article><strong>Set realistic profit targets.</strong><span>Compare your target with the RangeFuel suggested TP distance.</span></article>
           <article><strong>Filter out unattractive trades.</strong><span>See when the reward may no longer justify the risk.</span></article>
           <article><strong>Protect potential profits.</strong><span>Plan closer targets, partial profits or a trailing stop.</span></article>
           <article><strong>Make better-informed risk decisions.</strong><span>Use the same range context when sizing or managing a position.</span></article>
@@ -111,11 +111,11 @@
 
       <section class="landing-examples" aria-labelledby="examples-title">
         <div class="landing-section-heading"><p class="eyebrow">Historical examples</p><h2 id="examples-title">See RangeFuel in action.</h2></div>
-        <p class="landing-examples-intro">These selected examples use real historical CoinGecko market data. The trading plans are hypothetical; the subsequent price paths are historical.</p>
+        <p class="landing-examples-intro">These selected examples use real historical CoinGecko market data. The trade plans are examples; see what happened next in each market.</p>
         <div class="historical-card-grid">
-          <article class="historical-card"><span class="historical-card-label">Take profit before the reversal</span><strong>Tokenized gold · Sell · 82.9% covered</strong><p>The Typical target was reached, price reversed through entry and the illustrative stop was crossed, while the original 2:1 target was missed within 24 hours.</p><a class="text-link" href="/demo#take-profit-before-reversal-gold">View this scenario <span aria-hidden="true">↗</span></a></article>
-          <article class="historical-card"><span class="historical-card-label">Is the reward worth the risk?</span><strong>Tokenized S&amp;P 500 · Sell</strong><p>The same stop-loss left both hypothetical reward plans beyond the Typical and Extended references after the market had already used most of its typical move.</p><a class="text-link" href="/demo#reward-risk-sp500">View this scenario <span aria-hidden="true">↗</span></a></article>
-          <article class="historical-card"><span class="historical-card-label">Avoid a late buy</span><strong>Tokenized S&amp;P 500 · Buy · 90% covered</strong><p>The Typical target was reached in about 25 minutes, but the original 1:1 target was missed and the illustrative stop was crossed in about 55 minutes.</p><a class="text-link" href="/demo#late-buy-sp500">View this scenario <span aria-hidden="true">↗</span></a></article>
+          <article class="historical-card"><span class="historical-card-label">Take profit before the reversal</span><strong>Tokenized gold · Sell · 82.9% covered</strong><p>RangeFuel suggested TP was reached, price reversed through entry and the stop-loss was crossed, while Your original TP was missed within 24 hours.</p><a class="text-link" href="/demo#take-profit-before-reversal-gold">View this scenario <span aria-hidden="true">↗</span></a></article>
+          <article class="historical-card"><span class="historical-card-label">Is the reward worth the risk?</span><strong>Tokenized S&amp;P 500 · Sell</strong><p>The same stop-loss left both intended targets beyond the RangeFuel suggested TP and Extended target after the market had used most of its typical daily range.</p><a class="text-link" href="/demo#reward-risk-sp500">View this scenario <span aria-hidden="true">↗</span></a></article>
+          <article class="historical-card"><span class="historical-card-label">Avoid a late buy</span><strong>Tokenized S&amp;P 500 · Buy · 90% covered</strong><p>RangeFuel suggested TP was reached in about 25 minutes, but Your original TP was missed and the stop-loss was crossed in about 55 minutes.</p><a class="text-link" href="/demo#late-buy-sp500">View this scenario <span aria-hidden="true">↗</span></a></article>
         </div>
         <a class="hero-action hero-action-secondary landing-demo-link" href="/demo">Explore all six historical scenarios <span aria-hidden="true">→</span></a>
       </section>
