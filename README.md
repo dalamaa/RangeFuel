@@ -4,29 +4,29 @@
 
 [Open the live application](https://rangefuel.vercel.app/) · [Try the interactive demo](https://rangefuel.vercel.app/demo) · [Read the methodology](https://rangefuel.vercel.app/methodology)
 
-Your trading strategy tells you when to enter. RangeFuel helps you decide whether the trade is worth taking.
+Avoid unnecessary losses. Set realistic profit targets. Know when a trade is worth taking.
 
-See how far the market has already moved and how much further it could typically travel, so you can make better-informed entries, set realistic profit targets and avoid unnecessary risk.
+Ever watched a profitable trade turn into a loss because your take-profit was never reached? Or entered a trade only to realise you were already too late?
 
-RangeFuel is remaining-range trading intelligence for intraday traders of tokenized gold and S&P 500 assets on Solana. It complements an existing strategy. It does not generate entry signals, predict prices, execute trades or promise profitability.
+RangeFuel helps you assess how much further the market could typically move, so you can make better trading decisions without changing your existing strategy.
 
-Powered by CoinGecko.
+For intraday traders of tokenized gold and S&P 500 on Solana. Powered by CoinGecko. Built for Solana.
 
 ![RangeFuel dashboard showing the fuel gauge and directional profit targets](docs/assets/rangefuel-dashboard.png)
 
 The dashboard shows the selected Solana asset, today's UTC move, the percentage of a typical daily move already covered, and Buy/Sell target references measured from the current or planned entry.
 
-## The problem: a good signal does not always mean a good trade
+## The problem: you can get the direction right and still lose money
 
-Many trading signals identify when to enter without accounting for how much of the market's typical daily move has already happened. A familiar take-profit can be unrealistic after a large move, even when the entry signal itself remains valid.
+Many trading signals identify when to enter without accounting for how much of the market's typical move has already happened. A familiar take-profit can be unrealistic after a large move, even when the entry signal itself remains valid.
 
 ### A simple example
 
-Illustrative Buy example, assuming the intended entry is today's high: if the typical directional target is 30 points away, a 20-point profit target fits within that distance. A 50-point target requires an extended move.
+Illustrative Buy example: your strategy gives a valid Buy signal and your stop-loss is 60 points away. You therefore need a 60-point profit target for a 1:1 reward-to-risk ratio. But what if the typical directional target is only 20 points away?
 
-The directional target distance is measured from the intended entry. It is different from remaining daily range allowance, which is only a range-size reference. Neither is a guaranteed price limit.
+Your intended target is 60 points away, but the typical target is only 20 points away. At that typical target, the available reward-to-risk ratio is 20 ÷ 60 = **0.33:1**. The market could move 35 points in your favour, reverse and eventually hit the stop-loss.
 
-Depending on their existing strategy, traders may keep the target, adjust it, take partial profits, use a trailing stop or skip the trade. These are trader decisions, not automated RangeFuel features.
+The directional target distance is measured from the intended entry. It is different from remaining daily range allowance, which is only a range-size reference. Neither is a guaranteed price limit. This example is illustrative, not a record of an executed trade.
 
 ## How RangeFuel helps
 
@@ -38,6 +38,19 @@ Depending on their existing strategy, traders may keep the target, adjust it, ta
 
 The live dashboard uses actual CoinGecko 5-minute token candles grouped into UTC daily sessions. Current price data remains separate from the historical reference.
 
+## One tool. Multiple ways to trade smarter.
+
+- Set realistic profit targets.
+- Filter out unattractive trades.
+- Protect potential profits through closer targets, partial profits or trailing-stop planning.
+- Make better-informed risk and position-sizing decisions.
+
+These are applications of existing information, not automated features.
+
+## Built for traders who already have a strategy.
+
+RangeFuel is designed for set-and-forget traders, intraday traders, rule-based traders with reward-to-risk requirements and active traders managing open positions.
+
 ## What makes RangeFuel different
 
 - Remaining-range intelligence rather than a directional trading signal.
@@ -47,11 +60,19 @@ The live dashboard uses actual CoinGecko 5-minute token candles grouped into UTC
 - Historical research with matched baseline comparisons, day-block bootstrap uncertainty estimates and transparent limitations.
 - Initial specialization in tokenized traditional financial assets on Solana.
 
-## Historical demonstration
+## See RangeFuel in action
 
 The [guided historical demo](https://rangefuel.vercel.app/demo) uses six selected examples from cached CoinGecko 5-minute candles. Before the reveal, it shows only information available at the historical decision point. After the reveal, it shows actual subsequent candles, target and stop crossings, elapsed times, favorable/adverse movement and supporting evidence.
 
 The plan is hypothetical; the candles and outcomes are historical. These examples are educational, not representative strategy performance or proof of trading profitability. When multiple levels fall within one 5-minute candle, their intrabar order is unknown.
+
+Three practical examples:
+
+- **Take profit before the reversal:** Tokenized gold Sell, 82.9% of the typical move covered. The Typical target was reached, price reversed through entry and the illustrative stop was crossed, while the original 2:1 target was missed within 24 hours.
+- **Is the reward worth the risk?:** Tokenized S&P 500 Sell. The same stop-loss left both hypothetical reward plans beyond the Typical and Extended references.
+- **Avoid a late buy:** Tokenized S&amp;P 500 Buy, 90% covered. The Typical target was reached in about 25 minutes, but the original 1:1 target was missed and the illustrative stop was crossed in about 55 minutes.
+
+[Explore all six historical scenarios](https://rangefuel.vercel.app/demo)
 
 ![Historical demo comparing an original plan with RangeFuel references](docs/assets/rangefuel-demo-outcome.png)
 
@@ -81,9 +102,11 @@ Read the supporting material:
 - [Preserved research reports and charts](data/results/)
 - [Methodology page](https://rangefuel.vercel.app/methodology)
 
-## How CoinGecko powers RangeFuel
+## Powered by CoinGecko. Built for Solana.
 
 CoinGecko is central to RangeFuel. The server loads the Analyst API key with `python-dotenv`, requests onchain Solana market data, performs the calculations server-side and sends only the values needed by the browser. The API key is never included in frontend code or repository files.
+
+Today, CoinGecko's current prices and historical candles power RangeFuel's analysis, target references, research and historical replays. Removing CoinGecko removes the foundation of that functionality.
 
 | Endpoint | Retrieved data | RangeFuel use | User benefit |
 | --- | --- | --- | --- |
@@ -92,7 +115,7 @@ CoinGecko is central to RangeFuel. The server loads the Analyst API key with `py
 
 The research phase also retrieved token and specific-pool OHLCV separately. The deployed live dashboard uses the verified token endpoint above; the bundled token histories power the demo, replay and clearly labeled stored-data fallback. If CoinGecko is removed, the application loses its live current-price/candle refresh and the data provenance behind the historical planning surface, even though bundled replay files can still support a labeled fallback.
 
-## How Solana is used
+### How Solana is used
 
 RangeFuel uses real CoinGecko onchain market data for two Solana tokenized assets:
 

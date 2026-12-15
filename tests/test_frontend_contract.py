@@ -14,22 +14,32 @@ def test_dashboard_javascript_selectors_exist_in_the_template():
     assert not (javascript_ids - template_ids)
 
 
-def test_demo_invitation_and_primary_action_are_present():
+def test_benefit_led_landing_copy_and_actions_are_present():
     template = "\n".join((ROOT / "templates" / name).read_text() for name in ("index.html", "partials/_topbar.html"))
 
     assert "Before you trade, know how much room the market has left." in template
-    assert "Your trading strategy tells you when to enter. RangeFuel helps you decide whether the trade is worth taking." in template
-    assert "See how far the market has already moved and how much further it could typically travel" in template
-    assert "A good signal doesn't always mean a good trade." in template
+    assert "Avoid unnecessary losses. Set realistic profit targets. Know when a trade is worth taking." in template
+    assert "Ever watched a profitable trade turn into a loss because your take-profit was never reached?" in template
+    assert "RangeFuel helps you assess how much further the market could typically move" in template
     assert "For intraday traders of tokenized gold and S&amp;P 500 on Solana." in template
-    assert "See the idea with real historical market situations." in template
+    assert "Powered by CoinGecko. Built for Solana." in template
     assert "Live price and historical candles: CoinGecko Onchain API." in template
-    assert "30 points in context" in template
+    assert "You can get the direction right and still lose money." in template
+    assert "60 points" in template
+    assert "0.33:1 reward-to-risk" in template
+    assert "One tool. Multiple ways to trade smarter." in template
+    assert "Built for traders who already have a strategy." in template
+    assert "See RangeFuel in action." in template
+    assert "Built on real market data. Backed by historical research." in template
+    assert "Powered by CoinGecko. Built for Solana." in template
     assert "Two assets today. A much larger market tomorrow." in template
+    assert '<a href="/">Home</a>' in template
+    assert '<a href="/#trade-context">How It Works</a>' in template
     assert 'href="/demo" id="demo-nav-link"' in template
-    assert template.index('id="demo-button"') < template.index('id="live-market-button"')
-    assert 'class="hero-action hero-action-primary" id="demo-button"' in template
-    assert 'class="hero-action hero-action-secondary" id="live-market-button"' in template
+    assert 'class="hero-action hero-action-primary" id="live-market-button"' in template
+    assert 'class="hero-action hero-action-secondary" id="demo-button"' in template
+    assert "Use RangeFuel Now" in template
+    assert "Try the Demo" in template
 
 
 def test_demo_route_has_a_stable_demo_surface():
@@ -57,6 +67,8 @@ def test_demo_route_has_a_stable_demo_surface():
     assert 'id="demo-section"' in demo_html
     assert 'id="demo-title">See the difference RangeFuel makes' in demo_html
     assert "Assess the plan before the outcome" in demo_html
+    assert '<a href="/#trade-context">How It Works</a>' in demo_html
+    assert "Use RangeFuel" in demo_html
 
 
 def test_landing_metadata_uses_approved_positioning():

@@ -8,15 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='submission-corrections-20261214') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='positioning-20261214') }}">
 </head>
 <body>
   <div class="page-shell methodology-page">
-    <header class="topbar">
-      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>RangeFuel</span></a>
-      <nav class="nav-links" aria-label="Main navigation"><a href="/">Dashboard</a><a href="/methodology">Methodology</a></nav>
-      <div class="provider-chip"><span class="provider-dot"></span> CoinGecko data</div>
-    </header>
+    {% include "partials/_topbar.html" %}
     <main>
       <section class="hero-grid methodology-hero">
         <div class="hero-copy"><p class="eyebrow">Remaining-range trading intelligence</p><h1>How the numbers<br><em>are calculated.</em></h1></div>
@@ -60,7 +56,7 @@
         </div>
       </section>
     </main>
-    <footer class="footer"><span>RangeFuel · range planning, not trade signals</span><span><a href="/">Return to dashboard</a></span></footer>
+    {% include "partials/_footer.html" %}
   </div>
 </body>
 </html>
