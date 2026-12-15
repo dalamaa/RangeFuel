@@ -439,13 +439,8 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0; }
 .segment-orange { stroke: var(--fuel-orange); }
 .segment-red { stroke: var(--fuel-red); }
 .segment-dark-red { stroke: var(--fuel-deep-red); }
-/* Directional gauges show remaining fuel: empty is red and a full reserve is green. */
-.directional-gauge-card .segment-green, .demo-directional-gauge-card .segment-green { stroke: var(--fuel-red); }
-.directional-gauge-card .segment-lime, .demo-directional-gauge-card .segment-lime { stroke: var(--fuel-orange); }
-.directional-gauge-card .segment-gold, .demo-directional-gauge-card .segment-gold { stroke: var(--fuel-amber); }
-.directional-gauge-card .segment-orange, .demo-directional-gauge-card .segment-orange { stroke: var(--fuel-lime); }
-.directional-gauge-card .segment-red, .demo-directional-gauge-card .segment-red,
-.directional-gauge-card .segment-dark-red, .demo-directional-gauge-card .segment-dark-red { stroke: var(--fuel-green); }
+/* Directional gauges show consumed fuel: empty is red and a fresh move is green. */
+.directional-gauge-card .segment-dark-red, .demo-directional-gauge-card .segment-dark-red { stroke: var(--fuel-red); }
 .gauge-ticks line { stroke: #b5c1b7; stroke-width: 2; }
 .gauge-ticks text { fill: var(--dim); font-family: var(--mono); font-size: 10px; text-anchor: middle; }
 .gauge-needle {

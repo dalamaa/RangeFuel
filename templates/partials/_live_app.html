@@ -35,32 +35,32 @@
       <section class="gauge-panel" aria-label="Fuel gauge">
         <div class="directional-gauge-grid">
           <article class="directional-gauge-card is-buy" id="buy-fuel-card" data-direction="buy" aria-labelledby="buy-fuel-title">
-            <div class="directional-gauge-head"><h4 class="directional-gauge-title" id="buy-fuel-title">Buy fuel remaining</h4><span id="buy-fuel-status">Loading…</span></div>
+            <div class="directional-gauge-head"><h4 class="directional-gauge-title" id="buy-fuel-title">Buy fuel consumed</h4><span id="buy-fuel-status">Loading…</span></div>
             <div class="gauge-wrap directional-gauge-wrap">
               <svg class="fuel-gauge" viewBox="0 0 520 320" role="img" aria-labelledby="buy-fuel-title buy-fuel-desc" id="buy-fuel-gauge-svg">
-                <desc id="buy-fuel-desc">Automotive-style semicircular gauge showing the percentage of the directional Buy target distance still remaining.</desc>
+                <desc id="buy-fuel-desc">Automotive-style semicircular gauge showing the percentage of the directional Buy target distance already consumed.</desc>
                 <path class="gauge-track" d="M60 240 A200 200 0 0 1 460 240" pathLength="100"></path>
                 <path class="gauge-segment segment-green" d="M60 240 A200 200 0 0 1 118.6 98.6" pathLength="25"></path><path class="gauge-segment segment-lime" d="M118.6 98.6 A200 200 0 0 1 260 40" pathLength="25"></path><path class="gauge-segment segment-gold" d="M260 40 A200 200 0 0 1 401.4 98.6" pathLength="25"></path><path class="gauge-segment segment-orange" d="M401.4 98.6 A200 200 0 0 1 438.2 149.2" pathLength="10"></path><path class="gauge-segment segment-red" d="M438.2 149.2 A200 200 0 0 1 457.5 208.7" pathLength="10"></path><path class="gauge-segment segment-dark-red" d="M457.5 208.7 A200 200 0 0 1 460 240" pathLength="5"></path>
                 <g class="gauge-ticks" aria-hidden="true"><line x1="60" y1="240" x2="47" y2="240"></line><line x1="118.6" y1="98.6" x2="109" y2="89"></line><line x1="260" y1="40" x2="260" y2="27"></line><line x1="401.4" y1="98.6" x2="411" y2="89"></line><line x1="460" y1="240" x2="473" y2="240"></line><text x="46" y="276">0</text><text x="109" y="78">25</text><text x="260" y="22">50</text><text x="411" y="78">75</text><text x="480" y="276">100</text></g>
-                <g class="gauge-needle" id="buy-gauge-needle" aria-hidden="true" style="transform: rotate(-90deg)"><path class="needle-shadow" d="M260 240 L260 54"></path><path class="needle-stem" d="M260 240 L260 54"></path><circle class="needle-cap" cx="260" cy="240" r="12"></circle><circle class="needle-center" cx="260" cy="240" r="5"></circle></g>
+                <g class="gauge-needle" id="buy-gauge-needle" aria-hidden="true"><path class="needle-shadow" d="M260 240 L74 240"></path><path class="needle-stem" d="M260 240 L74 240"></path><circle class="needle-cap" cx="260" cy="240" r="12"></circle><circle class="needle-center" cx="260" cy="240" r="5"></circle></g>
               </svg>
               <div class="gauge-center-mark" aria-hidden="true"><svg class="fuel-pump-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 22h12" /><path d="M4 9h10" /><path d="M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18" /><path d="M14 6h1a2 2 0 0 1 2 2v4" /><path d="m17 5 2 2v11a2 2 0 0 1-2 2h-1" /><path d="M8 6h3" /></svg></div>
-              <div class="directional-reading" aria-live="polite"><strong><span id="buy-fuel-remaining">—</span><small>%</small></strong><span>fuel remaining</span></div>
+              <div class="directional-reading" aria-live="polite"><strong><span id="buy-fuel-consumed">—</span><small>%</small></strong><span>fuel consumed</span></div>
             </div>
             <div class="directional-gauge-metrics"><div><span>Distance to suggested TP</span><strong id="buy-fuel-distance">—</strong></div><div><span>Suggested TP</span><strong id="buy-fuel-target">—</strong></div></div>
           </article>
           <article class="directional-gauge-card is-sell" id="sell-fuel-card" data-direction="sell" aria-labelledby="sell-fuel-title" hidden>
-            <div class="directional-gauge-head"><h4 class="directional-gauge-title" id="sell-fuel-title">Sell fuel remaining</h4><span id="sell-fuel-status">Loading…</span></div>
+            <div class="directional-gauge-head"><h4 class="directional-gauge-title" id="sell-fuel-title">Sell fuel consumed</h4><span id="sell-fuel-status">Loading…</span></div>
             <div class="gauge-wrap directional-gauge-wrap">
               <svg class="fuel-gauge" viewBox="0 0 520 320" role="img" aria-labelledby="sell-fuel-title sell-fuel-desc" id="sell-fuel-gauge-svg">
-                <desc id="sell-fuel-desc">Automotive-style semicircular gauge showing the percentage of the directional Sell target distance still remaining.</desc>
+                <desc id="sell-fuel-desc">Automotive-style semicircular gauge showing the percentage of the directional Sell target distance already consumed.</desc>
                 <path class="gauge-track" d="M60 240 A200 200 0 0 1 460 240" pathLength="100"></path>
                 <path class="gauge-segment segment-green" d="M60 240 A200 200 0 0 1 118.6 98.6" pathLength="25"></path><path class="gauge-segment segment-lime" d="M118.6 98.6 A200 200 0 0 1 260 40" pathLength="25"></path><path class="gauge-segment segment-gold" d="M260 40 A200 200 0 0 1 401.4 98.6" pathLength="25"></path><path class="gauge-segment segment-orange" d="M401.4 98.6 A200 200 0 0 1 438.2 149.2" pathLength="10"></path><path class="gauge-segment segment-red" d="M438.2 149.2 A200 200 0 0 1 457.5 208.7" pathLength="10"></path><path class="gauge-segment segment-dark-red" d="M457.5 208.7 A200 200 0 0 1 460 240" pathLength="5"></path>
                 <g class="gauge-ticks" aria-hidden="true"><line x1="60" y1="240" x2="47" y2="240"></line><line x1="118.6" y1="98.6" x2="109" y2="89"></line><line x1="260" y1="40" x2="260" y2="27"></line><line x1="401.4" y1="98.6" x2="411" y2="89"></line><line x1="460" y1="240" x2="473" y2="240"></line><text x="46" y="276">0</text><text x="109" y="78">25</text><text x="260" y="22">50</text><text x="411" y="78">75</text><text x="480" y="276">100</text></g>
-                <g class="gauge-needle" id="sell-gauge-needle" aria-hidden="true" style="transform: rotate(-90deg)"><path class="needle-shadow" d="M260 240 L260 54"></path><path class="needle-stem" d="M260 240 L260 54"></path><circle class="needle-cap" cx="260" cy="240" r="12"></circle><circle class="needle-center" cx="260" cy="240" r="5"></circle></g>
+                <g class="gauge-needle" id="sell-gauge-needle" aria-hidden="true"><path class="needle-shadow" d="M260 240 L74 240"></path><path class="needle-stem" d="M260 240 L74 240"></path><circle class="needle-cap" cx="260" cy="240" r="12"></circle><circle class="needle-center" cx="260" cy="240" r="5"></circle></g>
               </svg>
               <div class="gauge-center-mark" aria-hidden="true"><svg class="fuel-pump-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 22h12" /><path d="M4 9h10" /><path d="M4 22V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v18" /><path d="M14 6h1a2 2 0 0 1 2 2v4" /><path d="m17 5 2 2v11a2 2 0 0 1-2 2h-1" /><path d="M8 6h3" /></svg></div>
-              <div class="directional-reading" aria-live="polite"><strong><span id="sell-fuel-remaining">—</span><small>%</small></strong><span>fuel remaining</span></div>
+              <div class="directional-reading" aria-live="polite"><strong><span id="sell-fuel-consumed">—</span><small>%</small></strong><span>fuel consumed</span></div>
             </div>
             <div class="directional-gauge-metrics"><div><span>Distance to suggested TP</span><strong id="sell-fuel-distance">—</strong></div><div><span>Suggested TP</span><strong id="sell-fuel-target">—</strong></div></div>
           </article>

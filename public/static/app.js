@@ -7,8 +7,6 @@
     data: null,
     timer: null,
     toastTimer: null,
-    needleFrames: { buy: null, sell: null },
-    needleVisualAngles: { buy: null, sell: null },
     demoId: null,
     demoIndex: 0,
     demoScenarios: [],
@@ -95,43 +93,33 @@
     if (data.status === "stale") toast(data.stale_reason || "Showing stored market data.");
   }
 
-  function directionalStatus(remaining, targetReached) {
-    if (targetReached || remaining <= 0) return { level: "empty", color: "#ff625b", label: "At target reference" };
-    if (remaining <= 25) return { level: "nearly-empty", color: "#ff625b", label: "Nearly empty" };
-    if (remaining <= 50) return { level: "low", color: "#ff9459", label: "Low fuel" };
-    if (remaining <= 75) return { level: "running-down", color: "#f2c45c", label: "Fuel running down" };
-    if (remaining < 85) return { level: "plenty", color: "#c6d65b", label: "Plenty of fuel" };
+  function directionalStatus(consumed, targetReached) {
+    if (targetReached || consumed >= 100) return { level: "empty", color: "#ff625b", label: "At target reference" };
+    if (consumed >= 95) return { level: "nearly-empty", color: "#ff625b", label: "Nearly empty" };
+    if (consumed >= 85) return { level: "nearly-empty", color: "#ff625b", label: "Nearly empty" };
+    if (consumed >= 75) return { level: "nearly-empty", color: "#ff9459", label: "Nearly empty" };
+    if (consumed >= 50) return { level: "low", color: "#f2c45c", label: "Low fuel" };
+    if (consumed >= 25) return { level: "running-down", color: "#c6d65b", label: "Fuel running down" };
     return { level: "plenty", color: "#45d69b", label: "Plenty of fuel" };
   }
 
-  function directionalNeedleAngle(remaining) {
-    const visual = Math.max(0, Math.min(100, number(remaining)));
-    return -90 + (visual / 100) * 180;
+  function directionalNeedleEndpoint(consumed) {
+    const visual = Math.max(0, Math.min(100, number(consumed)));
+    const angle = (-90 + (visual / 100) * 180) * Math.PI / 180;
+    return {
+      x: 260 + 186 * Math.sin(angle),
+      y: 240 - 186 * Math.cos(angle),
+    };
   }
 
-  function animateDirectionalNeedle(direction, remaining) {
+  function renderDirectionalNeedle(direction, consumed) {
     const key = direction + "-fuel";
     const needle = $("#" + key.replace("-fuel", "") + "-gauge-needle");
     if (!needle) return;
-    const targetAngle = directionalNeedleAngle(remaining);
-    const startAngle = state.needleVisualAngles[direction] == null ? -90 : state.needleVisualAngles[direction];
-    window.cancelAnimationFrame(state.needleFrames[direction]);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      needle.style.transform = "rotate(" + targetAngle + "deg)";
-      state.needleVisualAngles[direction] = targetAngle;
-      return;
-    }
-    const startedAt = performance.now();
-    const duration = 820;
-    const step = (now) => {
-      const progress = Math.min(1, (now - startedAt) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const angle = startAngle + (targetAngle - startAngle) * eased;
-      needle.style.transform = "rotate(" + angle + "deg)";
-      state.needleVisualAngles[direction] = angle;
-      if (progress < 1) state.needleFrames[direction] = window.requestAnimationFrame(step);
-    };
-    state.needleFrames[direction] = window.requestAnimationFrame(step);
+    const endpoint = directionalNeedleEndpoint(consumed);
+    const line = "M260 240 L" + endpoint.x.toFixed(3) + " " + endpoint.y.toFixed(3);
+    needle.querySelectorAll(".needle-shadow, .needle-stem").forEach((path) => path.setAttribute("d", line));
+    needle.style.transform = "none";
   }
 
   function renderDirectionalFuel(direction, info, scope = "") {
@@ -139,23 +127,24 @@
     const card = $("#" + key + "-fuel-card");
     if (!card) return;
     if (!info) {
-      $("#" + key + "-fuel-remaining").textContent = "—";
+      $("#" + key + "-fuel-consumed").textContent = "—";
       $("#" + key + "-fuel-distance").textContent = "Unavailable";
       $("#" + key + "-fuel-target").textContent = "—";
       $("#" + key + "-fuel-status").textContent = "Unavailable";
       return;
     }
     const remaining = Math.max(0, Math.min(100, number(info.fuel_remaining_pct)));
-    const status = directionalStatus(remaining, Boolean(info.target_reached));
+    const consumed = Math.max(0, Math.min(100, 100 - remaining));
+    const status = directionalStatus(consumed, Boolean(info.target_reached));
     card.dataset.level = status.level;
     card.style.setProperty("--gauge-color", status.color);
-    $("#" + key + "-fuel-remaining").textContent = percentageValue(remaining);
+    $("#" + key + "-fuel-consumed").textContent = percentageValue(consumed);
     $("#" + key + "-fuel-distance").textContent = price(Math.max(0, number(info.remaining_distance)));
     $("#" + key + "-fuel-target").textContent = price(info.target_price);
-    $("#" + key + "-fuel-status").textContent = status.label + " · " + percentageValue(remaining) + "% left";
+    $("#" + key + "-fuel-status").textContent = status.label;
     const svg = $("#" + key + "-fuel-gauge-svg");
-    if (svg) svg.setAttribute("aria-label", percentageValue(remaining) + " percent of the " + direction + " target distance remains on a 0 to 100 percent scale. " + status.label + ". Suggested TP " + price(info.target_price) + ".");
-    animateDirectionalNeedle(direction, remaining);
+    if (svg) svg.setAttribute("aria-label", percentageValue(consumed) + " percent of the " + direction + " target distance is consumed on a 0 to 100 percent scale. " + status.label + ". Suggested TP " + price(info.target_price) + ".");
+    renderDirectionalNeedle(direction, consumed);
   }
 
   function setVisibleDirectionalFuel(direction, scope = "") {
@@ -661,7 +650,6 @@
     state.demoId = scenarioId;
     state.demoIndex = state.demoScenarios.findIndex((item) => item.id === scenarioId);
     state.mode = "demo";
-    state.needleVisualAngles = { buy: null, sell: null };
     setDirection(requested.direction);
     renderDemoTabs();
     $("#demo-section").hidden = false;
