@@ -170,15 +170,6 @@ def _demo_summary(scenario: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _compact_elapsed(hours: float | None) -> str:
-    if hours is None:
-        return ""
-    minutes = max(0, round(float(hours) * 60))
-    if minutes >= 60:
-        return f"{minutes // 60}h {minutes % 60:02d}m"
-    return f"{minutes}m"
-
-
 def _hero_replay_chart() -> dict[str, Any]:
     """Prepare the compact, verified gold replay shown in the homepage hero."""
 
@@ -198,8 +189,8 @@ def _hero_replay_chart() -> dict[str, Any]:
     levels = [
         ("Stop-loss", "is-stop", float(outcome["stop"]["price"])),
         ("Sell entry", "is-entry", entry),
-        ("Typical target", "is-typical", float(outcome["typical_target"]["price"])),
-        ("Original take-profit", "is-original", float(outcome["original_take_profit"]["price"])),
+        ("RangeFuel suggested TP", "is-typical", float(outcome["typical_target"]["price"])),
+        ("Your original TP", "is-original", float(outcome["original_take_profit"]["price"])),
     ]
     all_prices = [
         float(candle[key])
@@ -210,11 +201,12 @@ def _hero_replay_chart() -> dict[str, Any]:
     price_low = min(all_prices)
     price_span = max(price_high - price_low, 1.0)
     chart_width = 520
-    chart_height = 242
-    plot_left = 112
+    chart_height = 292
+    plot_left = 156
     plot_right = 510
-    plot_top = 16
-    plot_bottom = 184
+    plot_top = 18
+    plot_bottom = 236
+    label_line_start = 140
     plot_span = price_span * 1.08
     chart_high = price_high + (plot_span - price_span) / 2
     chart_low = price_low - (plot_span - price_span) / 2
@@ -242,35 +234,39 @@ def _hero_replay_chart() -> dict[str, Any]:
                 "body_height": round(max(abs(open_y - close_y), 2), 2),
                 "high_y": round(y_for_price(float(candle["high"])), 2),
                 "low_y": round(y_for_price(float(candle["low"])), 2),
-                "favorable": close_price <= open_price,
+                "rising": close_price >= open_price,
             }
         )
 
-    level_views = [
-        {
-            "label": label,
-            "class_name": class_name,
-            "price": _money(price),
-            "y": round(y_for_price(price), 2),
-        }
-        for label, class_name, price in levels
-    ]
-    grid_prices = [
-        chart_high,
-        chart_low + (chart_high - chart_low) * 0.25,
-        chart_low + (chart_high - chart_low) * 0.5,
-        chart_low + (chart_high - chart_low) * 0.75,
-        chart_low,
-    ]
+    level_views = []
+    previous_label_y = None
+    for label, class_name, price in levels:
+        line_y = round(y_for_price(price), 2)
+        label_y = max(plot_top + 14, line_y - 7)
+        if previous_label_y is not None and label_y - previous_label_y < 42:
+            label_y = previous_label_y + 42
+        label_y = min(label_y, plot_bottom - 28)
+        level_views.append(
+            {
+                "label": label,
+                "class_name": class_name,
+                "price": _money(price),
+                "y": line_y,
+                "label_y": round(label_y, 2),
+                "price_y": round(label_y + 13, 2),
+            }
+        )
+        previous_label_y = label_y
+
     candle_index = {
         str(pd.Timestamp(str(candle["timestamp"]), tz="UTC")): index
         for index, candle in enumerate(candles)
     }
 
-    def event_view(kind: str, label: str, timestamp: str, hours: float | None, price: float) -> dict[str, Any]:
+    def index_for_timestamp(timestamp: str) -> int:
         event_time = pd.Timestamp(timestamp, tz="UTC")
         timestamp_key = str(event_time)
-        index = candle_index.get(
+        return candle_index.get(
             timestamp_key,
             min(
                 range(len(candles)),
@@ -279,55 +275,33 @@ def _hero_replay_chart() -> dict[str, Any]:
                 ),
             ),
         )
-        return {
-            "kind": kind,
-            "label": label,
-            "elapsed": _compact_elapsed(hours),
-            "x": round(x_for_index(index), 2),
-            "y": round(y_for_price(price), 2),
-        }
 
-    events = [
-        event_view(
-            "typical",
-            "Typical target reached",
-            str(outcome["typical_target"]["timestamp"]),
-            outcome["typical_target"]["hours"],
-            float(outcome["typical_target"]["price"]),
-        ),
-        event_view(
-            "reversal",
-            "Reversed through entry",
-            str(outcome["reversal_after_typical_target"]["timestamp"]),
-            outcome["reversal_after_typical_target"]["hours"],
-            entry,
-        ),
-        event_view(
-            "stop",
-            "Stop crossed",
-            str(outcome["stop"]["timestamp"]),
-            outcome["stop"]["hours"],
-            float(outcome["stop"]["price"]),
-        ),
-    ]
+    typical_price = float(outcome["typical_target"]["price"])
+    original_price = float(outcome["original_take_profit"]["price"])
+    target_index = index_for_timestamp(str(outcome["typical_target"]["timestamp"]))
     event_date = pd.Timestamp(str(scenario["event_timestamp"]), tz="UTC")
     return {
         "asset_label": "Tokenized gold · PAXG",
         "date_label": event_date.strftime("%d %b %Y"),
         "direction": "Sell",
         "levels": level_views,
-        "grid_y": [round(y_for_price(price), 2) for price in grid_prices],
         "candles": chart_candles,
-        "events": events,
+        "target_marker": {
+            "x": round(x_for_index(target_index), 2),
+            "y": round(y_for_price(typical_price), 2),
+        },
+        "label_line_start": label_line_start,
         "plot_left": plot_left,
         "plot_right": plot_right,
         "plot_top": plot_top,
         "plot_bottom": plot_bottom,
         "chart_width": chart_width,
         "chart_height": chart_height,
-        "typical_price": _money(float(outcome["typical_target"]["price"])),
-        "original_price": _money(float(outcome["original_take_profit"]["price"])),
+        "typical_price": _money(typical_price),
+        "original_price": _money(original_price),
         "entry_price": _money(entry),
+        "typical_distance": f"{abs(entry - typical_price):,.2f} points away",
+        "original_distance": f"{abs(entry - original_price):,.2f} points away",
     }
 
 
