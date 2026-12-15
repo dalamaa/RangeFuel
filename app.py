@@ -17,7 +17,7 @@ from typing import Any
 
 import pandas as pd
 import requests
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, redirect, render_template, request
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_ROOT / "data"
@@ -715,8 +715,8 @@ def index() -> str:
 
 
 @app.get("/how-it-works")
-def how_it_works() -> str:
-    return render_template("how_it_works.html", active_page="how-it-works", evidence=_load_evidence())
+def how_it_works() -> Any:
+    return redirect("/#how-it-works")
 
 
 @app.get("/app")

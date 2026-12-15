@@ -2,7 +2,7 @@
 
 ## Before you trade, know how much room the market has left.
 
-[Open the live application](https://rangefuel.vercel.app/app) · [How it works](https://rangefuel.vercel.app/how-it-works) · [Try the interactive demo](https://rangefuel.vercel.app/demo) · [Read the methodology](https://rangefuel.vercel.app/methodology)
+[Open the live application](https://rangefuel.vercel.app/app) · [How it works](https://rangefuel.vercel.app/#how-it-works) · [Try the interactive demo](https://rangefuel.vercel.app/demo) · [Read the methodology](https://rangefuel.vercel.app/methodology)
 
 RangeFuel helps traders avoid unnecessary losses, set realistic profit targets and determine whether a trading opportunity is worth the risk. By assessing how much further the market could typically move, RangeFuel supports better-informed entry, risk management and profit-taking decisions. Powered by CoinGecko market data for tokenized gold and S&P 500 assets on Solana.
 

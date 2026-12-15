@@ -36,8 +36,8 @@
             </div>
           </div>
           <aside class="hero-replay-card" aria-labelledby="hero-replay-title">
-            <div class="hero-replay-header"><span>Historical example</span><span>{{ hero_replay.asset_label }}</span></div>
-            <div class="hero-replay-title-row"><div><h2 id="hero-replay-title">Right direction. Wrong profit target.</h2><p>Hypothetical plan · {{ hero_replay.date_label }} UTC</p></div><span class="hero-replay-direction">{{ hero_replay.direction }}</span></div>
+            <div class="hero-replay-header"><span>The RangeFuel superpower</span><span>{{ hero_replay.asset_label }}</span></div>
+            <div class="hero-replay-title-row"><div><h2 id="hero-replay-title">Right direction. Wrong profit target.</h2><p>Gold · Sell trade example · 23 Sep 2026</p></div><span class="hero-replay-direction">{{ hero_replay.direction }}</span></div>
             <figure class="hero-replay-figure">
               <svg class="hero-replay-chart" viewBox="0 0 {{ hero_replay.chart_width }} {{ hero_replay.chart_height }}" role="img" aria-labelledby="hero-replay-chart-title hero-replay-chart-desc">
                 <title id="hero-replay-chart-title">Right direction. Wrong profit target.</title>
@@ -53,7 +53,7 @@
                   <circle class="hero-replay-target-dot" cx="0" cy="0" r="4"></circle><path class="hero-replay-target-check" d="M-2 0 L-0.5 1.8 L3 -2.5"></path>
                 </g>
               </svg>
-              <figcaption class="hero-replay-caption">Hypothetical Sell plan · Real historical market data powered by CoinGecko.</figcaption>
+              <figcaption class="hero-replay-caption">Example trading plan using real historical market data powered by CoinGecko.</figcaption>
             </figure>
             <div class="hero-replay-outcome"><div><span>Your original TP</span><strong>{{ hero_replay.original_distance }}</strong><b>Not reached</b></div><div><span>RangeFuel suggested TP</span><strong>{{ hero_replay.typical_distance }}</strong><b>Reached</b></div></div>
             <p class="hero-replay-message">Same entry. Different profit targets.</p>
@@ -93,6 +93,17 @@
         <p class="section-disclaimer">These are applications of existing information, not automated features.</p>
       </section>
 
+      <section class="landing-use-cases landing-how-it-works" id="how-it-works" aria-labelledby="how-it-works-title">
+        <div class="landing-section-heading"><p class="eyebrow">How it works</p><h2 id="how-it-works-title">Keep your strategy. Add range context.</h2><p>Bring your own signal, target, stop-loss or reward-to-risk rule. RangeFuel adds a simple view of how much room a typical move may leave.</p></div>
+        <div class="use-case-grid">
+          <article><strong>Start with your plan.</strong><span>Bring your own Buy or Sell idea, entry, target and stop-loss.</span></article>
+          <article><strong>Check the move covered.</strong><span>See how much of the typical daily move has already been used.</span></article>
+          <article><strong>Compare target distances.</strong><span>Measure your intended target against the typical and extended references.</span></article>
+          <article><strong>Decide with more context.</strong><span>Keep, adjust or skip the plan based on the reward available for the risk.</span></article>
+        </div>
+        <a class="text-link" href="/methodology">See detailed calculations and limitations <span aria-hidden="true">↗</span></a>
+      </section>
+
       <section class="landing-audience" aria-labelledby="audience-title">
         <div class="landing-section-heading"><p class="eyebrow">Who it is for</p><h2 id="audience-title">Built for traders who already have a strategy.</h2></div>
         <p>RangeFuel is designed for set-and-forget traders, intraday traders, rule-based traders with reward-to-risk requirements and active traders managing open positions.</p>
@@ -122,7 +133,7 @@
         <p class="eyebrow">Ready when you are</p>
         <h2 id="final-cta-title">Plan the trade with more context.</h2>
         <p>Use RangeFuel to compare your intended target with the room a typical move may leave from your entry.</p>
-        <div class="how-works-actions"><a class="hero-action hero-action-primary" href="/app">Use RangeFuel Now <span aria-hidden="true">→</span></a><a class="hero-action hero-action-secondary" href="/how-it-works">How It Works <span aria-hidden="true">→</span></a></div>
+        <div class="how-works-actions"><a class="hero-action hero-action-primary" href="/app">Use RangeFuel Now <span aria-hidden="true">→</span></a><a class="hero-action hero-action-secondary" href="/#how-it-works">How It Works <span aria-hidden="true">→</span></a></div>
       </section>
     </main>
 
