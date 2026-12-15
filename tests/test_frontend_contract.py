@@ -108,6 +108,6 @@ def test_demo_readability_contract_is_present():
     assert 'data-chart-window="full"' in demo_template
     assert 'id="demo-chart-window-label"' in demo_template
     assert 'Typical target' in javascript
-    assert 'Extended target' in javascript
+    assert 'Ambitious target' in javascript
     assert 'Original take-profit' in javascript
     assert 'demo-chart-event-label' in javascript

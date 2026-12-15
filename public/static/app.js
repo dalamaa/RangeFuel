@@ -143,7 +143,7 @@
     $("#" + key + "-fuel-target").textContent = price(info.target_price);
     $("#" + key + "-fuel-status").textContent = status.label;
     const svg = $("#" + key + "-fuel-gauge-svg");
-    if (svg) svg.setAttribute("aria-label", percentageValue(consumed) + " percent of the " + direction + " target distance is consumed on a 0 to 100 percent scale. " + status.label + ". Suggested TP " + price(info.target_price) + ".");
+    if (svg) svg.setAttribute("aria-label", percentageValue(consumed) + " percent of the " + direction + " target distance is consumed on a 0 to 100 percent scale. " + status.label + ". Typical target " + price(info.target_price) + ".");
     renderDirectionalNeedle(direction, consumed, scope);
   }
 
@@ -185,9 +185,8 @@
 
   function targetName(rangePct) {
     if (rangePct < 100) return "Conservative target";
-    if (rangePct === 100) return "RangeFuel suggested TP";
-    if (rangePct === 120) return "Extended target";
-    return "Extended reference";
+    if (rangePct === 100) return "Typical target";
+    return "Ambitious target";
   }
 
   function renderTargets(data) {
@@ -297,8 +296,8 @@
   function customerEventLabel(label) {
     return {
       "Original take-profit": "Your original TP",
-      "Typical target": "RangeFuel suggested TP",
-      "Extended target": "Extended target",
+      "Typical target": "RangeFuel's typical target",
+      "Ambitious target": "Ambitious target",
       "Stop-loss": "Stop-loss",
     }[label] || label;
   }
@@ -332,8 +331,8 @@
     const originalText = price(Math.abs(plannedDistance));
     const typicalText = price(Math.abs(typicalDistance));
     contrast.textContent = rangefuel.typical_target_ahead
-      ? "Your intended TP is " + originalText + " away. RangeFuel suggested TP is only " + typicalText + " away."
-      : "Your intended TP is " + originalText + " away. RangeFuel suggested TP is " + typicalText + " behind entry.";
+      ? "Your intended TP is " + originalText + " away. RangeFuel's typical target is only " + typicalText + " away."
+      : "Your intended TP is " + originalText + " away. RangeFuel's typical target is " + typicalText + " behind entry.";
   }
 
   function chartSvgElement(name, attributes = {}) {
@@ -376,8 +375,8 @@
     const valueOrNaN = (value) => value == null ? NaN : number(value, NaN);
     const levels = [
       { label: "Entry", value: valueOrNaN(demo.plan.entry), color: "#d9e5df", dash: "" },
-      { label: "RangeFuel suggested TP", value: valueOrNaN(demo.rangefuel.typical_target_price), color: "#45d69b", dash: "" },
-      { label: "Extended target", value: valueOrNaN(demo.rangefuel.extended_target_price), color: "#c6d65b", dash: "4 4" },
+      { label: "RangeFuel's typical target", value: valueOrNaN(demo.rangefuel.typical_target_price), color: "#45d69b", dash: "" },
+      { label: "Ambitious target", value: valueOrNaN(demo.rangefuel.extended_target_price), color: "#c6d65b", dash: "4 4" },
       { label: "Your original TP", value: valueOrNaN(demo.plan.intended_take_profit), color: "#f2c45c", dash: "3 3" },
       { label: "Stop-loss", value: valueOrNaN(demo.plan.intended_stop_loss), color: "#ff625b", dash: "4 4" },
     ];
@@ -438,7 +437,7 @@
     const resultForLabel = {
       "Original take-profit": demo.outcome?.original_take_profit,
       "Typical target": demo.outcome?.typical_target,
-      "Extended target": demo.outcome?.target_120,
+      "Ambitious target": demo.outcome?.target_120,
       "Stop-loss": demo.outcome?.stop,
     };
     crossingEvents.forEach((event, index) => {
@@ -493,7 +492,7 @@
     const resultForLabel = {
       "Original take-profit": demo.outcome?.original_take_profit,
       "Typical target": demo.outcome?.typical_target,
-      "Extended target": demo.outcome?.target_120,
+      "Ambitious target": demo.outcome?.target_120,
       "Stop-loss": demo.outcome?.stop,
     };
     $("#demo-crossing-events").textContent = crossingEvents.length
@@ -510,9 +509,9 @@
     const original = outcome.original_take_profit;
     const typical = outcome.typical_target;
     const reversal = outcome.reversal_after_typical_target;
-    if (reversal && reversal.reached) return { label: "Reversed after RangeFuel suggested TP", detail: elapsed(reversal.hours) };
+    if (reversal && reversal.reached) return { label: "Reversed after RangeFuel's typical target", detail: elapsed(reversal.hours) };
     if (original && original.reached) return { label: "Your original TP reached", detail: elapsed(original.hours) };
-    if (typical && typical.reached) return { label: "RangeFuel suggested TP only", detail: elapsed(typical.hours) };
+    if (typical && typical.reached) return { label: "RangeFuel's typical target only", detail: elapsed(typical.hours) };
     return { label: "Neither target reached", detail: "within 24h" };
   }
 
@@ -792,7 +791,7 @@
 
     $$(".direction-button").forEach((button) => button.addEventListener("click", () => {
       setDirection(button.dataset.direction);
-      $("#target-list").innerHTML = "<div class='target-empty'>Updating " + (button.dataset.direction === "buy" ? "Buy" : "Sell") + " target references…</div>";
+      $("#target-list").innerHTML = "<div class='target-empty'>Updating " + (button.dataset.direction === "buy" ? "Buy" : "Sell") + " take-profit targets…</div>";
       queueLoad();
     }));
 

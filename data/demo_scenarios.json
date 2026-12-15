@@ -10,7 +10,7 @@
       "direction": "buy",
       "event_timestamp": "2026-10-21T18:15:00Z",
       "threshold_pct": 90,
-      "description": "Your strategy gives a Buy signal after the market has already covered most of its typical move. Your planned 1:1 TP needs more movement than the nearby RangeFuel suggested TP.",
+      "description": "Your strategy gives a Buy signal after the market has already covered most of its typical move. Your planned 1:1 TP needs more movement than RangeFuel's nearby typical target.",
       "entry_label": "Example Buy entry",
       "plan": {
         "target_multiple": 0.5,
@@ -2199,7 +2199,7 @@
       "direction": "sell",
       "event_timestamp": "2026-10-22T09:00:00Z",
       "threshold_pct": 80,
-      "description": "Your strategy gives a Sell signal after a large downward move. The RangeFuel suggested TP is small compared with your planned 1:1 TP.",
+      "description": "Your strategy gives a Sell signal after a large downward move. RangeFuel's typical target is small compared with your planned 1:1 TP.",
       "entry_label": "Example Sell entry",
       "plan": {
         "target_multiple": 0.5,
@@ -4364,7 +4364,7 @@
       "direction": "sell",
       "event_timestamp": "2026-09-23T11:30:00Z",
       "threshold_pct": 80,
-      "description": "Your normal 2:1 Sell plan asks for a larger move than the market fuel suggests is typical. Compare Your original TP with RangeFuel suggested TP before revealing what happened.",
+      "description": "Your normal 2:1 Sell plan asks for a larger move than the market fuel suggests is typical. RangeFuel's typical target is closer, so compare the plan before revealing what happened.",
       "entry_label": "Example Sell entry",
       "plan": {
         "target_multiple": 1.0,
@@ -4379,7 +4379,7 @@
         }
       ],
       "story_key": "take_profit_before_reversal",
-      "takeaway": "RangeFuel suggested TP was reached before the stop-loss, while Your original TP was not.",
+      "takeaway": "RangeFuel's typical target was reached before the stop-loss, while Your original TP was not.",
       "outcome": {
         "window": "The following 24 hours after the decision point",
         "original_take_profit": {
@@ -6536,7 +6536,7 @@
             }
           },
           {
-            "label": "Extended target",
+            "label": "Ambitious target",
             "price": 4249.322100614791,
             "timestamp": "2026-09-23T16:05:00Z",
             "candle": {
@@ -6572,7 +6572,7 @@
       "direction": "sell",
       "event_timestamp": "2026-10-07T15:05:00Z",
       "threshold_pct": 80,
-      "description": "Two familiar Sell plans look reasonable before the range is considered. RangeFuel shows that both intended TPs sit beyond the suggested and extended targets.",
+      "description": "Two familiar Sell plans look reasonable before the range is considered. RangeFuel shows that both intended TPs sit beyond the typical and ambitious targets.",
       "entry_label": "Example Sell entry",
       "plan": {
         "target_multiple": 1.0,
@@ -8774,7 +8774,7 @@
             }
           },
           {
-            "label": "Extended target",
+            "label": "Ambitious target",
             "price": 769.8199120184933,
             "timestamp": "2026-10-08T12:25:00Z",
             "candle": {
@@ -8810,7 +8810,7 @@
       "direction": "buy",
       "event_timestamp": "2026-10-30T00:20:00Z",
       "threshold_pct": 30,
-      "description": "Your strategy gives a Buy signal while less than half of the typical move is covered. Your planned 1:1 TP fits within the RangeFuel suggested TP.",
+      "description": "Your strategy gives a Buy signal while less than half of the typical move is covered. Your planned 1:1 TP fits within RangeFuel's typical target.",
       "entry_label": "Example Buy entry",
       "plan": {
         "target_multiple": 0.5,
@@ -10994,7 +10994,7 @@
       "direction": "sell",
       "event_timestamp": "2026-09-28T05:40:00Z",
       "threshold_pct": 100,
-      "description": "The market has just moved beyond its typical range. Check how RangeFuel frames an extended move without treating historical ranges as hard limits.",
+      "description": "The market has just moved beyond its typical range. Compare the ambitious target before revealing what happened.",
       "entry_label": "Example Sell entry",
       "plan": {
         "target_multiple": 1.2,
@@ -13159,7 +13159,7 @@
             }
           },
           {
-            "label": "Extended target",
+            "label": "Ambitious target",
             "price": 4154.0939104049085,
             "timestamp": "2026-09-28T07:10:00Z",
             "candle": {

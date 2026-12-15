@@ -189,7 +189,7 @@ def _hero_replay_chart() -> dict[str, Any]:
     levels = [
         ("Stop-loss", "is-stop", float(outcome["stop"]["price"])),
         ("Sell entry", "is-entry", entry),
-        ("RangeFuel suggested TP", "is-typical", float(outcome["typical_target"]["price"])),
+        ("RangeFuel's typical target", "is-typical", float(outcome["typical_target"]["price"])),
         ("Your original TP", "is-original", float(outcome["original_take_profit"]["price"])),
     ]
     all_prices = [
@@ -317,9 +317,9 @@ def _demo_lesson(demo: dict[str, Any], outcome: dict[str, Any]) -> str:
     else:
         sentences.append("Your original TP was not reached during the 24-hour window.")
     if typical["reached"]:
-        sentences.append(f"RangeFuel suggested TP was reached {elapsed_hours(typical['hours'])} after the decision.")
+        sentences.append(f"RangeFuel's typical target was reached {elapsed_hours(typical['hours'])} after the decision.")
     else:
-        sentences.append("RangeFuel suggested TP was not reached during the same window.")
+        sentences.append("RangeFuel's typical target was not reached during the same window.")
     if not original["reached"] and outcome.get("max_adverse_move", 0) > 0:
         sentences.append(f"Price then moved {_money(float(outcome['max_adverse_move']))} against the entry before the window ended.")
     if stop["reached"]:
@@ -335,7 +335,7 @@ def _demo_lesson(demo: dict[str, Any], outcome: dict[str, Any]) -> str:
         sentences.append(f"Using the same stop-loss, the alternative plans ended as follows: {plans}.")
     reversal = outcome.get("reversal_after_typical_target")
     if reversal and reversal.get("reached"):
-        sentences.append("After RangeFuel suggested TP was reached, price moved back through entry before reaching Your original TP.")
+        sentences.append("After RangeFuel's typical target was reached, price moved back through entry before reaching Your original TP.")
     if outcome.get("session_range_expansion_after_observation", 0) > 0:
         sentences.append(
             f"The session then added {_money(float(outcome['session_range_expansion_after_observation']))} to its range, showing that the typical move is a guide, not a hard limit."
@@ -356,11 +356,11 @@ def _demo_implication(demo: dict[str, Any]) -> str:
 
     original = ratio_text(planned_value)
     if typical_rr is None:
-        return f"Your original reward-to-risk is {original}. RangeFuel's suggested TP is unavailable for this plan."
+        return f"Your original reward-to-risk is {original}. RangeFuel's typical target is unavailable for this plan."
     suggested = ratio_text(float(typical_rr))
     if planned_value is not None and float(typical_rr) < planned_value:
-        return f"Your original reward-to-risk is {original}. At RangeFuel's suggested TP, it drops to {suggested}. Is this trade worth taking?"
-    return f"Your original reward-to-risk is {original}. At RangeFuel's suggested TP, it rises to {suggested}. The target fits within the typical move."
+        return f"Your original reward-to-risk is {original}. At RangeFuel's typical target, it drops to {suggested}. Is this trade worth taking?"
+    return f"Your original reward-to-risk is {original}. At RangeFuel's typical target, it rises to {suggested}. The target fits within the typical move."
 
 
 def elapsed_hours(hours: float | None) -> str:
@@ -461,15 +461,15 @@ def _explanation(analysis: dict[str, Any], targets: list[dict[str, Any]], direct
     consumption = analysis["range_consumption_pct"]
     standard = next((row for row in targets if row["label"] == "100%"), None)
     if standard is None:
-        return "RangeFuel suggested TP will appear when enough market history is available."
+        return "RangeFuel's typical target will appear when enough market history is available."
     if not standard["target_ahead"]:
         return (
             f"The market has used {consumption:.0f}% of its typical daily range. "
-            f"RangeFuel suggested TP is already behind your planned entry, so review the target before chasing the move."
+            f"RangeFuel's typical target is already behind your planned entry, so review the target before chasing the move."
         )
     return (
         f"The market has used {consumption:.0f}% of its typical daily range. "
-        f"RangeFuel suggested TP is {_money(standard['directional_distance'])} away from your planned entry. "
+        f"RangeFuel's typical target is {_money(standard['directional_distance'])} away from your planned entry. "
         "Use that distance to review whether your intended TP still fits."
     )
 

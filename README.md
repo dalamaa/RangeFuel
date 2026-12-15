@@ -10,7 +10,7 @@ RangeFuel is useful whether the session has just opened or a large portion of th
 
 ![RangeFuel dashboard showing the fuel gauge and directional profit targets](docs/assets/rangefuel-dashboard.png)
 
-The dashboard shows the selected Solana asset, today's UTC move, overall market fuel used, and two directional gauges for the Buy and Sell distance to RangeFuel's suggested TP. The target references are measured from the current or planned entry.
+The dashboard shows the selected Solana asset, today's UTC move, overall market fuel used, and two directional gauges for the Buy and Sell distance to RangeFuel's typical target. Take-profit targets are measured from the current or planned entry.
 
 ## The problem: you can get the direction right and still lose money
 
@@ -18,9 +18,9 @@ Many trading signals identify when to enter without accounting for how far the m
 
 ### A simple example
 
-Example Buy trade: your strategy gives a valid Buy signal and your stop-loss is 60 points away. You therefore need a 60-point profit target for a 1:1 reward-to-risk ratio. But what if RangeFuel's suggested TP is only 20 points away?
+Example Buy trade: your strategy gives a valid Buy signal and your stop-loss is 60 points away. You therefore need a 60-point profit target for a 1:1 reward-to-risk ratio. But what if RangeFuel's typical target is only 20 points away?
 
-Your intended target is 60 points away, but RangeFuel's suggested TP is only 20 points away. At that target, the available reward-to-risk ratio is 20 ÷ 60 = **0.33:1**. The market could move 35 points in your favour, reverse and eventually hit the stop-loss.
+Your intended target is 60 points away, but RangeFuel's typical target is only 20 points away. At that target, the available reward-to-risk ratio is 20 ÷ 60 = **0.33:1**. The market could move 35 points in your favour, reverse and eventually hit the stop-loss.
 
 The directional target distance is measured from the intended entry. It is different from remaining daily range allowance, which is only a range-size reference. Neither is a guaranteed price limit. This example is illustrative, not a record of an executed trade.
 
@@ -29,7 +29,7 @@ The directional target distance is measured from the intended entry. It is diffe
 1. Select an asset.
 2. See how much of today's typical move has been covered and how much Buy or Sell fuel remains.
 3. Choose Buy or Sell.
-4. Review the directional target distance and the Typical target / Extended target references.
+4. Review the directional target distance and the Conservative, Typical and Ambitious take-profit targets.
 5. Optionally enter a price and stop-loss to compare the planned reward-to-risk ratio with the reward available at a typical target.
 
 The live dashboard uses actual CoinGecko 5-minute token candles grouped into UTC daily sessions. Current price data remains separate from the historical reference. Buy fuel is the distance from the current price to today's low plus the selected typical move; Sell fuel is the distance from the current price to today's high minus that move. A retracement can replenish directional fuel without a new daily high or low. The 3-day and 7-day references use the most recent complete active UTC sessions; zero-volume flat sessions and incomplete sessions are skipped without removing genuine low-volatility sessions or price spikes.
@@ -64,9 +64,9 @@ The plan is hypothetical; the candles and outcomes are historical. These example
 
 Three practical examples:
 
-- **Take profit before the reversal:** Tokenized gold Sell, 82.9% of the typical move covered. The Typical target was reached, price reversed through entry and the illustrative stop was crossed, while the original 2:1 target was missed within 24 hours.
-- **Is the reward worth the risk?:** Tokenized S&P 500 Sell. The same stop-loss left both hypothetical reward plans beyond the Typical and Extended references.
-- **Avoid a late buy:** Tokenized S&amp;P 500 Buy, 90% covered. The Typical target was reached in about 25 minutes, but the original 1:1 target was missed and the illustrative stop was crossed in about 55 minutes.
+- **Take profit before the reversal:** Tokenized gold Sell, 82.9% of the typical move covered. RangeFuel's typical target was reached, price reversed through entry and the illustrative stop was crossed, while the original 2:1 target was missed within 24 hours.
+- **Is the reward worth the risk?:** Tokenized S&P 500 Sell. The same stop-loss left both hypothetical reward plans beyond the Typical and Ambitious targets.
+- **Avoid a late buy:** Tokenized S&amp;P 500 Buy, 90% covered. RangeFuel's typical target was reached in about 25 minutes, but the original 1:1 target was missed and the illustrative stop was crossed in about 55 minutes.
 
 [Explore all six historical scenarios](https://rangefuel.vercel.app/demo)
 
